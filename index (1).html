@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>에어랭크 Air Rank · 한국편</title>
+<meta name="description" content="한국인 여행자를 위한 항공사 평가 사이트. 대한항공·일본항공·ANA 등 항공사별 취항지 지구본, 수하물 규정, 기재, 마일리지, 스카이트랙스 순위와 한국인 리뷰를 한눈에.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="에어랭크 Air Rank">
+<meta property="og:title" content="에어랭크 Air Rank · 한국인 리뷰로 고르는 항공사">
+<meta property="og:description" content="항공사별 취항지·수하물·기재·마일리지와 한국인 리뷰를 한눈에.">
+<meta property="og:image" content="hero.jpg">
+<meta name="theme-color" content="#5b4e7a">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22arg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%236f6487%22/%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23c98a8a%22/%3E%3Cstop%20offset%3D%22.72%22%20stop-color%3D%22%23f6b85c%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f2914f%22/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22url%28%23arg%29%22/%3E%0A%3Cg%20fill%3D%22%23fff%22%3E%0A%3Cpath%20d%3D%22M6%2030.5%20L27.5%2033%20L36.5%2033%20L58%2030.5%20L58%2031.8%20L37%2036.2%20L27%2036.2%20L6%2031.8z%22/%3E%0A%3Cellipse%20cx%3D%2232%22%20cy%3D%2234.2%22%20rx%3D%224.6%22%20ry%3D%224.4%22/%3E%0A%3Cpath%20d%3D%22M31.2%2020%20Q32%2018.6%2032.8%2020%20L34%2031%20L30%2031z%22/%3E%0A%3Cellipse%20cx%3D%2222.5%22%20cy%3D%2237%22%20rx%3D%222.6%22%20ry%3D%222.4%22/%3E%3Cellipse%20cx%3D%2241.5%22%20cy%3D%2237%22%20rx%3D%222.6%22%20ry%3D%222.4%22/%3E%0A%3Crect%20x%3D%2231.4%22%20y%3D%2238%22%20width%3D%221.2%22%20height%3D%224.2%22%20rx%3D%22.6%22/%3E%3Crect%20x%3D%2225.6%22%20y%3D%2237%22%20width%3D%221.1%22%20height%3D%224.6%22%20rx%3D%22.5%22/%3E%3Crect%20x%3D%2237.3%22%20y%3D%2237%22%20width%3D%221.1%22%20height%3D%224.6%22%20rx%3D%22.5%22/%3E%0A%3C/g%3E%0A%3Cg%20fill%3D%22%23f2914f%22%20opacity%3D%22.9%22%3E%3Ccircle%20cx%3D%2222.5%22%20cy%3D%2237%22%20r%3D%221.2%22/%3E%3Ccircle%20cx%3D%2241.5%22%20cy%3D%2237%22%20r%3D%221.2%22/%3E%3C/g%3E%0A%3C/svg%3E%0A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800;900&family=Montserrat:wght@300;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: 친근하지만 믿을 수 있는 여행 정보지, 한국인 여행자 눈높이
+IDEA: 공항 탑승권 — 등급마다 한 장의 보딩패스, 항공사는 그 위의 좌석
+PICTURE: 첫 화면 전체를 차지하는 계급도(FSC → 하이브리드 → LCC) 탑승권 스택
+COLOUR: 노을 사진에서 뽑은 색 — 해질녘 보라 #5b4e7a 주색, 노을 주황 #d8622b 포인트, 장밋빛 #b5677a, 호박색 #e9a64a, 밤에는 #1c1626
+TYPE: Gothic A1 900 제목 + Noto Sans KR 본문
+LAYOUT: 상단 바 → 계급도(탑승권) → 선택한 항공사 상세+리뷰 → 제외 목록 → 로드맵 → 푸터
+*/
+:root{color-scheme:light dark;--bg:light-dark(#faf6f2,#1c1626);--ink:light-dark(#2a2233,#f4ede6);--sub:light-dark(#6e6478,#b9aec4);--card:light-dark(#fff,#271f33);--line:light-dark(#ebe1d8,#3b3049);--sky:#5b4e7a;--skyt:light-dark(#5b4e7a,#cbbbea);--sky2:light-dark(#f1ebf4,#2f2540);--red:#d8622b;--rose:#b5677a;--gold:#e9a64a;--dusk:linear-gradient(90deg,#4d4268,#7b5f86 55%,#b5677a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;margin:0;text-wrap:balance;line-height:1.15}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* top */
+header{background:var(--dusk);color:#fff}
+.panel{box-shadow:none}
+.nav{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+.logo{font:900 20px "Gothic A1";display:flex;gap:8px;align-items:center}
+.logo svg{width:32px;height:32px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.nav nav{display:flex;flex-wrap:wrap;gap:6px}
+.nav nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px}
+.nav nav a.on{background:#fff;color:#5b4e7a;font-weight:700}
+.nav nav a.off{opacity:.6}
+.sunset{position:relative;height:clamp(240px,34vw,440px);overflow:hidden;background:#e9a46a}
+.sunset img{width:100%;height:100%;object-fit:cover;object-position:50% 48%;display:block}
+.sunset::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,60,.45) 0%,rgba(40,24,60,0) 55%)}
+.brandmark{position:absolute;left:0;right:0;top:clamp(22px,5vw,60px);z-index:1;text-align:center;color:#fff}
+.brandmark .en{display:block;font:300 clamp(40px,8vw,96px)/1 Montserrat,sans-serif;letter-spacing:.14em;padding-left:.14em;text-shadow:0 2px 24px rgba(30,10,40,.35)}
+.brandmark .ko{display:block;margin-top:10px;font:600 clamp(12px,1.6vw,16px) "Noto Sans KR",sans-serif;letter-spacing:.08em;opacity:.92}
+.sunset .credit a{color:inherit}.sunset .credit{position:absolute;right:10px;bottom:8px;z-index:1;color:#fff;opacity:.75;font-size:11px}
+body[data-view="detail"] .sunset{display:none}
+.hero{padding:clamp(28px,4vw,48px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(28px,4vw,40px);font-weight:900;max-width:18em}
+.hero p{margin:10px 0 0;max-width:40em;color:var(--sub);font-size:16px}
+/* tier board */
+.board{display:grid;gap:28px}
+.pass{display:grid;gap:10px}
+.stub{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.stub .rank{font:900 13px/1 "Gothic A1";color:#fff;padding:5px 9px;border-radius:6px}
+.stub .nm{font:800 18px "Gothic A1"}
+.stub small{font-size:14px;color:var(--sub)}
+.t-fsc .rank{background:var(--sky)}.t-hsc .rank{background:var(--rose)}.t-lcc .rank{background:var(--red)}
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.seat{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--ink);display:grid;gap:4px;min-height:44px}
+.seat:hover{border-color:var(--sub)}
+.seat[aria-pressed=true]{border:2px solid var(--sky);padding:13px}
+.seat b{font:800 18px "Gothic A1"}
+.seat .code{font-size:13px;color:var(--sub)}
+.seat .sc{font-size:14px;display:flex;gap:6px;align-items:center}
+.star{color:var(--gold)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;justify-self:start}
+.note{font-size:13px;color:var(--sub);margin:10px 0 0}
+/* detail */
+.detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:var(--card);border-radius:18px;padding:clamp(18px,3vw,28px);border:1px solid var(--line)}
+.panel h2{font-size:32px;font-weight:900}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.facts div{background:var(--sky2);border-radius:12px;padding:10px 12px}
+.facts span{display:block;font-size:13px;color:var(--sub)}
+.facts strong{font-size:15px}
+.news{border-left:4px solid var(--red);padding:8px 12px;background:light-dark(#fff3ea,#3a2420);border-radius:0 10px 10px 0;font-size:15px}
+.bars{display:grid;gap:10px;margin-top:18px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--sky2);overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--sky);border-radius:6px;transition:width .5s}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.big strong{font:900 clamp(40px,6vw,56px)/1 "Gothic A1";color:var(--skyt)}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:15px}
+select,textarea,input{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.rate{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;align-items:center}
+.stars{display:flex;gap:2px}
+.stars button{width:40px;height:40px;border:0;background:none;font-size:26px;color:var(--line);padding:0}
+.stars button.f{color:var(--gold)}
+.go{background:var(--red);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;font-size:17px;min-height:48px}
+.rv{border-top:1px solid var(--line);padding:14px 0}
+.rv:first-child{border-top:0}
+.rv .meta{font-size:13px;color:var(--sub);display:flex;gap:8px;flex-wrap:wrap}
+.rv p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--sub);text-align:center;padding:24px 8px;border:2px dashed var(--line);border-radius:14px}
+.del{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:13px;padding:0}
+/* gone + roadmap */
+.gone{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}
+.gone div{background:var(--card);border-radius:14px;padding:16px;border:1px dashed var(--line)}
+.gone s{font:800 18px "Gothic A1";color:var(--sub)}
+.gone p{margin:6px 0 0;font-size:15px}
+.road{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.road span{padding:10px 18px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.road span.now{background:var(--sky);color:#fff;border-color:var(--sky)}
+h2.sec{font-size:clamp(24px,3vw,32px);font-weight:900}
+.sky{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.sky div{border-radius:12px;padding:14px;background:var(--sky2)}
+.sky strong{color:var(--skyt)}
+.sky span{display:block;font-size:13px;color:var(--sub)}
+.sky strong{font:900 26px/1.2 "Gothic A1";white-space:nowrap}
+.sky small{display:block;font-size:13px;color:var(--sub);margin-top:2px}
+.sub3{font-size:20px;margin:24px 0 4px}
+.fleet{display:grid;gap:8px;margin-top:10px}
+.fl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:15px}
+.fl .ty b{display:block;font-weight:700}
+.fl .ty span{font-size:13px;color:var(--sub)}
+.fl i{display:block;height:14px;border-radius:7px;background:var(--sky2)}
+.fl i u{display:block;height:100%;border-radius:7px}
+.fl em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.tiers{display:grid;gap:8px}
+.tr{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tr b{font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.tr b i{width:10px;height:10px;border-radius:50%;background:var(--sky);display:inline-block}
+.tr .al{font-size:13px;color:var(--sub);margin-left:8px}
+.tr p{margin:4px 0 0;font-size:15px}
+.tl{list-style:none;margin:16px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 12px 18px;font-size:15px}
+.tl li::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--sky)}
+.tl span{display:block;font-weight:700;font-size:14px;color:var(--skyt);font-variant-numeric:tabular-nums}
+.bag{width:100%;border-collapse:collapse;font-size:15px}
+.bag th{text-align:left;font-weight:500;color:var(--sub);padding:8px 10px 8px 0;border-bottom:1px solid var(--line);width:38%;vertical-align:top}
+.bag td{padding:8px 0;border-bottom:1px solid var(--line)}
+.bag td small{display:block;font-size:13px;color:var(--sub)}
+.pt-h{margin:12px 0 6px;font-weight:700;font-size:15px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px}
+.chips2 span{padding:6px 11px;border-radius:999px;background:var(--sky2);font-size:14px}
+.chips2>*{line-height:1.5;display:inline-block}.chips2 a.lk{padding:4.5px 10px;border-radius:999px;background:var(--sky2);font-size:14px;color:inherit;text-decoration:none;border:1.5px solid var(--sky);font-weight:700}.chips2 a.lk:hover{background:var(--sky);color:#fff}.chips2 a.lk:hover small{color:#eee}
+.chips2 .hl{background:var(--sky);color:#fff;font-weight:700}
+.chips2 small{color:var(--sub);font-size:12px}
+.soon{margin-top:20px;color:var(--sub);font-size:15px;border:2px dashed var(--line);border-radius:14px;padding:14px;text-align:center}
+body[data-view=detail] .home{display:none}body[data-view=home] #detail-sec{display:none}
+.logo{color:#fff;text-decoration:none}
+.nm-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px}
+.site{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--skyt);color:var(--skyt);font-size:14px;font-weight:700;text-decoration:none}
+.site:hover{background:var(--sky);color:#fff}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:12px;color:var(--skyt);font-weight:700;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.otabs{display:flex;gap:6px;margin:0 0 10px;border-bottom:1px solid var(--line)}.otabs button{min-height:42px;padding:8px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--sub);font-weight:700;font-size:15px;margin-bottom:-1px}.otabs button small{font-weight:500;opacity:.7}.otabs button[aria-selected=true]{color:var(--skyt);border-bottom-color:var(--red)}
+.chips button[hidden]{display:none}
+.krline{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:var(--sky2);font-size:14px}.krline b{color:var(--skyt);margin-right:6px}
+.gone[hidden],#gone-sec[hidden]{display:none!important}
+.seat .wr{display:block;font-size:12px;font-weight:700;color:var(--skyt);margin:2px 0}
+.rl[aria-pressed=true]{border-color:var(--sky)!important;background:var(--sky2)!important;box-shadow:inset 3px 0 0 var(--sky)}
+.chips button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.chips button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff;font-weight:700}
+.globe{position:relative;height:clamp(320px,52vw,460px);border-radius:14px;background:radial-gradient(circle at 50% 45%,var(--sky2),transparent 70%);overflow:hidden}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.tip{position:absolute;transform:translate(-50%,-100%);background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none}
+.zm{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}
+.zm button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;font-weight:700}
+.gerr{position:absolute;inset:auto 0 12px;text-align:center;color:var(--sub);font-size:14px}
+.legend{display:flex;gap:14px;margin-top:10px;font-size:13px;color:var(--sub)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;box-sizing:border-box}
+.rlist{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:220px;overflow:auto}
+.rl{width:100%;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:14px;text-align:left}
+.rl small{color:var(--sub);font-weight:500;font-size:12px}
+.rl span{color:var(--sub);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{background:var(--dusk);color:#fff;font-size:14px}
+footer p{margin:4px 0;opacity:.9}
+@media(max-width:820px){.detail{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stub small{flex-basis:100%}.seats{grid-template-columns:minmax(0,1fr)}.rate,.bar{grid-template-columns:6em minmax(0,1fr) auto}.rate{grid-template-columns:6em minmax(0,1fr)}.stars button{width:36px}}
+@media(prefers-reduced-motion:reduce){.bar i u{transition:none}}
+.disc{color:var(--rose);font-size:12px}.disc-box{margin:28px 0 8px;padding:12px 14px;border-radius:10px;border:1px dashed var(--rose);font-size:13px;line-height:1.6;color:inherit;opacity:.9}.disc-box b:first-child{color:var(--rose);margin-right:6px}
+.ally{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--ac);color:#fff;font:700 11px/1.5 'Gothic A1',sans-serif;vertical-align:middle;white-space:nowrap}.seat .ally{margin:2px 0 0;align-self:flex-start}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#" aria-label="Air Rank 홈"><svg viewBox="0 0 64 64" aria-hidden="true">
+<defs><linearGradient id="arg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6487"/><stop offset=".45" stop-color="#c98a8a"/><stop offset=".72" stop-color="#f6b85c"/><stop offset="1" stop-color="#f2914f"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#arg)"/>
+<g fill="#fff">
+<path d="M6 30.5 L27.5 33 L36.5 33 L58 30.5 L58 31.8 L37 36.2 L27 36.2 L6 31.8z"/>
+<ellipse cx="32" cy="34.2" rx="4.6" ry="4.4"/>
+<path d="M31.2 20 Q32 18.6 32.8 20 L34 31 L30 31z"/>
+<ellipse cx="22.5" cy="37" rx="2.6" ry="2.4"/><ellipse cx="41.5" cy="37" rx="2.6" ry="2.4"/>
+<rect x="31.4" y="38" width="1.2" height="4.2" rx=".6"/><rect x="25.6" y="37" width="1.1" height="4.6" rx=".5"/><rect x="37.3" y="37" width="1.1" height="4.6" rx=".5"/>
+</g>
+<g fill="#f2914f" opacity=".9"><circle cx="22.5" cy="37" r="1.2"/><circle cx="41.5" cy="37" r="1.2"/></g>
+</svg><span style="font:600 1em Montserrat,sans-serif;letter-spacing:.06em">Air Rank</span></a>
+    <nav aria-label="국가">
+      <a href="#" data-k="all" class="on">전체</a>
+      <a href="#kr" data-k="kr">🇰🇷 한국</a>
+      <a href="#jp" data-k="jp">🇯🇵 일본</a>
+      <a href="#cn" data-k="cn">중국</a>
+      <a href="#as" data-k="as">아시아</a>
+      <a href="#eu" data-k="eu">유럽</a>
+      <a href="#me" data-k="me">중동</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="sunset home"><img src="hero.jpg" alt="노을 진 하늘을 나는 여객기" width="1800" height="1200"><div class="brandmark"><span class="en">Air Rank</span><span class="ko">에어랭크</span></div><small class="credit">Photo by <a href="https://unsplash.com/photos/Dxci7b5i11s" target="_blank" rel="noopener">Michael Pointner</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small></div>
+  <div class="hero home">
+    <h1 id="hero-h">한국인 리뷰로 고르는 항공사</h1>
+    <p id="hero-sub">국적 항공사 8곳을 FSC · 하이브리드 · LCC로 나눴어요. 항공사를 누르면 상세 정보와 리뷰를 볼 수 있어요.</p>
+  </div>
+<section class="band home">
+  <div class="wrap">
+    <div class="board" id="board"></div>
+    <p class="note" id="hero-note">운항 상태와 통합 일정은 2026년 11월 기준 보도를 바탕으로 정리했어요. 별점은 이용자 리뷰로 계산돼요.</p>
+  </div>
+</section>
+
+<section class="band" id="detail-sec">
+  <div class="wrap"><a class="back" href="#">← 전체 항공사 보기</a></div>
+  <div class="wrap detail">
+    <div class="panel" id="info"></div>
+    <div class="panel">
+      <h3 style="font-size:22px">리뷰 남기기</h3>
+      <form id="form" style="margin-top:14px">
+        <div>
+          <label for="route">탑승 노선</label>
+          <input id="route" maxlength="40" placeholder="예: 인천 → 오사카">
+        </div>
+        <div>
+          <label for="cls">좌석 등급</label>
+          <select id="cls"><option>이코노미</option><option>프리미엄 이코노미</option><option>비즈니스</option><option>퍼스트</option></select>
+        </div>
+        <div id="rates" style="display:grid;gap:4px"></div>
+        <div>
+          <label for="txt">한 줄 후기</label>
+          <textarea id="txt" maxlength="600" placeholder="기내식, 수하물, 지연 대응 등 다른 분께 도움이 될 이야기를 남겨주세요"></textarea>
+        </div>
+        <p id="msg" class="note" role="status" style="margin:0"></p>
+        <button class="go" type="submit">리뷰 등록</button>
+      </form>
+      <div id="list" style="margin-top:20px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band home" style="padding-top:0" id="gone-sec">
+  <div class="wrap">
+    <h2 class="sec">통합·운항 종료로 뺀 항공사</h2>
+    <div class="gone" data-k="kr">
+      <div><s>아시아나항공</s><p>2026년 12월 17일 출발편부터 대한항공 편명으로 바뀌어 대한항공이 운항해요.</p></div>
+      <div><s>에어부산</s><p>2027년 3월 17일 진에어에 흡수 합병돼 '통합 진에어'가 돼요.</p></div>
+      <div><s>에어서울</s><p>에어부산과 함께 2027년 3월 17일 진에어로 통합돼요.</p></div>
+    </div>
+    <div class="gone" data-k="jp" style="margin-top:12px">
+      <div><s>에어재팬 (AirJapan)</s><p>ANA 계열 중거리 저비용 브랜드로, 2026년 3월 28·29일 마지막 운항 후 브랜드를 접었어요. 비행기와 직원은 ANA로 옮겨졌어요.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+  <p><b>에어랭크 Air Rank</b> · 한국인 여행자를 위한 항공사 평가</p>
+  <p>계급은 서비스 방식(풀서비스·하이브리드·저비용)에 따른 분류예요. 품질 순위가 아니에요.</p>
+  <p>모든 정보는 참고용이에요. 노선·수하물·마일리지 규정은 항공사 사정에 따라 바뀔 수 있고, 에어랭크는 이 정보로 생긴 불이익에 책임지지 않아요. 예약·탑승 전에는 꼭 각 항공사 공식 홈페이지에서 확인하세요.</p>
+</div></footer>
+
+<script>window.echarts={registerMap:function(n,g){window.__worldRaw=g}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/js/world.js"></script>
+<script>
+{
+const TIERS=[
+ {id:'fsc',rank:'FSC',nm:'풀서비스 항공사',desc:'기내식·수하물이 운임에 포함, 동맹 마일리지 적립'},
+ {id:'hsc',rank:'HSC',nm:'하이브리드 항공사',desc:'LCC 운임 구조에 장거리·비즈니스석을 더한 중간 계열',all:{nm:'하이브리드·중견 항공사',desc:'대형사와 LCC 사이 — 한국은 하이브리드, 일본은 중견 항공사'},jp:{nm:'중견 항공사',desc:'대형사보다 싸지만 맡기는 짐·음료는 무료인 중간 계열 (일본 정부 분류 「특정기존항공사」)'}},
+ {id:'lcc',rank:'LCC',nm:'저비용 항공사',desc:'좌석만 기본, 수하물·기내식은 따로 구매'}
+];
+const AIR=[
+ {id:'ke',routes:'KE',site:'https://www.koreanair.com',
+  molit:{items:[['운항 신뢰성','A+','가장 높은 등급'],['이용자 만족도','6.07 / 7점','국적 항공사 중 1위']],note:'국토교통부 「2025년 항공교통서비스 평가」 (2026년 4월 발표) · 국내외 51개 항공사 대상'},
+  bag:{checked:[['국제선 일반석','1개 · 23kg','세이버 운임도 동일'],['미주 노선 일반석','2개 · 각 23kg','세이버 운임은 1개 · 23kg'],['프레스티지석','2개 · 각 32kg','국제선 전 노선'],['일등석','3개 · 각 32kg','국제선 전 노선'],['국내선','일반석 20kg · 프레스티지석 30kg','무게제']],
+   carry:[['일반석','가방 1개 + 개인 소지품 1개 · 총 10kg','가방은 세 변의 합 115cm 이내'],['일등석·프레스티지석','가방 2개 · 총 18kg','']],
+   note:'위탁 수하물 1개 크기는 세 변의 합 158cm 이내 · 브라질 노선은 규정이 따로 있어요 · 대한항공 공식 수하물 안내 기준'},t:'fsc',n:'대한항공',c:'KE',hub:'인천·김포·부산·제주',ally:'스카이팀',type:'국제·국내 장거리',news:'12월 17일 아시아나와 합쳐진 통합 대한항공으로 출범해요. 아시아나 마일리지는 1:1로 통합돼요.',
+  sky:[['스카이트랙스 등급','5성','2026년 4월 · 6년 연속'],['2026 세계 최고 항공사','10위','월드 에어라인 어워즈'],['이코노미 좌석','1위','2026 부문별 · 전년 3위'],['한국 최고 승무원','1위','2025·2026 연속']],
+  skyNote:'2024년 종합 순위는 11위였어요. 5성 항공사는 전 세계에 10곳뿐이에요.',
+  fleetAt:'2026년 7월 기준 · 대한항공 공식 기단표',
+  fleet:[
+   ['B777','200ER · 300 · 300ER',30,'long'],['B787','787-9 · 787-10',31,'long'],['A380','800',5,'long'],['B747','747-8i',4,'long'],
+   ['A330','300',17,'mid'],['A350','900',3,'mid'],
+   ['B737','800 · 900 · 900ER · 8',23,'short'],['A321neo','',20,'short'],['A220','300',10,'short'],
+   ['B777F','화물기',12,'cargo'],['B747F','747-8F · 747-400F',11,'cargo']
+  ],
+  miles:{name:'스카이패스 (SKYPASS)',facts:[['유효기간','10년','대한항공 공식 안내'],['적립 시점','탑승 1~14일 후','회원번호 입력 시 자동 적립'],['제휴처','적립 81곳 · 사용 35곳','2026년 6월 기준']],
+   tiers:[['밀리언 마일러','스카이팀 엘리트 플러스','대한항공(스카이팀 포함) 100만 마일 이상 탑승 시 자격 부여, 평생 유지. 일등석·프레스티지석·일반석 모두 32kg 1개 추가, 엑스트라 레그룸 좌석 무료 사전 예약(T 등급 제외), 전용 전화상담(한국 지역만)'],
+    ['모닝캄 프리미엄','스카이팀 엘리트 플러스','평생 등급. 전용 탑승 수속 카운터, 보너스 항공권 이용 시 성수기에도 평수기 마일리지 적용'],
+    ['모닝캄 셀렉트','스카이팀 엘리트 플러스','위탁 수하물 1개 추가(일등석·프레스티지석 32kg, 일반석 23kg), 국내선 20kg 추가, 라운지 동반 1명'],
+    ['모닝캄','스카이팀 엘리트','모닝캄 전용 짐 부치는 곳, 위탁 수하물 1개 추가(미주 노선 일반석 제외), 국내선 10kg 추가, 직영 프레스티지 라운지 2년간 4회']],
+   partners:{sky:['델타항공','아르헨티나 항공','아에로멕시코','에어유로파','에어프랑스','중화항공','중국동방항공','가루다 인도네시아 항공','케냐항공','KLM 네덜란드항공','미들이스트항공','사우디아항공','TAROM 루마니아 항공','베트남항공','버진 애틀랜틱항공','샤먼항공','스칸디나비아 항공'],
+    other:[['아메리칸항공',''],['중국남방항공',''],['에미레이트항공',''],['골항공',''],['일본항공','한국–일본 노선만 적립']],
+    note:'탑승할 때 예약·발권·탑승수속 단계에서 스카이패스 회원번호를 입력하면 1~14일 뒤 자동 적립돼요. 빠졌다면 탑승일로부터 365일 안에 신청할 수 있어요. 적립률은 예약 등급마다 달라요.'},
+   earn:[['인천 → 도쿄',758],['인천 → 방콕',2286],['인천 → 로스앤젤레스',5973]],
+   asiana:'12월 17일부터 아시아나 마일리지는 "구 아시아나 마일리지"로 최대 10년간 따로 관리돼요. 원할 때 스카이패스로 바꿀 수 있고, 탑승으로 쌓은 마일은 1:1, 카드·제휴로 쌓은 마일은 1:0.82로 전환돼요.'},
+  hist:[
+   ['1962','대한항공공사 출범 (국영, 대한항공의 전신)'],
+   ['1969.03','한진상사가 대한항공공사 운영권 인수, 민영화'],
+   ['1971.04','서울–도쿄–LA 태평양 화물 노선 취항 (한국 최초 미주 정기 노선)'],
+   ['1972.04','첫 미주 여객 정기 노선 취항'],
+   ['1975.03','파리 여객 노선 취항'],
+   ['1984.03','고니 마크에서 태극 마크로 변경, KOREAN AIR 브랜드 사용'],
+   ['2000','스카이팀 창립 멤버로 참여'],
+   ['2020.11','아시아나항공 인수 계약 체결'],
+   ['2024.12','아시아나항공 지분 63.9% 취득, 자회사로 편입'],
+   ['2025.03','41년 만에 새 CI·도장 공개'],
+   ['2026.12.17','아시아나와 합친 통합 대한항공 출범']
+  ],
+  fleetNote:'12월 17일 통합 이후에는 아시아나 기재가 대한항공 소속으로 넘어와 대수가 바뀌어요.'},
+ {id:'yp',t:'hsc',n:'에어프레미아',c:'YP',hub:'인천',ally:'없음',type:'미주·아시아 중장거리',news:'9월 1,100억 원 유상증자로 재무 개선에 나섰고, 이스타항공과 공동운항을 해요.',site:'https://www.airpremia.com',
+  molit:{items:[['이용자 만족도','5.92 / 7점','국적 항공사 중 3위'],['국제선 운항 신뢰성','C+','2시간 넘는 장시간 지연이 잦았어요']],note:'2025년 평가 · 2026년 4월 17일 국토교통부 발표 기준이에요. 발표·보도로 확인된 항목만 실었어요.'},
+  bag:{checked:[['이코노미 스탠다드·플렉스','23kg × 1개',''],['이코노미 라이트','15kg × 1개',''],['와이드 프리미엄','32kg × 1개','']],carry:[['이코노미','10kg × 1개',''],['와이드 프리미엄','10kg × 2개','']],note:'맡기는 짐은 1개당 32kg까지예요. 정확한 허용량은 항공권(e-티켓)에 적혀 있어요.'},
+  fleet:[['B787-9','와이드 프리미엄 · 이코노미',9,'long']],fleetAt:'2026년 4월 기준',fleetNote:'B787-9 한 기종만 운용해요.',
+  club:{name:'프레미아 멤버스',facts:[['기본 적립','1,000원당 7P','결제한 항공 운임 기준 (약 0.7%)'],['상위 등급','1,000원당 11P · 15P','등급이 오를수록 적립률이 높아져요']],note:'모은 포인트로 항공권을 살 수 있어요.'},
+  hist:[['2017.07','에어피에어로 설립'],['2018.05','에어프레미아로 사명 변경'],['2019.03','국제항공운송사업 면허 취득'],['2021.04','B787-9 1호기 도입'],['2021.08','김포–제주 첫 운항'],['2022.07','인천–싱가포르 여객 정기편 취항'],['2022.10','인천–LA 취항'],['2025.06','IATA 정회원 가입']]},
+ {id:'tw',t:'hsc',n:'트리니티항공',c:'TW',hub:'인천·김포·부산·대구·청주·제주',ally:'없음',type:'유럽·미주 포함',news:'옛 티웨이항공이에요. 9월 10일부터 새 이름으로 운항하고, 편명(TW)과 예약은 그대로예요.',tag:'구 티웨이',site:'https://www.trinityairways.com',
+  molit:{items:[['국제선 운항 신뢰성','B++','국적 항공사 중 에어부산(A) 다음 등급']],note:'2025년 평가 · 2026년 4월 17일 국토교통부 발표 기준이에요. 평가는 티웨이항공 이름으로 받았어요.'},
+  bag:{checked:[['일본·중국·동남아 등','일반 20kg · 스마트 15kg','이벤트 운임은 없음 · 비즈니스 30kg'],['유럽·호주·싱가포르·자카르타','23kg','이벤트 15kg · 비즈니스 40kg'],['괌·사이판·캐나다·몽골·우즈베키스탄','23kg × 1개','비즈니스 23kg × 2개 · 일행 무게 합산 불가']],carry:[['이코노미 (이벤트·스마트·일반)','가방 1개 + 소지품 1개, 합쳐서 10kg','가방 115cm(40×20×55) 이내'],['비즈니스','가방 2개, 합쳐서 20kg','각 10kg 이내']],note:'2026년 10월 25일 탑승분부터 적용되는 기준이에요. 1개당 32kg·203cm까지 (괌·사이판은 158cm).'},
+  fleet:[['B737-800','단거리',26,'short'],['B737-8','단거리 신형기',12,'short'],['B777-300ER','장거리 · 대한항공 임차',2,'long'],['A330-200','장거리 · 대한항공 임차',6,'long'],['A330-300','중거리',5,'mid']],fleetAt:'현재 보유 기준',fleetNote:'대한항공에서 빌린 B777-300ER·A330-200 반납과 A330-900neo 도입으로 대수가 바뀔 예정이라, 바뀌면 업데이트할게요.',
+  club:{name:'없음',facts:[],note:'트리니티항공은 현재 마일리지·포인트 제도를 운영하지 않아요 (공식 고객센터 안내).'},
+  hist:[['2005.08','전신 한성항공 첫 운항 (청주)'],['2010.08','티웨이항공으로 새 출발'],['2010.09','김포–제주 첫 운항'],['2011.10','첫 국제선 취항'],['2022.12','인천–시드니 취항 (국내 LCC 최초)'],['2024.05','인천–자그레브 취항 (국내 LCC 첫 유럽 노선)'],['2024.08','로마·파리 등 유럽 노선 확대'],['2026.09.10','트리니티항공 브랜드로 운항 시작']]},
+ {id:'pa',t:'hsc',n:'파라타항공',c:'WE',site:'https://www.parataair.com',hub:'양양·인천',ally:'없음',type:'일본·동남아·중국',news:'A330 대형기와 비즈니스석으로 차별화하고 있어요.',
+  bag:{checked:[['일본·중국·베트남 컴포트/컴포트+','15kg','일반·할인·특가 운임 모두 같아요'],['일본·중국·베트남 비즈니스 스마트','32kg',''],['미주 컴포트/컴포트+','23kg × 2개','특가 운임은 23kg × 1개'],['미주 비즈니스 스마트','32kg × 2개',''],['국내선 컴포트/컴포트+','15kg','']],carry:[['컴포트/컴포트+','10kg × 1개','115cm(55×40×20) 이내'],['비즈니스 스마트','가방 2개',''],['추가로 1개','노트북 가방·핸드백·소량 면세품','40×30×15cm 이내']],note:'맡기는 짐은 1개당 세 변의 합 203cm까지예요. 1개 최대 32kg까지(무료 허용량을 넘으면 추가 요금) 맡길 수 있고, 넘으면 나눠 싸야 해요. 다른 사람 짐을 대신 맡길 수 없어요.'},
+  fleet:[['A330-200','비즈니스 스마트 18석 포함',3,'mid'],['A320-200','단거리',3,'short']],fleetAt:'2026년 11월 기준',fleetNote:'광동체 A330을 일본 단거리 노선에도 넣는 게 특징이에요.',
+  hist:[['2024.07','위닉스가 플라이강원 인수, 파라타항공으로 사명 변경'],['2025.03','항공운송사업 변경 면허 취득'],['2025.07','1호기 A330 도입'],['2025.09','2호기 A320 도입'],['2025.09.30','양양–제주 정기편 운항 시작']],
+  noMolit:'2025년 국토교통부 평가 대상(국적 항공사 10곳)에 들지 않았어요.'},
+ {id:'lj',t:'lcc',n:'진에어',c:'LJ',hub:'인천·부산·제주',ally:'없음 (대한항공 계열)',type:'단거리 + 일부 중거리',news:'2027년 3월 17일 에어부산·에어서울을 흡수해 국내 최대 LCC인 통합 진에어가 돼요.',tag:'통합 존속',site:'https://www.jinair.com',
+  molit:{items:[['이용자 만족도','5.77 / 7점','국적 항공사 중 5위']],note:'2025년 평가 · 2026년 4월 17일 국토교통부 발표 기준이에요. 발표·보도로 확인된 항목만 실었어요.'},
+  bag:{checked:[['일본·중국·홍콩·대만·동남아','15kg','203cm 이내'],['괌','23kg × 2개','각 158cm 이내']],carry:[['기내 가방','10kg × 1개','115cm(40×20×55) 이내 · 일부 노선 12kg'],['추가로 1개','노트북·서류가방·핸드백','40×30×15cm 이내']],note:'특가를 포함한 모든 항공권에 무료 위탁 수하물이 있어요. 일행끼리 무게를 합칠 수 있고, 1개당 32kg까지예요.'},
+  fleet:[['B737-800','단거리',19,'short'],['B737-8','단거리 신형기',7,'short'],['B737-900','단거리',3,'short'],['B777-200ER','중대형기',3,'mid'],['A321-200','비즈니스 12석 · 이코노미 162석',1,'short']],fleetAt:'보잉은 2026년 3월 말, A321-200은 2026년 9월 기준',fleetNote:'A321-200은 아시아나항공에서 넘어온 진에어의 첫 에어버스 기체예요. 통합 후에는 에어부산·에어서울의 에어버스 기재가 합쳐져요.',
+  club:{name:'나비포인트',facts:[['적립 방식','노선별 고정 포인트','국내선 10P · 인천–오사카 15P · 인천–나리타 20P (편도)'],['유효기간','3년','적립일부터'],['대한항공 마일리지','공유 안 함','진에어 운항편만 적립']],note:'운임에 따라 80%만 쌓이거나 적립이 안 되는 항공권(특가 등)이 있어요.'},
+  hist:[['2008.01','대한항공 자회사로 설립'],['2008.07','김포–제주 첫 운항'],['2009.12','인천–방콕 첫 국제선 취항'],['2014','B777-200ER 중대형기 도입'],['2015','인천–호놀룰루 취항'],['2026.09','아시아나에서 A321-200 1대 이관, 첫 에어버스 기체'],['2027.03.17','에어부산·에어서울 통합 예정']]},
+ {id:'7c',t:'lcc',n:'제주항공',c:'7C',hub:'인천·김포·부산·제주',ally:'없음',type:'일본·중국·동남아',news:'소형기와 단거리 위주의 정통 LCC 방식을 유지하고 있어요.',site:'https://www.jejuair.net',
+  molit:{items:[['국제선 운항 신뢰성','B++','국적 항공사 중 에어부산(A) 다음 등급']],note:'2025년 평가 · 2026년 4월 17일 국토교통부 발표 기준이에요. 직전 2024년 평가에서는 무안공항 사고가 반영돼 안전성 F(매우 불량)를 받았어요.'},
+  bag:{checked:[['국제선 스탠다드','15kg',''],['국제선 BIZ LITE','30kg',''],['베이직 운임','없음','따로 구매'],['괌·사이판','스탠다드 23kg × 1개','BIZ LITE 23kg × 2개 · 무게 합산 불가']],carry:[['가방 1개 + 소지품 1개','합쳐서 10kg','가방 115cm(40×20×55) · 소지품 40×30×15cm']],note:'맡기는 짐은 1개당 158cm·32kg까지예요.'},
+  fleet:[['B737-800','단거리',29,'short'],['B737-8','단거리 신형기',14,'short']],fleetAt:'2026년 10월 말 기준',fleetNote:'B737 한 계열만 운용하고, 2028년까지 B737-8로 차례로 바꿀 계획이에요.',
+  club:{name:'J포인트',facts:[['항공권 적립','운임의 최대 10%','제주항공 앱·홈페이지 구매 시, 회원 등급에 따라 달라요'],['부가서비스 적립','구매 금액의 2%','사전 수하물·사전 좌석'],['사용처','항공권·부가서비스','포인트 항공권, 사전 수하물·좌석·기내식'],['그 밖에','구매·선물 가능','포인트가 부족하면 사거나 가족·지인과 주고받을 수 있어요']],note:'다른 채널(여행사 등)에서 예약했어도 탑승 후 "탑승 후 적립" 메뉴로 신청하면 쌓여요. 제휴카드 사용이나 L.POINT 전환으로도 모을 수 있어요.'},
+  hist:[['2006.06.05','김포–제주 첫 운항'],['2008','B737-800 도입, 단일 기종 체제 시작'],['2009','일본 노선으로 국제선 시작'],['2024.12.29','무안국제공항 여객기 사고 (179명 사망)'],['2026.06','취항 20주년']]},
+ {id:'ze',t:'lcc',n:'이스타항공',c:'ZE',hub:'인천·김포·부산·청주·제주',ally:'없음',type:'일본·중화권·중앙아시아',news:'부산–알마티 등 새 노선을 넓히고 있고, 에어프레미아와 공동운항을 해요.',site:'https://www.eastarjet.com',
+  sky:[['스카이트랙스 어워드 2025','한국 최고 LCC','Best Low-Cost Airline in South Korea']],skyNote:'2025년 6월 파리 에어쇼에서 발표됐어요. 별 등급(스타 레이팅)은 받지 않았어요.',
+  molit:{items:[['안전성','A++','100점 만점']],note:'2025년 평가 · 2026년 4월 17일 국토교통부 발표 기준이에요. 발표·보도로 확인된 항목만 실었어요.'},
+  bag:{checked:[['국제선 할인·일반 운임','15kg',''],['국제선 특가 운임','없음','일부 프로모션만 포함'],['국내선','15kg','특가 포함 모든 운임']],carry:[['기내 가방','10kg × 1개','115cm 이내']],note:'맡기는 짐은 1개당 세 변의 합 203cm, 32kg까지예요. 기내 짐이 기준을 넘어 탑승구에서 맡기면 수수료(국제선 3만~5만 원)와 kg당 초과 요금이 붙으니 카운터에서 미리 맡기세요. 추가 수하물은 출발 24시간 전까지 미리 사면 더 싸요.'},
+  fleet:[['B737-8','단거리 신형기',14,'short'],['B737-800','단거리',10,'short']],fleetAt:'2026년 9월 기준',fleetNote:'신형 B737-8 비중이 약 58%로, 평균 기령이 국내 항공사 중 가장 낮은 편이에요.',
+  hist:[['2007.10','설립'],['2009.01','김포–제주 첫 운항'],['2009.12','인천–쿠칭 첫 국제선 취항'],['2020','코로나19 경영난으로 운항 중단'],['2023.01','VIG파트너스가 인수'],['2023.03','항공기 3대로 운항 재개'],['2025.06','스카이트랙스 한국 최고 LCC 선정']]},
+ {id:'rf',t:'lcc',n:'에어로케이',c:'RF',hub:'청주',ally:'없음',type:'청주 출발 단거리',news:'청주공항을 거점으로 하는 소형기 LCC예요.',site:'https://www.aerok.com',
+  molit:{items:[['국내선 운항 신뢰성','C','국적 항공사 중 최저 · 1시간 넘는 지연이 잦았어요']],note:'2025년 평가 · 2026년 4월 17일 국토교통부 발표 기준이에요. 발표·보도로 확인된 항목만 실었어요.'},
+  bag:{checked:[['국제선 Standard','20kg',''],['국제선 Basic Lite','15kg',''],['국제선 Ultra Lite','없음','따로 구매'],['국내선','Standard 20kg · Basic Lite 15kg','Ultra Lite는 없음'],['10명 이상 단체','1인당 15kg','']],carry:[['기내 가방','10kg × 1개','115cm(55×40×20) 이내']],note:'맡기는 짐은 1개당 세 변의 합 203cm, 32kg까지예요. 32kg을 넘으면 나눠 싸야 해요. 노트북·카메라 같은 전자제품, 현금·귀중품, 깨지기 쉬운 물건은 맡길 수 없어요. 골프채는 반드시 위탁해야 해요.'},
+  fleet:[['A320-200','180석 · 단거리',9,'short']],fleetAt:'2025년 말 기준',fleetNote:'A320 한 기종만 운용해요.',
+  hist:[['2016.05','K-AIR로 설립'],['2020.02','A320 1호기 도입'],['2020.12','운항증명(AOC) 취득'],['2021.04.15','청주–제주 첫 운항'],['2022','대명화학그룹이 인수'],['2023.07','청주–오사카 첫 국제선 취항'],['2024','청주 거점 의무 종료, 인천 취항']]},
+ // ── 일본 ── (2026년 11월 기준)
+ {k:'jp',id:'jl',t:'fsc',n:'일본항공 (JAL)',c:'JL',hub:'하네다·나리타',ally:'원월드',type:'국제·국내 전 노선',site:'https://www.jal.co.jp',bag:{checked:[['이코노미·프리미엄 이코노미','23kg × 2개',''],['비즈니스·퍼스트','32kg × 3개',''],['일본 국내선 보통석','합쳐서 20kg','개수 제한 없음']],carry:[['국제선 전 클래스','가방 1개 + 소지품 1개, 합쳐서 10kg','가방 115cm(55×40×25) 이내'],['소지품','핸드백·쇼핑백 등','앞 좌석 밑에 들어가는 크기']],note:'JAL 공식 홈페이지 기준이에요. 맡기는 짐은 1개당 세 변의 합 203cm(바퀴·손잡이 포함)까지예요. 실제 허용량은 구간·클래스에 따라 다를 수 있어 e-티켓에서 확인하세요.'},club:{name:'JAL 마일리지 뱅크 (JMB)',facts:[['가입','무료','입회비·연회비 없음'],['마일 유효기간','36개월','탑승(이용)일로부터 36개월 뒤 월말까지'],['국제선 보너스 항공권','편도 7,500마일부터','왕복 15,000마일부터 · 원월드 항공사 항공권으로도 교환 가능'],['1등급 · JMB 다이아몬드','원월드 에메랄드','최상위 등급'],['2등급 · JGC 프리미어','원월드 에메랄드','JAL 글로벌 클럽 회원 대상'],['3등급 · JMB 사파이어','원월드 사파이어',''],['4등급 · JMB 크리스털','원월드 루비',''],['등급 기준','1~12월 실적','FLY ON 포인트·탑승 횟수로 정해지고, 그다음다음 해 3월 말까지 유지'],['제휴','원월드','등급이 있으면 JAL·아메리칸항공·영국항공·이베리아항공 등 탑승 때 보너스 마일 추가']],note:'JAL 공식 홈페이지 기준이에요. 실물 등급 카드는 2027년 1월 말까지만 발급하고, 이후에는 앱으로 확인해요.'},sky:[['2026 세계 최고 항공사','9위','월드 에어라인 어워즈']],skyNote:'스카이트랙스 월드 에어라인 어워즈 2026 (2026년 9월 18일 런던 발표) 기준이에요.',news:'계열 저비용 항공사로 ZIPAIR(중장거리)·스프링 재팬(중국 노선)·젯스타 재팬(국내·단거리)을 두고 있어요.'},
+ {k:'jp',id:'nh',t:'fsc',n:'전일본공수 (ANA)',c:'NH',hub:'하네다·나리타',ally:'스타얼라이언스',type:'국제·국내 전 노선',site:'https://www.ana.co.jp',sky:[['2026 세계 최고 항공사','4위','전년보다 한 계단 상승'],['세계 최고 공항 서비스','1위','2025·2026 연속']],skyNote:'스카이트랙스 월드 에어라인 어워즈 2026 (2026년 9월 18일 런던 발표) 기준이에요.',news:'2026년 3월 에어재팬 브랜드를 접고 ANA로 합쳤어요. AIRDO·솔라시드에어 지주회사도 2027년 4월 완전 자회사로 만들 계획이에요.'},
+ {k:'jp',id:'bc',t:'hsc',n:'스카이마크',c:'BC',hub:'하네다·고베',ally:'없음',type:'일본 국내선',site:'https://www.skymark.co.jp',news:'일본 4개 중견 항공사(특정기존항공사) 중 하나예요.'},
+ {k:'jp',id:'7g',t:'hsc',n:'스타플라이어',c:'7G',hub:'기타큐슈·하네다',ally:'없음',type:'일본 국내선',site:'https://www.starflyer.jp',news:'일본 4개 중견 항공사(특정기존항공사) 중 하나예요.'},
+ {k:'jp',id:'hd',t:'hsc',n:'AIRDO (에어두)',c:'HD',hub:'홋카이도',ally:'없음',type:'홋카이도 국내선',site:'https://www.airdo.jp',news:'ANA가 2027년 4월 1일 완전 자회사로 만들 계획이에요. 브랜드는 당분간 유지해요.'},
+ {k:'jp',id:'6j',t:'hsc',n:'솔라시드에어',c:'6J',hub:'규슈·오키나와',ally:'없음',type:'규슈·오키나와 국내선',site:'https://www.solaseedair.jp',news:'ANA가 2027년 4월 1일 완전 자회사로 만들 계획이에요. 브랜드는 당분간 유지해요.'},
+ {k:'jp',id:'mm',t:'lcc',n:'피치항공',c:'MM',hub:'간사이',ally:'없음 (ANA 계열)',type:'일본 국내·아시아 단거리',site:'https://www.flypeach.com',news:'에어재팬이 없어진 뒤 ANA 그룹의 저비용 항공사는 피치 하나예요.'},
+ {k:'jp',id:'gk',t:'lcc',n:'젯스타 재팬',c:'GK',hub:'나리타',ally:'없음 (JAL 계열)',type:'일본 국내·단거리 국제선',site:'https://www.jetstar.com/jp',tag:'새 이름 예정',news:'콴타스가 지분을 팔고 나가면서 2027년 7월 1일부터 새 브랜드로 바뀌어요. 새 이름은 2027년 1월쯤 발표돼요.'},
+ {k:'jp',id:'ij',t:'lcc',n:'스프링 재팬',c:'IJ',hub:'나리타',ally:'없음 (JAL 계열)',type:'중국 노선 중심',site:'https://jp.ch.com',news:'JAL 그룹에서 중국 노선을 맡는 저비용 항공사예요.'},
+ {k:'jp',id:'zg',t:'lcc',n:'ZIPAIR (집에어)',c:'ZG',hub:'나리타',ally:'없음 (JAL 계열)',type:'중장거리 국제선',site:'https://www.zipair.net',news:'JAL 그룹에서 중장거리 국제선을 맡는 저비용 항공사예요.'},
+ // ── 스카이트랙스 2026 세계 10위권 (한국·일본 외) ──
+ {k:'as',f:'🇸🇬',id:'sq',t:'fsc',n:'싱가포르항공',c:'SQ',hub:'싱가포르',ally:'스타얼라이언스',type:'국제선 전 노선',site:'https://www.singaporeair.com',news:'스카이트랙스 2026 세계 최고 항공사 1위로, 6번째 수상이에요.'},
+ {k:'me',f:'🇶🇦',id:'qr',t:'fsc',n:'카타르항공',c:'QR',hub:'도하',ally:'원월드',type:'국제선 전 노선',site:'https://www.qatarairways.com',news:'스카이트랙스 2026 세계 2위예요. 세계 최고 비즈니스석 부문은 1위를 했어요.'},
+ {k:'as',f:'🇭🇰',id:'cx',t:'fsc',n:'캐세이퍼시픽',c:'CX',hub:'홍콩',ally:'원월드',type:'국제선 전 노선',site:'https://www.cathaypacific.com',news:'스카이트랙스 2026 세계 3위예요.'},
+ {k:'eu',f:'🇹🇷',id:'tk',t:'fsc',n:'터키항공',c:'TK',hub:'이스탄불',ally:'스타얼라이언스',type:'국제선 전 노선',site:'https://www.turkishairlines.com',news:'스카이트랙스 2026 세계 5위예요.'},
+ {k:'me',f:'🇦🇪',id:'ek',t:'fsc',n:'에미레이트항공',c:'EK',hub:'두바이',ally:'없음',type:'국제선 전 노선',site:'https://www.emirates.com',news:'스카이트랙스 2026 세계 6위예요.'},
+ {k:'eu',f:'🇫🇷',id:'af',t:'fsc',n:'에어프랑스',c:'AF',hub:'파리 샤를드골',ally:'스카이팀',type:'국제선 전 노선',site:'https://www.airfrance.com',news:'스카이트랙스 2026 세계 7위예요.'},
+ {k:'cn',f:'🇨🇳',id:'hu',t:'fsc',n:'하이난항공',c:'HU',hub:'하이커우·베이징',ally:'없음',type:'중국 국내·국제선',site:'https://www.hainanairlines.com',news:'스카이트랙스 2026 세계 8위예요.'}
+];
+const CAT=[['seat','좌석'],['food','기내식'],['crew','승무원'],['time','정시성'],['kor','한국어 응대'],['value','가성비']];
+const KEY='airtier-kr-v1';
+let reviews={},cur=location.hash.slice(1)||'ke',draft={},DB=null,ME=null,shared=null;
+try{reviews=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){reviews={}}
+if(!AIR.find(a=>a.id===cur))cur='ke';
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(reviews))}catch(e){}};
+const list=id=>shared?shared.filter(x=>x.a===id).sort((p,q)=>p.ts-q.ts):(reviews[id]||[]);
+const avg=(id,k)=>{const r=list(id);if(!r.length)return null;const v=k?r.map(x=>x.s[k]):r.map(x=>CAT.reduce((a,c)=>a+x.s[c[0]],0)/CAT.length);return v.reduce((a,b)=>a+b,0)/v.length};
+const fmt=v=>v==null?'—':v.toFixed(1);
+
+const board=document.getElementById('board');
+let ctry='all';
+const CT={kr:'한국',jp:'일본',cn:'중국',as:'아시아',eu:'유럽',me:'중동'};
+function drawBoard(){
+ board.innerHTML=TIERS.filter(t=>AIR.some(a=>a.t===t.id&&(ctry==='all'||a.k===ctry))).map(t=>{const L=(t[ctry]||t);return`<article class="pass t-${t.id}">
+  <div class="stub"><span class="rank">${t.rank}</span><span class="nm">${L.nm}</span><small>${L.desc}</small></div>
+  <div class="seats">${AIR.filter(a=>a.t===t.id&&(ctry==='all'||a.k===ctry)).map((a,i)=>[a,i]).sort((x,y)=>(x[0].wr??999)-(y[0].wr??999)||x[1]-y[1]).map(x=>x[0]).map(a=>`<button class="seat" data-id="${a.id}" aria-pressed="${a.id===cur}">
+   ${a.tag?`<span class="tag">${a.tag}</span>`:''}<b>${a.n}</b>${ALB(a)}${a.wr?`<span class="wr">🏆 스카이트랙스 세계 ${a.wr}위</span>`:''}<span class="code">${ctry==='all'||a.f?(a.f||(a.k==='jp'?'🇯🇵':'🇰🇷'))+' ':''}${a.c} · ${a.hub}</span>
+   <span class="sc"><span class="star">★</span>${fmt(avg(a.id))} <span class="code">리뷰 ${list(a.id).length}개</span></span></button>`).join('')}</div>
+ </article>`}).join('');
+}
+board.addEventListener('click',e=>{const b=e.target.closest('.seat');if(!b)return;location.hash=b.dataset.id});
+
+function scoresHTML(a){const o=avg(a.id);return `<div class="big"><strong>${fmt(o)}</strong><span>/ 5 · 리뷰 ${list(a.id).length}개${shared?' · 모두가 함께 보는 리뷰':''}</span></div>
+  <div class="bars">${CAT.map(([k,l])=>{const v=avg(a.id,k);return`<div class="bar"><span>${l}</span><i><u style="width:${v?v/5*100:0}%"></u></i><em>${fmt(v)}</em></div>`}).join('')}</div>`}
+function updScores(){const el=document.getElementById('scores'),a=AIR.find(x=>x.id===cur);if(el&&a)el.innerHTML=scoresHTML(a)}
+const ALLY={'스카이팀':['스카이팀','#1f4e8c'],'스타얼라이언스':['스타얼라이언스','#333'],'원월드':['원월드','#8a2432']};
+const ALB=a=>{const x=ALLY[a.ally];return x?`<span class="ally" style="--ac:${x[1]}">${x[0]}</span>`:''};
+const GROUP={lj:'ke',mm:'nh',gk:'jl',ij:'jl',zg:'jl'};
+const LINKS=[['ke','jl','한일 노선 공동운항 · 마일리지 제휴'],['ke','ek','인천–두바이 공동운항'],['ke','lj','국내선·국제선 공동운항'],['jl','ek','일본–두바이 공동운항'],['nh','7g','일본 국내선 공동운항'],['nh','6j','일본 국내선 공동운항'],['nh','hd','일본 국내선 공동운항']];
+const ALLIANCE={
+ '스카이팀':[['대한항공','ke'],['델타항공'],['아르헨티나 항공'],['아에로멕시코'],['에어유로파'],['에어프랑스','af'],['중화항공'],['중국동방항공'],['가루다 인도네시아 항공'],['케냐항공'],['KLM 네덜란드항공'],['미들이스트항공'],['사우디아항공'],['TAROM 루마니아 항공'],['베트남항공'],['버진 애틀랜틱항공'],['샤먼항공'],['스칸디나비아 항공']],
+ '스타얼라이언스':[['에게안항공'],['에어캐나다'],['중국국제항공'],['에어인디아'],['에어뉴질랜드'],['전일본공수 (ANA)','nh'],['아시아나항공',null,'2026-12-16'],['오스트리아항공'],['아비앙카'],['브뤼셀항공'],['코파항공'],['크로아티아항공'],['이집트항공'],['에티오피아항공'],['에바항공'],['ITA 항공'],['LOT 폴란드항공'],['루프트한자'],['선전항공'],['싱가포르항공','sq'],['남아프리카항공'],['스위스항공'],['TAP 포르투갈항공'],['타이항공'],['터키항공','tk'],['유나이티드항공']],
+ '원월드':[['알래스카항공·하와이안항공'],['아메리칸항공'],['영국항공'],['캐세이퍼시픽','cx'],['피지항공'],['핀에어'],['이베리아항공'],['일본항공 (JAL)','jl'],['말레이시아항공'],['오만항공'],['콴타스'],['카타르항공','qr'],['로열에어모로코'],['로열요르단항공'],['스리랑카항공']]};
+Object.keys(ALLIANCE).forEach(k=>ALLIANCE[k]=ALLIANCE[k].filter(m=>!m[2]||Date.now()<Date.parse(m[2])));
+const N2ID={'대한항공':'ke','에어프랑스':'af','에미레이트항공':'ek','일본항공':'jl','진에어':'lj','카타르항공':'qr','캐세이퍼시픽':'cx','싱가포르항공':'sq','터키항공':'tk'};
+const CHIP=(name,id,sub,cls)=>id&&AIR.some(x=>x.id===id)?`<a class="lk${cls?' '+cls:''}" href="#${id}">${name}${sub?` <small>${sub}</small>`:''} ›</a>`:`<span${cls?` class="${cls}"`:''}>${name}${sub?` <small>${sub}</small>`:''}</span>`;
+function relHTML(a){
+ const grp=[];if(GROUP[a.id])grp.push([GROUP[a.id],'모회사']);Object.entries(GROUP).filter(([c,p])=>p===a.id).forEach(([c])=>grp.push([c,'자회사']));
+ const al=ALLIANCE[a.ally]?ALLIANCE[a.ally].filter(m=>m[1]!==a.id):null;
+ const gi=new Set(grp.map(g=>g[0])),lk=[];LINKS.forEach(([x,y,w])=>{const o=x===a.id?y:y===a.id?x:null;if(o&&!gi.has(o))lk.push([o,w])});
+ if(!grp.length&&!al&&!lk.length)return'';
+ const nm=id=>AIR.find(x=>x.id===id).n;
+ return `<h3 class="sub3">관련 항공사</h3><p class="note" style="margin:0 0 6px">테두리가 있는 항공사를 누르면 에어랭크의 그 항공사 페이지로 이동해요</p>
+ ${grp.length?`<p class="pt-h">계열 항공사 ${grp.length}곳</p><div class="chips2">${grp.map(([id,w])=>CHIP(nm(id),id,w)).join('')}</div>`:''}
+ ${al?`<p class="pt-h">${ALLY[a.ally][0]} ${al.length}곳</p><div class="chips2">${al.map(m=>CHIP(m[0],m[1])).join('')}</div>`:''}
+ ${lk.length?`<p class="pt-h">${al?ALLY[a.ally][0]+' 외 ':''}공동운항 제휴 ${lk.length}곳</p><div class="chips2">${lk.map(([id,w])=>CHIP(nm(id),id,w)).join('')}</div>`:''}`}
+const DISC='<p class="note disc">※ 참고용 정보예요. 실제와 다를 수 있으니 예약·탑승 전 꼭 항공사 공식 홈페이지에서 확인하세요.</p>';
+function drawInfo(){
+ const a=AIR.find(x=>x.id===cur),t0=TIERS.find(x=>x.id===a.t),t={...t0,...(t0[a.k]||{})},o=avg(a.id);
+ document.getElementById('info').innerHTML=`<span class="tag" style="background:var(--sky)">${t.rank} · ${t.nm}</span>
+  <div class="nm-row"><h2>${a.n}</h2>${ALB(a)}${a.site?`<a class="site" href="${a.site}" target="_blank" rel="noopener">공식 홈페이지 ↗</a>`:''}</div>
+  <div class="facts"><div><span>항공사 코드</span><strong>${a.c}</strong></div><div><span>주요 거점</span><strong>${a.hub}</strong></div><div><span>항공 동맹</span><strong>${a.ally}</strong></div><div><span>주력 노선</span><strong>${a.type}</strong></div></div>
+  <div class="news"><b>최근 소식</b> ${a.news}</div>
+  ${relHTML(a)}
+  ${routesHTML(a)}${DISC}
+  <div id="scores">${scoresHTML(a)}</div>
+  ${a.sky?`<h3 class="sub3">스카이트랙스 평가</h3><div class="sky">${a.sky.map(s=>`<div><span>${s[0]}</span><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join('')}</div><p class="note">${a.skyNote}</p>`:''}
+  ${a.molit?`<h3 class="sub3">국토교통부 항공교통서비스 평가</h3><div class="sky">${a.molit.items.map(s=>`<div><span>${s[0]}</span><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join('')}</div><p class="note">${a.molit.note}</p>`:a.noMolit?`<h3 class="sub3">국토교통부 항공교통서비스 평가</h3><p class="note">${a.noMolit}</p>`:''}
+  ${a.bag?drawBag(a.bag):''}
+  ${a.fleet?drawFleet(a)+DISC:''}
+  ${a.merge?drawMerge(a)+DISC:''}
+  ${a.miles?drawMiles(a.miles)+DISC:a.club?drawClub(a.club)+DISC:''}
+  ${a.hist&&a.k==='kr'?drawHist(a):''}
+  <div class="disc-box"><b>안내</b> 에어랭크의 노선·수하물·기재·마일리지·평가 정보는 공식 자료를 바탕으로 정리한 <b>참고용</b> 정보예요. 항공사 사정에 따라 언제든 바뀔 수 있고, 이 정보를 근거로 한 항의·보상 요구는 받아들여지지 않을 수 있어요. 최종 기준은 항상 항공사 공식 홈페이지와 e-티켓이에요.</div>`;
+}
+function drawHist(a){
+ return `<h3 class="sub3">회사 연혁</h3>
+ <ol class="tl">${a.hist.map(h=>`<li><span>${h[0]}</span>${h[1]}</li>`).join('')}</ol>`;
+}
+function drawBag(b){
+ const row=r=>`<tr><th>${r[0]}</th><td><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</td></tr>`;
+ return `<h3 class="sub3">무료 수하물</h3><p class="note" style="margin:0 0 6px">맡기는 짐 (위탁)</p><table class="bag">${b.checked.map(row).join('')}</table>
+ ${b.carry.length?`<p class="note" style="margin:12px 0 6px">들고 타는 짐 (기내)</p><table class="bag">${b.carry.map(row).join('')}</table>`:''}<p class="note">${b.note}</p>${DISC}`;
+}
+function drawMerge(a){
+ const m=a.merge,own=a.fleet.filter(f=>f[3]!=='cargo').reduce((s,f)=>s+(f[2]||0),0);
+ const add=m.from.reduce((s,g)=>s+g.fleet.reduce((t,f)=>t+f[2],0),0),max=Math.max(...m.from.flatMap(g=>g.fleet.map(f=>f[2])));
+ return `<h3 class="sub3">통합으로 넘어오는 기체 · ${m.date}</h3>
+ <p class="note" style="margin-top:0">${m.from.map(g=>g.n).join('·')}에서 여객기 ${add}대가 넘어와요 · 합치면 여객기 약 ${own+add}대</p>
+ ${m.from.map(g=>`<p class="pt-h">${g.n}에서 ${g.fleet.reduce((t,f)=>t+f[2],0)}대 <small style="font-weight:400;opacity:.7">${g.at}</small></p>
+ <div class="fleet">${g.fleet.map(f=>`<div class="fl"><div class="ty"><b>${f[0]}</b><span>${f[1]}</span></div><i><u style="width:${f[2]/max*100}%;background:${ROLE[f[3]][1]}"></u></i><em>${f[2]}대</em></div>`).join('')}</div>`).join('')}
+ <p class="note">${m.note}</p>`;
+}
+function drawClub(c){
+ return `<h3 class="sub3">포인트·마일리지${c.name!=='없음'?` · ${c.name}`:''}</h3>
+ ${c.facts.length?`<div class="facts">${c.facts.map(f=>`<div><span>${f[0]}</span><strong>${f[1]}</strong><span>${f[2]}</span></div>`).join('')}</div>`:''}
+ <p class="note">${c.note}</p>`;
+}
+function drawMiles(m){
+ return `<h3 class="sub3">마일리지 제도 · ${m.name}</h3>
+ <div class="facts">${m.facts.map(f=>`<div><span>${f[0]}</span><strong>${f[1]}</strong><span>${f[2]}</span></div>`).join('')}</div>
+ <p class="note" style="margin:0 0 6px">회원 등급 · 높은 등급부터</p><div class="tiers">${m.tiers.map((t,i)=>`<div class="tr"><b><i style="opacity:${1-i*.22}"></i>${t[0]}</b><span class="al">${t[1]}</span><p>${t[2]}</p></div>`).join('')}</div>
+ <p class="note" style="margin-top:14px">이렇게 쌓여요 (일반석 편도, 적립률 100%)</p>
+ <div class="facts" style="margin-top:6px">${m.earn.map(e=>`<div><span>${e[0]}</span><strong>${e[1].toLocaleString('ko-KR')}마일</strong></div>`).join('')}</div>
+ <div class="news" style="margin-top:12px"><b>아시아나 마일리지는?</b> ${m.asiana}</div>
+`;
+}
+const ROLE={long:['장거리','#5b4e7a'],mid:['중거리','#b5677a'],short:['단거리·국내선','#e8763a'],cargo:['화물기','#a89fb0']};
+function drawFleet(a){
+ const max=Math.max(...a.fleet.map(f=>f[2]||0)),known=!a.noTotal&&a.fleet.every(f=>f[2]!=null),pax=a.fleet.filter(f=>f[3]!=='cargo').reduce((s,f)=>s+(f[2]||0),0),cg=a.fleet.filter(f=>f[3]==='cargo').reduce((s,f)=>s+(f[2]||0),0);
+ const used=[...new Set(a.fleet.map(f=>f[3]))];
+ return `<h3 class="sub3">보유 기종</h3><p class="note" style="margin-top:0">${known?`여객기 ${pax}대${cg?` · 화물기 ${cg}대`:''} · `:''}${a.fleetAt}</p>
+ <div class="fleet">${a.fleet.map(f=>`<div class="fl"><div class="ty"><b>${f[0]}</b><span>${f[1]||'&nbsp;'}</span></div><i><u style="width:${f[2]?f[2]/max*100:0}%;background:${ROLE[f[3]][1]}"></u></i><em>${f[2]!=null?f[2]+'대':'운용 중'}</em></div>`).join('')}</div>
+ <div class="legend">${used.map(k=>ROLE[k]).map(r=>`<span><i style="background:${r[1]}"></i>${r[0]}</span>`).join('')}</div>
+ <p class="note">${a.fleetNote}</p>`;
+}
+const rates=document.getElementById('rates');
+function drawRates(){
+ rates.innerHTML=CAT.map(([k,l])=>`<div class="rate"><span style="font-weight:700;font-size:15px">${l}</span><div class="stars" role="radiogroup" aria-label="${l} 별점">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${draft[k]===n}" aria-label="${n}점" data-k="${k}" data-n="${n}" class="${(draft[k]||0)>=n?'f':''}">★</button>`).join('')}</div></div>`).join('');
+}
+rates.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;draft[b.dataset.k]=+b.dataset.n;drawRates();rates.querySelector(`[data-k="${b.dataset.k}"][data-n="${b.dataset.n}"]`).focus()});
+function drawList(){
+ const r=list(cur),el=document.getElementById('list');
+ el.innerHTML=r.length?r.slice().reverse().map(x=>`<div class="rv"><div class="meta"><span class="star">★ ${fmt(CAT.reduce((a,c)=>a+x.s[c[0]],0)/CAT.length)}</span><span>${esc(x.route||'노선 미입력')}</span><span>${esc(x.cls)}</span><span>${esc(x.d)}</span>${(!shared||x.uid===ME)?`<button class="del" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">삭제</button>`:''}</div><p>${esc(x.txt)}</p></div>`).join('')
+ :`<div class="empty">아직 ${esc(AIR.find(a=>a.id===cur).n)} 리뷰가 없어요.<br>첫 번째 리뷰를 남겨주세요.</div>`;
+}
+document.getElementById('list').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;
+ if(shared&&DB){try{await DB.collection('reviews').doc(b.dataset.k).delete()}catch(_){document.getElementById('msg').textContent='삭제하지 못했어요.'}return}
+ reviews[cur]=list(cur).filter(x=>String(x.ts)!==b.dataset.t);save();render()});
+document.getElementById('form').addEventListener('submit',async e=>{
+ e.preventDefault();const msg=document.getElementById('msg'),txt=document.getElementById('txt').value.trim();
+ const miss=CAT.filter(c=>!draft[c[0]]).map(c=>c[1]);
+ if(miss.length){msg.textContent=miss.join(', ')+' 별점을 골라주세요.';return}
+ if(txt.length<5){msg.textContent='후기를 5자 이상 적어주세요.';return}
+ const now=new Date();
+ const rec={s:{...draft},txt,route:document.getElementById('route').value.trim(),cls:document.getElementById('cls').value,d:now.toLocaleDateString('ko-KR'),ts:now.getTime()};
+ if(DB&&shared){try{await DB.collection('reviews').add({...rec,a:cur,uid:ME||''})}catch(err){msg.textContent=err&&err.code==='invalid_argument'?'이 페이지에서는 리뷰를 쓸 권한이 없어요.':'리뷰를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.';return}
+  draft={};e.target.reset();msg.textContent='리뷰가 등록됐어요. 모두에게 보여요!';drawRates();return}
+ (reviews[cur]=list(cur)).push(rec);
+ save();draft={};e.target.reset();msg.textContent='리뷰가 등록됐어요. (이 기기에만 저장)';render();
+});
+const KE_ROUTES=[
+['가고시마',130.72,31.8,'jp',459,'KOJ'],
+['고마쓰',136.41,36.39,'jp',547,'KMQ'],
+['고베',135.22,34.63,'jp',525,'UKB'],
+['구마모토',130.86,32.84,'jp',402,'KMJ'],
+['나가사키',129.91,32.92,'jp',369,'NGS'],
+['나고야',136.81,34.86,'jp',598,'NGO'],
+['니가타',139.12,37.96,'jp',684,'KIJ'],
+['도쿄/나리타',140.39,35.77,'jp',758,'NRT'],
+['도쿄/하네다',139.78,35.55,'jp',758,'HND'],
+['삿포로',141.69,42.78,'jp',870,'CTS'],
+['아오모리',140.69,40.73,'jp',791,'AOJ'],
+['오사카',135.24,34.43,'jp',525,'KIX'],
+['오이타',131.74,33.48,'jp',401,'OIT'],
+['오카야마',133.85,34.76,'jp',457,'OKJ'],
+['오키나와',127.65,26.2,'jp',785,'OKA'],
+['후쿠오카',130.45,33.59,'jp',347,'FUK'],
+['히로시마',132.92,34.44,'jp',412,'HIJ'],
+['광저우',113.3,23.39,'cn',1269,'CAN'],
+['난징',118.86,31.74,'cn',586,'NKG'],
+['다롄',121.54,38.97,'cn',293,'DLC'],
+['마카오',113.59,22.15,'cn',1311,'MFM'],
+['베이징',116.6,40.08,'cn',568,'PEK'],
+['상하이',121.8,31.14,'cn',525,'PVG'],
+['샤먼',118.13,24.54,'cn',1032,'XMN'],
+['선양',123.48,41.64,'cn',338,'SHE'],
+['선전',113.81,22.64,'cn',1281,'SZX'],
+['시안',108.75,34.45,'cn',1020,'XIY'],
+['옌지',129.45,42.88,'cn',386,'YNJ'],
+['우한',114.21,30.78,'cn',855,'WUH'],
+['울란바타르',106.82,47.65,'cn',null,'UBN'],
+['장자제',110.44,29.1,'cn',1098,'DYG'],
+['정저우',113.84,34.52,'cn',744,'CGO'],
+['창사',113.22,28.19,'cn',1019,'CSX'],
+['칭다오',120.37,36.27,'cn',370,'TAO'],
+['쿤밍',102.93,25.1,'cn',1633,'KMG'],
+['타이베이',121.23,25.08,'cn',914,'TPE'],
+['타이중',120.62,24.26,'cn',982,'RMQ'],
+['톈진',117.35,39.12,'cn',515,'TSN'],
+['푸저우',119.66,25.93,'cn',903,'FOC'],
+['항저우',120.43,30.23,'cn',617,'HGH'],
+['허페이',117.3,31.99,'cn',667,'HFE'],
+['홍콩',113.92,22.31,'cn',1295,'HKG'],
+['괌',144.8,13.48,'sea',2003,'GUM'],
+['나트랑',109.2,11.99,'sea',2053,'CXR'],
+['다낭',108.2,16.04,'sea',1861,'DAD'],
+['발리(덴파사르)',115.17,-8.75,'sea',3282,'DPS'],
+['마닐라',121.02,14.51,'sea',1627,'MNL'],
+['방콕',100.75,13.69,'sea',2286,'BKK'],
+['세부',123.98,10.31,'sea',1887,'CEB'],
+['싱가포르',103.99,1.36,'sea',2883,'SIN'],
+['양곤',96.13,16.91,'sea',2335,'RGN'],
+['자카르타',106.66,-6.13,'sea',3281,'CGK'],
+['치앙마이',98.96,18.77,'sea',2109,'CNX'],
+['쿠알라룸푸르',101.71,2.74,'sea',2867,'KUL'],
+['푸껫',98.32,8.11,'sea',2693,'HKT'],
+['푸꾸옥',103.99,10.17,'sea',2341,'PQC'],
+['프놈펜',104.77,11.36,'sea',2244,'KTI'],
+['하노이',105.8,21.22,'sea',1678,'HAN'],
+['호찌민',106.65,10.82,'sea',2223,'SGN'],
+['델리',77.1,28.56,'sa',2900,'DEL'],
+['카트만두',85.36,27.7,'sa',2474,'KTM'],
+['뉴욕',-73.78,40.64,'na',6879,'JFK'],
+['댈러스',-97.04,32.9,'na',6824,'DFW'],
+['라스베이거스',-115.15,36.08,'na',6009,'LAS'],
+['로스앤젤레스',-118.41,33.94,'na',5973,'LAX'],
+['밴쿠버',-123.18,49.19,'na',5088,'YVR'],
+['보스턴',-71.01,42.36,'na',6808,'BOS'],
+['샌프란시스코',-122.38,37.62,'na',5636,'SFO'],
+['시애틀',-122.31,47.45,'na',5196,'SEA'],
+['시카고',-87.9,41.98,'na',6538,'ORD'],
+['애틀랜타',-84.43,33.64,'na',7132,'ATL'],
+['워싱턴 D.C.',-77.46,38.95,'na',6944,'IAD'],
+['토론토',-79.63,43.68,'na',6601,'YYZ'],
+['호놀룰루',-157.92,21.32,'na',4560,'HNL'],
+['런던',-0.45,51.47,'eu',5646,'LHR'],
+['로마',12.25,41.8,'eu',5579,'FCO'],
+['리스본',-9.13,38.77,'eu',6522,'LIS'],
+['마드리드',-3.57,40.49,'eu',6227,'MAD'],
+['밀라노',8.72,45.63,'eu',5509,'MXP'],
+['부다페스트',19.26,47.44,'eu',5066,'BUD'],
+['비엔나',16.57,48.11,'eu',5131,'VIE'],
+['암스테르담',4.76,52.31,'eu',5439,'AMS'],
+['이스탄불',28.75,41.26,'eu',5180,'IST'],
+['파리',2.55,49.01,'eu',5626,'CDG'],
+['프라하',14.26,50.1,'eu',5134,'PRG'],
+['프랑크푸르트',8.57,50.03,'eu',5360,'FRA'],
+['브리즈번',153.12,-27.38,'oc',4804,'BNE'],
+['시드니',151.18,-33.94,'oc',5184,'SYD'],
+['오클랜드',174.79,-37.01,'oc',5998,'AKL'],
+['멜버른',144.84,-37.67,'oc',null,'MEL']
+];
+AIR.find(x=>x.id==='ke').routes=KE_ROUTES;
+// 모든 항공사는 대한항공과 같은 지구본 틀을 써요. routes는 공식 취항지 목록을 확인한 것만 채워요.
+const BASES={sq:['SIN'],qr:['DOH'],cx:['HKG'],tk:['IST'],ek:['DXB'],af:['CDG'],hu:['HAK','PEK'],jl:['NRT','HND','KIX','NGO'],nh:['HND','NRT'],bc:['HND','UKB'],'7g':['KKJ','HND'],hd:['CTS'],'6j':['KMI'],mm:['KIX'],gk:['NRT'],ij:['NRT'],zg:['NRT'],ke:['ICN','GMP','PUS','CJU'],yp:['ICN'],tw:['ICN','GMP','PUS','TAE','CJJ','CJU'],pa:['ICN','YNY'],lj:['ICN','PUS','CJU'],'7c':['ICN','GMP','PUS','CJU'],ze:['ICN','GMP','PUS','CJJ','CJU'],rf:['CJJ']};
+const WR={sq:1,qr:2,cx:3,nh:4,tk:5,ek:6,af:7,hu:8,jl:9,ke:10};// 스카이트랙스 월드 에어라인 어워즈 2026 세계 순위
+AIR.forEach(a=>{a.k=a.k||'kr';a.wr=WR[a.id];a.bases=BASES[a.id]||['ICN'];if(!a.routes)a.routes=[]});
+// 에어프레미아: 사용자가 준 공식 운항 노선 목록 (인천 출발 11곳)
+AIR.find(x=>x.id==='yp').routes=[['도쿄/나리타',140.39,35.77,'jp',null,'NRT'],['삿포로',141.69,42.78,'jp',null,'CTS'],['닝보',121.46,29.83,'cn',null,'NGB'],['홍콩',113.92,22.31,'cn',null,'HKG'],['방콕',100.75,13.69,'sea',null,'BKK'],['호찌민',106.65,10.82,'sea',null,'SGN'],['호놀룰루',-157.92,21.32,'na',null,'HNL'],['로스앤젤레스',-118.41,33.94,'na',null,'LAX'],['샌프란시스코',-122.38,37.62,'na',null,'SFO'],['뉴욕/뉴어크',-74.17,40.69,'na',null,'EWR'],['워싱턴 D.C.',-77.46,38.95,'na',null,'IAD']];
+AIR.find(x=>x.id==='yp').routeNote='취항지는 에어프레미아 공식 운항 노선 목록 기준이에요. 뉴욕은 JFK가 아니라 뉴어크(EWR) 공항이에요.';
+AIR.find(x=>x.id==='tw').routes=[['도쿄/나리타',140.39,35.77,'jp',null,'NRT'],['오사카',135.24,34.43,'jp',null,'KIX'],['고베',135.22,34.63,'jp',null,'UKB'],['나고야',136.81,34.86,'jp',null,'NGO'],['후쿠오카',130.45,33.59,'jp',null,'FUK'],['사가',130.3,33.15,'jp',null,'HSG'],['구마모토',130.86,32.84,'jp',null,'KMJ'],['삿포로',141.69,42.78,'jp',null,'CTS'],['오키나와',127.65,26.2,'jp',null,'OKA'],['울란바타르',106.82,47.65,'cn',null,'UBN'],['옌지',129.45,42.88,'cn',null,'YNJ'],['선양',123.48,41.64,'cn',null,'SHE'],['지난',117.22,36.86,'cn',null,'TNA'],['칭다오',120.37,36.27,'cn',null,'TAO'],['우한',114.21,30.78,'cn',null,'WUH'],['장자제',110.44,29.1,'cn',null,'DYG'],['홍콩',113.92,22.31,'cn',null,'HKG'],['마카오',113.59,22.15,'cn',null,'MFM'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE'],['타이베이/쑹산',121.55,25.07,'cn',null,'TSA',null,'GMP'],['타이중',120.62,24.26,'cn',null,'RMQ'],['가오슝',120.35,22.58,'cn',null,'KHH'],['방콕',100.75,13.69,'sea',null,'BKK'],['치앙마이',98.96,18.77,'sea',null,'CNX'],['비엔티안',102.56,17.99,'sea',null,'VTE'],['다낭',108.2,16.04,'sea',null,'DAD'],['나트랑',109.2,11.99,'sea',null,'CXR'],['푸꾸옥',103.99,10.17,'sea',null,'PQC'],['보라카이(칼리보)',122.38,11.68,'sea',null,'KLO'],['싱가포르',103.99,1.36,'sea',null,'SIN'],['자카르타',106.66,-6.13,'sea',null,'CGK'],['괌',144.8,13.48,'sea',null,'GUM'],['비슈케크',74.48,43.06,'ca',null,'FRU'],['시드니',151.18,-33.94,'oc',null,'SYD'],['파리',2.55,49.01,'eu',null,'CDG'],['로마',12.25,41.8,'eu',null,'FCO'],['바르셀로나',2.08,41.3,'eu',null,'BCN'],['밴쿠버',-123.18,49.19,'na',null,'YVR']];
+AIR.find(x=>x.id==='tw').routes=AIR.find(x=>x.id==='tw').routes.concat([['가오슝',120.35,22.58,'cn',null,'KHH',null,'GMP'],['도쿄/나리타',140.39,35.77,'jp',null,'NRT',null,'PUS'],['도쿄/하네다',139.78,35.55,'jp',null,'HND',null,'PUS'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'PUS'],['후쿠오카',130.45,33.59,'jp',null,'FUK',null,'PUS'],['삿포로',141.69,42.78,'jp',null,'CTS',null,'PUS'],['홍콩',113.92,22.31,'cn',null,'HKG',null,'PUS'],['가오슝',120.35,22.58,'cn',null,'KHH',null,'PUS'],['나트랑',109.2,11.99,'sea',null,'CXR',null,'PUS'],['도쿄/나리타',140.39,35.77,'jp',null,'NRT',null,'TAE'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'TAE'],['후쿠오카',130.45,33.59,'jp',null,'FUK',null,'TAE'],['삿포로 (계절편)',141.69,42.78,'jp',null,'CTS',null,'TAE'],['옌지',129.45,42.88,'cn',null,'YNJ',null,'TAE'],['장자제',110.44,29.1,'cn',null,'DYG',null,'TAE'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'TAE'],['울란바타르',106.82,47.65,'cn',null,'UBN',null,'TAE'],['다낭',108.2,16.04,'sea',null,'DAD',null,'TAE'],['나트랑',109.2,11.99,'sea',null,'CXR',null,'TAE'],['하노이',105.81,21.22,'sea',null,'HAN',null,'TAE'],['방콕',100.75,13.69,'sea',null,'BKK',null,'TAE'],['괌',144.8,13.48,'sea',null,'GUM',null,'TAE'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'CJJ'],['후쿠오카',130.45,33.59,'jp',null,'FUK',null,'CJJ'],['옌지 (계절편)',129.45,42.88,'cn',null,'YNJ',null,'CJJ'],['울란바타르',106.82,47.65,'cn',null,'UBN',null,'CJJ'],['다낭',108.2,16.04,'sea',null,'DAD',null,'CJJ'],['나트랑',109.2,11.99,'sea',null,'CXR',null,'CJJ'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'CJU'],['후쿠오카',130.45,33.59,'jp',null,'FUK',null,'CJU'],['마카오',113.59,22.15,'cn',null,'MFM',null,'CJU'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'CJU'],['가오슝',120.35,22.58,'cn',null,'KHH',null,'CJU'],['싱가포르',103.99,1.36,'sea',null,'SIN',null,'CJU']]);
+AIR.find(x=>x.id==='tw').tabs=true;
+AIR.find(x=>x.id==='tw').routeNote='취항지는 트리니티항공 공식 취항지 지도와 출발 공항별 노선 목록 기준이에요. 인천발은 공식 지도 기준이라 일부는 지방 공항에서만 가는 곳일 수 있어요.';
+// 파라타항공: 사용자가 준 공식 운항 노선. 날짜가 붙은 노선은 그날부터 자동으로 나타나요 (보는 사람 기기 날짜 기준).
+{const now=Date.now(),R=[[null,['도쿄/나리타',140.39,35.77,'jp',null,'NRT']],[null,['오사카',135.24,34.43,'jp',null,'KIX']],[null,['삿포로',141.69,42.78,'jp',null,'CTS']],[null,['선전',113.81,22.64,'cn',null,'SZX']],
+ ['2026-12-17T00:00:00+09:00',['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'YNY']],
+ [null,['다낭',108.2,16.04,'sea',null,'DAD']],[null,['나트랑',109.2,11.99,'sea',null,'CXR']],[null,['푸꾸옥',103.99,10.17,'sea',null,'PQC']],[null,['하노이',105.81,21.22,'sea',null,'HAN']],
+ ['2027-05-01T00:00:00+09:00',['로스앤젤레스',-118.41,33.94,'na',null,'LAX']]];
+ const pa=AIR.find(x=>x.id==='pa');pa.routes=R.filter(([d])=>!d||now>=Date.parse(d)).map(([,r])=>r);
+ pa.routeNote='취항지는 파라타항공 공식 운항 노선 기준이에요. 양양–상하이(푸둥)는 2026년 12월 17일, 인천–로스앤젤레스는 2027년 5월부터 지구본에 자동으로 나타나요.';}
+AIR.find(x=>x.id==='lj').routes=[['도쿄/나리타',140.39,35.77,'jp',null,'NRT'],['오사카/간사이',135.24,34.43,'jp',null,'KIX'],['고베',135.22,34.63,'jp',null,'UKB'],['후쿠오카',130.45,33.59,'jp',null,'FUK'],['나고야',136.81,34.86,'jp',null,'NGO'],['삿포로',141.69,42.78,'jp',null,'CTS'],['기타큐슈',131.03,33.85,'jp',null,'KKJ'],['다카마쓰',134.02,34.21,'jp',null,'TAK'],['오키나와',127.65,26.2,'jp',null,'OKA'],['미야코지마/시모지시마',125.14,24.83,'jp',null,'SHI'],['이시가키지마',124.25,24.4,'jp',null,'ISG'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE'],['타이중',120.62,24.26,'cn',null,'RMQ'],['칭다오',120.37,36.27,'cn',null,'TAO'],['옌타이',121.37,37.66,'cn',null,'YNT'],['구이린',110.04,25.22,'cn',null,'KWL'],['이창',111.48,30.56,'cn',null,'YIH'],['방콕',100.75,13.69,'sea',null,'BKK'],['푸껫',98.32,8.11,'sea',null,'HKT'],['치앙마이',98.96,18.77,'sea',null,'CNX'],['세부',123.98,10.31,'sea',null,'CEB'],['클락',120.55,15.19,'sea',null,'CRK'],['보홀',123.78,9.57,'sea',null,'TAG'],['호찌민',106.65,10.82,'sea',null,'SGN'],['다낭',108.2,16.04,'sea',null,'DAD'],['나트랑',109.2,11.99,'sea',null,'CXR'],['푸꾸옥',103.99,10.17,'sea',null,'PQC'],['코타키나발루',116.05,5.94,'sea',null,'BKI'],['괌',144.8,13.48,'sea',null,'GUM'],['도쿄/나리타',140.39,35.77,'jp',null,'NRT',null,'PUS'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'PUS'],['후쿠오카',130.45,33.59,'jp',null,'FUK',null,'PUS'],['나고야',136.81,34.86,'jp',null,'NGO',null,'PUS'],['삿포로',141.69,42.78,'jp',null,'CTS',null,'PUS'],['오키나와',127.65,26.2,'jp',null,'OKA',null,'PUS'],['미야코지마/시모지시마',125.14,24.83,'jp',null,'SHI',null,'PUS'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'PUS'],['타이중',120.62,24.26,'cn',null,'RMQ',null,'PUS'],['울란바토르',106.82,47.65,'cn',null,'UBN',null,'PUS'],['방콕',100.75,13.69,'sea',null,'BKK',null,'PUS'],['세부',123.98,10.31,'sea',null,'CEB',null,'PUS'],['클락',120.55,15.19,'sea',null,'CRK',null,'PUS'],['다낭',108.2,16.04,'sea',null,'DAD',null,'PUS'],['나트랑',109.2,11.99,'sea',null,'CXR',null,'PUS'],['푸꾸옥',103.99,10.17,'sea',null,'PQC',null,'PUS'],['괌',144.8,13.48,'sea',null,'GUM',null,'PUS'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'CJU'],['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'CJU'],['홍콩',113.92,22.31,'cn',null,'HKG',null,'CJU']];
+AIR.find(x=>x.id==='lj').tabs=true;
+AIR.find(x=>x.id==='lj').routeNote='취항지는 진에어 공식 취항지 목록 기준이에요. 인천 29곳, 부산 17곳, 제주 3곳이고 같은 도시도 출발 공항이 다르면 따로 표시했어요.';
+AIR.find(x=>x.id==='7c').routes=[['도쿄/나리타',140.39,35.77,'jp',null,'NRT'],['오사카/간사이',135.24,34.43,'jp',null,'KIX'],['고베',135.22,34.63,'jp',null,'UKB'],['나고야',136.81,34.86,'jp',null,'NGO'],['후쿠오카',130.45,33.59,'jp',null,'FUK'],['삿포로',141.69,42.78,'jp',null,'CTS'],['오키나와',127.65,26.2,'jp',null,'OKA'],['하코다테 (계절편)',140.82,41.77,'jp',null,'HKD'],['시즈오카',138.19,34.8,'jp',null,'FSZ'],['히로시마',132.92,34.44,'jp',null,'HIJ'],['마쓰야마',132.7,33.83,'jp',null,'MYJ'],['오이타',131.74,33.48,'jp',null,'OIT'],['가고시마 (계절편)',130.72,31.8,'jp',null,'KOJ'],['칭다오',120.37,36.27,'cn',null,'TAO'],['옌지',129.45,42.88,'cn',null,'YNJ'],['하얼빈',126.25,45.62,'cn',null,'HRB'],['웨이하이',122.23,37.19,'cn',null,'WEH'],['자무쓰',130.47,46.84,'cn',null,'JMU'],['스자좡',114.7,38.28,'cn',null,'SJW'],['구이린',110.04,25.22,'cn',null,'KWL'],['홍콩',113.92,22.31,'cn',null,'HKG'],['마카오',113.59,22.15,'cn',null,'MFM'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE'],['울란바타르',106.82,47.65,'cn',null,'UBN'],['마닐라',121.02,14.51,'sea',null,'MNL'],['클락',120.55,15.19,'sea',null,'CRK'],['세부',123.98,10.31,'sea',null,'CEB'],['보홀',123.78,9.57,'sea',null,'TAG'],['하노이',105.81,21.22,'sea',null,'HAN'],['다낭',108.2,16.04,'sea',null,'DAD'],['나트랑',109.2,11.99,'sea',null,'CXR'],['푸꾸옥',103.99,10.17,'sea',null,'PQC'],['방콕',100.75,13.69,'sea',null,'BKK'],['치앙마이',98.96,18.77,'sea',null,'CNX'],['비엔티안',102.56,17.99,'sea',null,'VTE'],['코타키나발루',116.05,5.94,'sea',null,'BKI'],['싱가포르',103.99,1.36,'sea',null,'SIN'],['발리',115.17,-8.75,'sea',null,'DPS'],['바탐',104.12,1.12,'sea',null,'BTH'],['사이판',145.73,15.12,'sea',null,'SPN'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'GMP'],['가오슝',120.35,22.58,'cn',null,'KHH',null,'GMP'],['도쿄/나리타',140.39,35.77,'jp',null,'NRT',null,'PUS'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'PUS'],['후쿠오카',130.45,33.59,'jp',null,'FUK',null,'PUS'],['삿포로',141.69,42.78,'jp',null,'CTS',null,'PUS'],['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'PUS'],['스자좡',114.7,38.28,'cn',null,'SJW',null,'PUS'],['장자제',110.44,29.1,'cn',null,'DYG',null,'PUS'],['구이린',110.04,25.22,'cn',null,'KWL',null,'PUS'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'PUS'],['가오슝',120.35,22.58,'cn',null,'KHH',null,'PUS'],['울란바타르',106.82,47.65,'cn',null,'UBN',null,'PUS'],['마닐라',121.02,14.51,'sea',null,'MNL',null,'PUS'],['보홀',123.78,9.57,'sea',null,'TAG',null,'PUS'],['방콕',100.75,13.69,'sea',null,'BKK',null,'PUS'],['싱가포르',103.99,1.36,'sea',null,'SIN',null,'PUS'],['비엔티안 (부정기)',102.56,17.99,'sea',null,'VTE',null,'PUS'],['베이징/다싱',116.41,39.51,'cn',null,'PKX',null,'CJU']];
+AIR.find(x=>x.id==='7c').tabs=true;
+AIR.find(x=>x.id==='7c').routeNote='취항지는 제주항공 공식 취항지 지도(2026년 9월 기준)와 출발 공항별 노선 목록 기준이에요. 하코다테·가고시마는 계절편, 부산–비엔티안은 부정기편이에요.';
+AIR.find(x=>x.id==='ze').routes=[['도쿄/나리타',140.39,35.77,'jp',null,'NRT'],['오사카/간사이',135.24,34.43,'jp',null,'KIX'],['후쿠오카',130.45,33.59,'jp',null,'FUK'],['삿포로',141.69,42.78,'jp',null,'CTS'],['오키나와',127.65,26.2,'jp',null,'OKA'],['도쿠시마',134.61,34.13,'jp',null,'TKS'],['가고시마',130.72,31.8,'jp',null,'KOJ'],['상하이/푸둥',121.81,31.14,'cn',null,'PVG'],['옌타이',121.37,37.66,'cn',null,'YNT'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE'],['다낭',108.2,16.04,'sea',null,'DAD'],['나트랑',109.2,11.99,'sea',null,'CXR'],['푸꾸옥',103.99,10.17,'sea',null,'PQC'],['방콕',100.75,13.69,'sea',null,'BKK'],['치앙마이',98.96,18.77,'sea',null,'CNX'],['마나도',124.93,1.55,'sea',null,'MDC'],['알마티 (계절편)',77.04,43.35,'ca',null,'ALA'],['타이베이/쑹산',121.55,25.07,'cn',null,'TSA',null,'GMP'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'PUS'],['후쿠오카',130.45,33.59,'jp',null,'FUK',null,'PUS'],['삿포로',141.69,42.78,'jp',null,'CTS',null,'PUS'],['오키나와',127.65,26.2,'jp',null,'OKA',null,'PUS'],['구마모토',130.86,32.84,'jp',null,'KMJ',null,'PUS'],['옌지',129.45,42.88,'cn',null,'YNJ',null,'PUS'],['샤먼',118.13,24.54,'cn',null,'XMN',null,'PUS'],['항저우',120.43,30.23,'cn',null,'HGH',null,'PUS'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'PUS'],['홍콩',113.92,22.31,'cn',null,'HKG',null,'PUS'],['치앙마이',98.96,18.77,'sea',null,'CNX',null,'PUS'],['알마티',77.04,43.35,'ca',null,'ALA',null,'PUS'],['푸꾸옥',103.99,10.17,'sea',null,'PQC',null,'PUS'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'CJJ'],['옌지',129.45,42.88,'cn',null,'YNJ',null,'CJJ'],['장자제',110.44,29.1,'cn',null,'DYG',null,'CJJ'],['샤먼',118.13,24.54,'cn',null,'XMN',null,'CJJ'],['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'CJJ'],['선양',123.48,41.64,'cn',null,'SHE',null,'CJJ'],['하얼빈',126.25,45.62,'cn',null,'HRB',null,'CJJ'],['푸꾸옥',103.99,10.17,'sea',null,'PQC',null,'CJJ'],['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'CJU'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'CJU'],['샤먼',118.13,24.54,'cn',null,'XMN',null,'CJU','2026-12-03T00:00:00+09:00']];
+AIR.find(x=>x.id==='ze').tabs=true;
+AIR.find(x=>x.id==='ze').routeNote='취항지는 이스타항공 공식 노선도와 출발 공항별 노선 목록 기준이에요. 인천–알마티는 계절편이고, 제주–샤먼은 2026년 12월 3일(주 2회)부터 자동으로 나타나요.';
+AIR.find(x=>x.id==='ke').routes=KE_ROUTES.concat([['도쿄/하네다',139.78,35.55,'jp',null,'HND',null,'GMP'],['오사카/간사이',135.24,34.43,'jp',null,'KIX',null,'GMP'],['베이징/서우두',116.6,40.08,'cn',null,'PEK',null,'GMP'],['상하이/훙차오',121.34,31.2,'cn',null,'SHA',null,'GMP'],['나고야',136.81,34.86,'jp',null,'NGO',null,'PUS'],['도쿄/나리타',140.39,35.77,'jp',null,'NRT',null,'PUS'],['베이징/서우두',116.6,40.08,'cn',null,'PEK',null,'PUS'],['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'PUS'],['칭다오',120.37,36.27,'cn',null,'TAO',null,'PUS'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'PUS'],['다낭',108.2,16.04,'sea',null,'DAD',null,'PUS'],['도쿄/나리타',140.39,35.77,'jp',null,'NRT',null,'CJU'],['베이징/서우두',116.6,40.08,'cn',null,'PEK',null,'CJU']]);
+AIR.find(x=>x.id==='ke').tabs=true;
+AIR.find(x=>x.id==='rf').routes=[['도쿄/나리타',140.39,35.77,'jp',null,'NRT'],['오사카/간사이',135.24,34.43,'jp',null,'KIX'],['삿포로',141.69,42.78,'jp',null,'CTS'],['나고야',136.81,34.86,'jp',null,'NGO'],['후쿠오카',130.45,33.59,'jp',null,'FUK'],['기타큐슈',131.03,33.85,'jp',null,'KKJ'],['오키나와',127.65,26.2,'jp',null,'OKA'],['이바라키',140.41,36.18,'jp',null,'IBR',null,null,null,'2026-12-19T23:59:59+09:00'],['히로시마',132.92,34.44,'jp',null,'HIJ'],['오비히로',143.22,42.73,'jp',null,'OBO',null,null,'2027-01-02T00:00:00+09:00','2027-03-02T23:59:59+09:00'],['구마모토',130.86,32.84,'jp',null,'KMJ',null,null,'2026-12-23T00:00:00+09:00'],['마쓰야마',132.7,33.83,'jp',null,'MYJ',null,null,'2027-01-02T00:00:00+09:00'],['고베',135.22,34.63,'jp',null,'UKB',null,null,'2026-12-23T00:00:00+09:00'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE'],['울란바타르 (계절편)',106.82,47.65,'cn',null,'UBN'],['클락',120.55,15.19,'sea',null,'CRK'],['다낭',108.2,16.04,'sea',null,'DAD'],['나트랑',109.2,11.99,'sea',null,'CXR']];
+AIR.find(x=>x.id==='rf').routeNote='취항지는 에어로케이 청주 출발 정기 노선 기준이에요. 이바라키는 2026년 12월 19일 이후 동계 시즌 동안 쉬고, 오비히로는 2027년 1월 2일~3월 2일, 구마모토·고베는 2026년 12월 23일, 마쓰야마는 2027년 1월 2일부터 지구본에 자동으로 나타나요. 전세편·부정기편은 넣지 않았어요.';
+AIR.find(x=>x.id==='jl').routes=[['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'NRT'],['홍콩',113.92,22.31,'cn',null,'HKG',null,'NRT'],['타이베이/타오위안',121.23,25.08,'cn',null,'TPE',null,'NRT'],['마닐라',121.02,14.51,'sea',null,'MNL',null,'NRT'],['방콕',100.75,13.69,'sea',null,'BKK',null,'NRT'],['싱가포르',103.99,1.36,'sea',null,'SIN',null,'NRT'],['호찌민',106.65,10.82,'sea',null,'SGN',null,'NRT'],['쿠알라룸푸르',101.71,2.75,'sea',null,'KUL',null,'NRT'],['자카르타',106.66,-6.13,'sea',null,'CGK',null,'NRT'],['하노이',105.81,21.22,'sea',null,'HAN',null,'NRT'],['델리',77.1,28.56,'sa',null,'DEL',null,'NRT'],['벵갈루루',77.71,13.2,'sa',null,'BLR',null,'NRT'],['프랑크푸르트',8.57,50.03,'eu',null,'FRA',null,'NRT'],['호놀룰루',-157.92,21.32,'na',null,'HNL',null,'NRT'],['샌프란시스코',-122.38,37.62,'na',null,'SFO',null,'NRT'],['로스앤젤레스',-118.41,33.94,'na',null,'LAX',null,'NRT'],['시카고',-87.9,41.98,'na',null,'ORD',null,'NRT'],['시애틀',-122.31,47.45,'na',null,'SEA',null,'NRT'],['샌디에이고',-117.19,32.73,'na',null,'SAN',null,'NRT'],['보스턴',-71.01,42.37,'na',null,'BOS',null,'NRT'],['밴쿠버',-123.18,49.19,'na',null,'YVR',null,'NRT'],['멜버른',144.84,-37.67,'oc',null,'MEL',null,'NRT'],['괌',144.8,13.48,'sea',null,'GUM',null,'NRT'],['서울/김포',126.8,37.56,'kr',null,'GMP',null,'HND'],['베이징/서우두',116.6,40.08,'cn',null,'PEK',null,'HND'],['상하이/훙차오',121.34,31.2,'cn',null,'SHA',null,'HND'],['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'HND'],['광저우',113.3,23.39,'cn',null,'CAN',null,'HND'],['다롄',121.54,38.97,'cn',null,'DLC',null,'HND'],['홍콩',113.92,22.31,'cn',null,'HKG',null,'HND'],['타이베이/쑹산',121.55,25.07,'cn',null,'TSA',null,'HND'],['마닐라',121.02,14.51,'sea',null,'MNL',null,'HND'],['방콕',100.75,13.69,'sea',null,'BKK',null,'HND'],['싱가포르',103.99,1.36,'sea',null,'SIN',null,'HND'],['호찌민',106.65,10.82,'sea',null,'SGN',null,'HND'],['델리',77.1,28.56,'sa',null,'DEL',null,'HND'],['런던',-0.45,51.47,'eu',null,'LHR',null,'HND'],['파리',2.55,49.01,'eu',null,'CDG',null,'HND'],['헬싱키',24.96,60.32,'eu',null,'HEL',null,'HND'],['호놀룰루',-157.92,21.32,'na',null,'HNL',null,'HND'],['샌프란시스코',-122.38,37.62,'na',null,'SFO',null,'HND'],['로스앤젤레스',-118.41,33.94,'na',null,'LAX',null,'HND'],['시카고',-87.9,41.98,'na',null,'ORD',null,'HND'],['댈러스/포트워스',-97.04,32.9,'na',null,'DFW',null,'HND'],['뉴욕',-73.78,40.64,'na',null,'JFK',null,'HND'],['시드니',151.18,-33.94,'oc',null,'SYD',null,'HND'],['상하이/푸둥',121.81,31.14,'cn',null,'PVG',null,'KIX'],['방콕',100.75,13.69,'sea',null,'BKK',null,'KIX'],['호놀룰루',-157.92,21.32,'na',null,'HNL',null,'KIX'],['로스앤젤레스',-118.41,33.94,'na',null,'LAX',null,'KIX'],['톈진',117.35,39.12,'cn',null,'TSN',null,'NGO'],['타이베이/타오위안 (계절편)',121.23,25.08,'cn',null,'TPE',null,'NGO'],['호놀룰루',-157.92,21.32,'na',null,'HNL',null,'NGO'],['도하 (이번 겨울 운휴)',51.61,25.27,'me',null,'DOH',null,'HND']];
+AIR.find(x=>x.id==='jl').tabs=true;
+AIR.find(x=>x.id==='jl').routeNote='취항지는 JAL 공식 발표 「2026년도 동계 국제선 노선 계획」(10월 25일~2027년 3월 27일) 기준이에요. 같은 도시도 나리타·하네다에서 모두 출발하면 양쪽 탭에 넣었어요. 하네다–도하는 이번 겨울(2026년 10월 25일~2027년 3월 27일) 운휴 중이고 2027년도 재개 예정이에요. 스프링 재팬·JTA·아메리칸항공이 운항하는 공동운항편은 뺐어요.';
+AIR.find(x=>x.id==='ke').routeNote='취항지는 대한항공 공식 취항지 목록과 김포·부산·제주 출발 노선 목록 기준이에요.';
+// 시작일(r[8])·종료일(r[9])이 있는 노선은 그 기간에만 보여요 (보는 사람 기기 날짜 기준)
+AIR.forEach(x=>{x.routes=x.routes.filter(r=>(!r[8]||Date.now()>=Date.parse(r[8]))&&(!r[9]||Date.now()<=Date.parse(r[9])))});
+// 통합으로 넘어오는 기체
+AIR.find(x=>x.id==='ke').merge={date:'2026년 12월 17일',from:[{n:'아시아나항공',at:'아시아나항공 공식 항공기 정보 기준',fleet:[['A380-800','초대형기',6,'long'],['A350-900','장거리',15,'long'],['A330-300','중거리',14,'mid'],['B777-200ER','장거리',8,'long'],['A321neo','단거리 신형기',13,'short'],['A321-200','단거리',11,'short']]}],
+ note:'통합 뒤 아시아나 기체는 대한항공 소속이 돼요. 12월 26일부터 아시아나가 다니던 LA·뉴욕·샌프란시스코·후쿠오카·나리타 노선 일부에는 대한항공 기체가 들어가요. 아시아나 화물 사업은 통합 전에 따로 매각됐어요.'};
+AIR.find(x=>x.id==='lj').merge={date:'2027년 3월 17일',from:[{n:'에어부산',at:'2026년 8월 공개 기준',fleet:[['A321neo','단거리 신형기',8,'short'],['A321-200','단거리',8,'short'],['A320','단거리',5,'short']]},{n:'에어서울',at:'2026년 8월 공개 기준',fleet:[['A321 계열','단거리',6,'short']]}],
+ note:'진에어는 보잉 중심에 A321-200 1대, 에어부산·에어서울은 에어버스만 쓰고 있어서 통합 진에어는 두 제조사 기체를 함께 쓰게 돼요. 진에어는 통합 후 오래된 고비용 기체를 반납할 계획이라 실제 대수는 이보다 줄 수 있어요.'};
+const ORIG={ICN:['인천',126.45,37.46],TYO:['도쿄',140.05,35.66],NGO:['나고야/주부',136.81,34.86],OKA:['오키나와/나하',127.65,26.2],SIN:['싱가포르',103.99,1.36],DOH:['도하',51.61,25.27],HKG:['홍콩',113.92,22.31],IST:['이스탄불',28.75,41.26],DXB:['두바이',55.36,25.25],CDG:['파리/샤를드골',2.55,49.01],HAK:['하이커우',110.46,19.93],PEK:['베이징/서우두',116.6,40.08],HND:['도쿄/하네다',139.78,35.55],NRT:['도쿄/나리타',140.39,35.77],KIX:['오사카/간사이',135.24,34.43],UKB:['고베',135.22,34.63],KKJ:['기타큐슈',131.03,33.85],CTS:['삿포로/신치토세',141.69,42.78],KMI:['미야자키',131.45,31.88],GMP:['김포',126.8,37.56],YNY:['양양',128.67,38.06],PUS:['부산',128.94,35.18],CJU:['제주',126.49,33.51],CJJ:['청주',127.5,36.72],TAE:['대구',128.64,35.9]};
+let BASE='ICN';
+const org=r=>ORIG[r[7]||BASE];
+const REG=[['all','전체'],['kr','한국'],['jp','일본'],['cn','중국·동북아'],['sea','동남아·괌'],['sa','서남아'],['me','중동'],['na','미주'],['ca','중앙아시아'],['eu','유럽'],['oc','대양주']];
+const ORIGS=a=>{const o=a.bases.filter(k=>a.routes.some(r=>(r[7]||a.bases[0])===k)),kr=o.find(k=>a.routes.some(r=>r[3]==='kr'&&(r[7]||a.bases[0])===k));return kr?[kr,...o.filter(x=>x!==kr)]:o};
+// 한국 노선 요약 (해외 항공사)
+const KRLINE=a=>{const k=a.routes.filter(r=>r[3]==='kr');return a.k!=='kr'&&a.routes.length?`<p class="krline">🇰🇷 <b>한국 노선</b> ${k.length?k.map(r=>`${ORIG[r[7]||a.bases[0]][0]} → ${r[0]}`).join(' · '):'없음 (한국 직항 없음)'}</p>`:''};
+function routesHTML(a){
+ const b=ORIG[a.bases[0]],has=a.routes.length>0,regs=REG.filter(r=>r[0]==='all'||a.routes.some(x=>x[3]===r[0]));
+ return `<h3 class="sub3">취항 노선</h3><p class="note" style="margin-top:0">${has?`${a.bases.map(k=>ORIG[k][0]).join('·')} 출발 국제선 ${new Set(a.routes.map(r=>r[5])).size}개 취항지 · `:`거점 ${a.bases.map(k=>ORIG[k][0]+'('+k+')').join(' · ')} · `}끌어서 돌리고, 휠·두 손가락·＋ 버튼으로 확대하면 공항 이름과 코드가 보여요</p>
+ ${KRLINE(a)}
+ ${has&&a.tabs&&ORIGS(a).length>1?`<div class="otabs" id="otabs" role="tablist">${ORIGS(a).map((k,i)=>`<button type="button" role="tab" data-o="${k}" aria-selected="${i===0}">${ORIG[k][0]}발 <small>${a.routes.filter(r=>(r[7]||a.bases[0])===k).length}</small></button>`).join('')}</div>`:''}
+ ${has?`<div class="chips" id="chips">${regs.map((r,i)=>`<button type="button" data-r="${r[0]}" aria-pressed="${i===0}">${r[1]}</button>`).join('')}</div>`:'<div id="chips"></div>'}
+ <div class="globe" id="globe"><canvas role="img" aria-label="${a.n} 취항 노선 지구본"></canvas><div class="tip" id="tip" hidden></div><div class="zm"><button type="button" data-z="in" aria-label="확대">+</button><button type="button" data-z="out" aria-label="축소">−</button><button type="button" data-z="reset" aria-label="처음 크기로">↺</button></div></div>
+ <ul class="rlist" id="rlist"></ul>
+ <p class="note">${has?'비행시간은 직선거리로 계산한 평균 예상 시간이라 실제와 10~30분쯤 다를 수 있어요. ':''}${a.routeNote||(has?'':`아직 공식 취항지 목록으로 확인하지 못해 노선을 비워 뒀어요. ${a.n} 공식 취항지 목록을 확인하는 대로 채울게요.`)}</p>`;
+}
+let WORLD=null;
+function decRing(s,o,sc){const r=[];let px=o[0],py=o[1];for(let i=0;i<s.length;i+=2){let x=s.charCodeAt(i)-64,y=s.charCodeAt(i+1)-64;x=(x>>1)^(-(x&1));y=(y>>1)^(-(y&1));x+=px;y+=py;px=x;py=y;r.push([x/sc,y/sc])}return r}
+function loadWorld(){
+ if(WORLD||!window.__worldRaw||!window.d3)return WORLD;
+ try{const j=JSON.parse(JSON.stringify(window.__worldRaw)),sc=j.UTF8Scale||1024,polys=[];
+  for(const f of j.features){const g=f.geometry;if(!g)continue;
+   let ps=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];
+   let eo=g.type==='Polygon'?[g.encodeOffsets]:g.encodeOffsets;
+   ps.forEach((p,i)=>{let rings=j.UTF8Encoding?p.map((c,k)=>decRing(c,eo[i][k],sc)):p;
+    if(d3.geoArea({type:'Polygon',coordinates:rings})>2*Math.PI)rings=rings.map(r=>r.slice().reverse());
+    polys.push(rings)})}
+  WORLD={type:'MultiPolygon',coordinates:polys}}catch(e){WORLD=null}
+ return WORLD;
+}
+let G=null;
+function initGlobe(a){
+ if(G){G.stop();G=null}
+ const wrap=document.getElementById('globe');if(!wrap)return;
+ const chips=document.getElementById('chips'),list=document.getElementById('rlist');
+ BASE=a.bases[0];G=makeGlobe(wrap,a.routes,list,a.bases);
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));G.focus(b.dataset.r)});
+ list.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;G.pick(+b.dataset.i)});
+ const ot=document.getElementById('otabs');
+ const syncChips=()=>{let first=null;chips.querySelectorAll('button').forEach(b=>{const r=b.dataset.r,ok=r==='all'||a.routes.some(x=>x[3]===r&&(!G.o||(x[7]||a.bases[0])===G.o));b.hidden=!ok;b.setAttribute('aria-pressed',r==='all')})};
+ if(ot){G.setOrigin(ORIGS(a)[0]);syncChips();
+  ot.addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;ot.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x===b));G.setOrigin(b.dataset.o);syncChips();G.focus('all')})}
+ G.focus('all');
+}
+// 평균 비행시간(예상): 직선(대권)거리 ÷ 820km/h + 이착륙·지상 35분, 5분 단위 반올림
+const FT=(r,base)=>{if(!window.d3)return'';const o=ORIG[r[7]||base],km=d3.geoDistance([o[1],o[2]],[r[1],r[2]])*6371,m=Math.round((km/820*60+35)/5)*5,h=Math.floor(m/60),mm=m%60;return`약 ${h?h+'시간':''}${h&&mm?' ':''}${mm?mm+'분':''}`};
+function makeGlobe(wrap,routes,list,bases){
+ let OG=null;
+ const info=()=>{};
+ const cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d'),tip=wrap.querySelector('.tip');
+ const drawList=reg=>{list.innerHTML=routes.map((r,i)=>[r,i]).filter(([r])=>(!OG||(r[7]||bases[0])===OG)&&(reg==='all'||r[3]===reg)).sort((x,y)=>(x[0][4]??99999)-(y[0][4]??99999)).map(([r,i])=>`<li><button type="button" data-i="${i}" class="rl" aria-pressed="false"><b>${r[7]&&r[7]!==BASE&&!OG?org(r)[0]+' → ':''}${r[0]} <small>${r[5]}</small></b><span>${FT(r,bases[0])}</span></button></li>`).join('')};
+ if(!window.d3){wrap.insertAdjacentHTML('beforeend','<p class="gerr">지구본을 불러오지 못했어요. 아래 목록에서 노선을 볼 수 있어요.</p>');
+  return{stop(){},focus(r){drawList(r)},pick(){},get o(){return OG},setOrigin(o){OG=o}}}
+ const HO=ORIG[bases[0]],HUB=[HO[1],HO[2]],HL=`${HO[0]}(${bases[0]})`,land=loadWorld();
+ const proj=d3.geoOrthographic().clipAngle(90).precision(.4),path=d3.geoPath(proj,ctx),grat=d3.geoGraticule10();
+ const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let W=0,H=0,R=0,Z=1,zt=null,sel=null,rot=[-HUB[0],-25,0],target=null,auto=true,region='all',drag=null,hover=null,raf=0;const pts=new Map();let pinch=null;
+ const zoom=z=>{zt=null;Z=Math.max(1,Math.min(12,z));proj.scale(R*Z);showTip(hover)};
+ const pal=()=>{const dk=root.dataset.theme==='dark'||(root.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+  return dk?{o1:'#3a2f52',o2:'#140e1f',land:'#5b4e7a',ls:'#7d6f99',gr:'rgba(255,255,255,.07)',rt:'#ff9a5a',hub:'#f6b85c',txt:'#f4ede6',halo:'#140e1f',sl:'#ffd27a'}
+   :{o1:'#fbeee3',o2:'#e3bfae',land:'#ffffff',ls:'#dcc2b2',gr:'rgba(91,78,122,.10)',rt:'#d8622b',hub:'#5b4e7a',txt:'#2a2233',halo:'#ffffff',sl:'#5b4e7a'}};
+ function size(){const b=wrap.getBoundingClientRect();W=b.width;H=b.height;const d=devicePixelRatio||1;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);R=Math.max(40,Math.min(W,H)/2-16);proj.scale(R*Z).translate([W/2,H/2])}
+ const ro=new ResizeObserver(size);ro.observe(wrap);size();
+ const inO=r=>!OG||(r[7]||bases[0])===OG;
+ const shown=()=>routes.map((r,i)=>[r,i]).filter(([r])=>inO(r)&&(region==='all'||r[3]===region));
+ const oHub=()=>{const o=ORIG[OG||bases[0]];return[o[1],o[2]]};
+ const vis=p=>d3.geoDistance(p,[-rot[0],-rot[1]])<Math.PI/2-.03;
+ function draw(now){
+  const c=pal();ctx.clearRect(0,0,W,H);
+  let g=ctx.createRadialGradient(W/2-R*.35,H/2-R*.4,R*.1,W/2,H/2,R);g.addColorStop(0,c.o1);g.addColorStop(1,c.o2);
+  ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();path(grat);ctx.strokeStyle=c.gr;ctx.lineWidth=1;ctx.stroke();
+  if(land){ctx.beginPath();path(land);ctx.fillStyle=c.land;ctx.fill();ctx.strokeStyle=c.ls;ctx.lineWidth=.6;ctx.stroke()}
+  g=ctx.createRadialGradient(W/2-R*.3,H/2-R*.35,R*.2,W/2,H/2,R*1.02);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(.7,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,20,60,.28)');
+  ctx.beginPath();path({type:'Sphere'});ctx.fillStyle=g;ctx.fill();
+  const S=shown();
+  ctx.setLineDash([5,6]);ctx.lineDashOffset=reduce?0:-now/45;
+  const LS=r=>({type:'LineString',coordinates:[[org(r)[1],org(r)[2]],[r[1],r[2]]]});
+  for(const [r,i] of S){if(hover===i||sel===i)continue;ctx.beginPath();path(LS(r));ctx.strokeStyle=c.rt;ctx.globalAlpha=sel!=null?.14:.55;ctx.lineWidth=1.3;ctx.stroke()}
+  ctx.globalAlpha=1;ctx.setLineDash([]);
+  if(hover!=null&&hover!==sel){const r=routes[hover];ctx.beginPath();path(LS(r));ctx.strokeStyle=c.rt;ctx.lineWidth=2.6;ctx.stroke()}
+  // 선택한 노선: 다른 색·굵은 선 + 은은한 빛 + 움직이는 점
+  if(sel!=null){const r=routes[sel],a=[org(r)[1],org(r)[2]],b=[r[1],r[2]];
+   ctx.beginPath();path(LS(r));ctx.strokeStyle=c.sl;ctx.globalAlpha=.22;ctx.lineWidth=10;ctx.lineCap='round';ctx.stroke();
+   ctx.globalAlpha=1;ctx.beginPath();path(LS(r));ctx.lineWidth=3.2;ctx.stroke();ctx.lineCap='butt';
+   const t=reduce?.5:(now%3000)/3000,m=d3.geoInterpolate(a,b)(t);if(vis(m)){const [mx,my]=proj(m);ctx.beginPath();ctx.arc(mx,my,4.5,0,7);ctx.fillStyle=c.halo;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=c.sl;ctx.stroke()}}
+  ctx.font='600 12px "Noto Sans KR",sans-serif';ctx.textBaseline='middle';const boxes=[];
+  if(vis(HUB)){const [hx,hy]=proj(HUB);boxes.push([hx-6,hy-10,ctx.measureText(HL).width+20,20])}
+  const hit=b=>boxes.some(q=>b[0]<q[0]+q[2]&&b[0]+b[2]>q[0]&&b[1]<q[1]+q[3]&&b[1]+b[3]>q[1]);
+  const put=(t,x,y,b)=>{boxes.push(b);ctx.lineWidth=3;ctx.strokeStyle=c.halo;ctx.strokeText(t,x,y);ctx.fillStyle=c.txt;ctx.fillText(t,x,y)};
+  // 이름표: 점 주변 8방향 중 빈 자리를 찾고, 확대 상태(Z≥1.8)에서는 자리가 없어도 반드시 표시
+  const lab=(t,x,y,force)=>{const w=ctx.measureText(t).width,px=x-7;
+   const cand=[[px+7,y],[px-7-w,y],[px-w/2,y-14],[px-w/2,y+14],[px+7,y-13],[px+7,y+13],[px-7-w,y-13],[px-7-w,y+13]];
+   for(const [cx,cy] of cand){const b=[cx,cy-8,w,16];if(!hit(b)){put(t,cx,cy,b);return}}
+   if(force){const [cx,cy]=cand[0];put(t,cx,cy,[cx,cy-8,w,16])}};
+  const showLab=sel==null&&(Z>=1.8||(region!=='all'&&S.length<=16));
+  for(const [r,i] of S){const p=[r[1],r[2]];if(!vis(p))continue;const [x,y]=proj(p);
+   if(sel===i)continue;ctx.globalAlpha=sel!=null?.35:1;ctx.beginPath();ctx.arc(x,y,hover===i?5:3.5,0,7);ctx.fillStyle=c.rt;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=c.halo;ctx.stroke();ctx.globalAlpha=1;
+   if(hover===i||showLab)lab(`${r[0]}(${r[5]})`,x+7,y,hover===i||Z>=1.8)}
+  if(sel!=null){const r=routes[sel],p=[r[1],r[2]];if(vis(p)){const [x,y]=proj(p);ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fillStyle=c.sl;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=c.halo;ctx.stroke();
+   ctx.font='700 13px "Noto Sans KR",sans-serif';const t=`${r[0]}(${r[5]})`,w=ctx.measureText(t).width;ctx.lineWidth=4;ctx.strokeStyle=c.halo;ctx.strokeText(t,x+11,y);ctx.fillStyle=c.txt;ctx.fillText(t,x+11,y);const ft=FT(r,bases[0]);ctx.font='600 12px "Noto Sans KR",sans-serif';ctx.strokeText(ft,x+11,y+17);ctx.fillStyle=c.sl;ctx.fillText(ft,x+11,y+17);boxes.push([x+11,y-9,w,36]);ctx.font='600 12px "Noto Sans KR",sans-serif'}}
+  for(const k of new Set([...bases.slice(1),...S.map(([r])=>r[7])].filter(o=>o&&o!==bases[0]))){const o=ORIG[k],p=[o[1],o[2]];if(!vis(p))continue;const [x,y]=proj(p);ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle=c.hub;ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=c.halo;ctx.stroke();if(sel==null?(Z>=1.8||!routes.length):(routes[sel][7]||bases[0])===k)lab(`${o[0]}(${k})`,x+7,y+12,true)}
+  if(vis(HUB)){const [x,y]=proj(HUB),k=reduce?0:(now%1600)/1600;
+   ctx.beginPath();ctx.arc(x,y,5+k*14,0,7);ctx.strokeStyle=c.hub;ctx.globalAlpha=1-k;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
+   ctx.beginPath();ctx.arc(x,y,5.5,0,7);ctx.fillStyle=c.hub;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=c.halo;ctx.stroke();
+   ctx.lineWidth=3;ctx.strokeStyle=c.halo;ctx.strokeText(HL,x+9,y);ctx.fillStyle=c.txt;ctx.fillText(HL,x+9,y)}
+ }
+ function frame(now){
+  if(target){rot[0]+=(target[0]-rot[0])*.08;rot[1]+=(target[1]-rot[1])*.08;if(Math.abs(target[0]-rot[0])<.05&&Math.abs(target[1]-rot[1])<.05)target=null}
+  else if(auto&&!drag&&!reduce)rot[0]+=.05;
+  if(zt!=null){Z+=(zt-Z)*.08;if(Math.abs(zt-Z)<.01){Z=zt;zt=null}proj.scale(R*Z)}
+  raf=requestAnimationFrame(frame);proj.rotate(rot);try{draw(now)}catch(err){hover=null}}
+ raf=requestAnimationFrame(frame);
+ function aim(p){let t=[-p[0],Math.max(-60,Math.min(60,-p[1]))];while(t[0]-rot[0]>180)t[0]-=360;while(t[0]-rot[0]<-180)t[0]+=360;target=t}
+ function showTip(i){if(i==null){tip.hidden=true;return}const r=routes[i];if(!vis([r[1],r[2]])){tip.hidden=true;return}const [x,y]=proj([r[1],r[2]]);
+  tip.textContent=`${org(r)[0]}(${r[7]||bases[0]}) → ${r[0]}(${r[5]}) · ${FT(r,bases[0])}`;tip.hidden=false;tip.style.left=Math.min(W-10,Math.max(10,x))+'px';tip.style.top=(y-14)+'px'}
+ function nearest(mx,my){let best=null,bd=20;for(const [r,i] of shown()){const p=[r[1],r[2]];if(!vis(p))continue;const [x,y]=proj(p),d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=i}}return best}
+ const pos=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+ cv.addEventListener('pointerdown',e=>{const [x,y]=pos(e);pts.set(e.pointerId,[x,y]);auto=false;target=null;try{cv.setPointerCapture(e.pointerId)}catch(_){}
+  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),z:Z};drag=null}else{drag={x,y,r:rot.slice(),moved:false}}});
+ cv.addEventListener('pointermove',e=>{const [x,y]=pos(e);if(pts.has(e.pointerId))pts.set(e.pointerId,[x,y]);
+  if(pinch&&pts.size===2){const [a,b]=[...pts.values()];zoom(pinch.z*Math.hypot(a[0]-b[0],a[1]-b[1])/pinch.d);return}
+  if(drag){const k=70/(R*Z);if(Math.hypot(x-drag.x,y-drag.y)>4)drag.moved=true;rot[0]=drag.r[0]+(x-drag.x)*k;rot[1]=Math.max(-70,Math.min(70,drag.r[1]-(y-drag.y)*k));showTip(hover);return}
+  hover=nearest(x,y);cv.style.cursor=hover!=null?'pointer':'grab';showTip(hover)});
+ const up=e=>{pts.delete(e.pointerId);if(pinch){if(pts.size<2)pinch=null;drag=null;return}if(drag&&!drag.moved){const [x,y]=pos(e);const n=nearest(x,y);if(n!=null)api.pick(n);else if(sel!=null)api.clear()}drag=null};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);pinch=null;drag=null});
+ cv.addEventListener('wheel',e=>{e.preventDefault();auto=false;zoom(Z*Math.exp(-e.deltaY*.0015))},{passive:false});
+ wrap.querySelector('.zm').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.z;if(v==='in')zoom(Z*1.4);else if(v==='out')zoom(Z/1.4);else{sel=null;zoom(1);G&&G.focus(region)}});
+ cv.addEventListener('pointerleave',()=>{if(!drag){hover=null;showTip(null)}});
+ const api={
+  stop(){cancelAnimationFrame(raf);ro.disconnect()},
+  focus(reg){region=reg;hover=null;sel=null;zt=1;showTip(null);drawList(reg);
+   if(reg==='all'){auto=true;aim(oHub());return}
+   auto=false;const S=shown().map(([r])=>[r[1],r[2]]);
+   let lon=d3.mean(S,p=>p[0]),lat=d3.mean(S,p=>p[1]);aim(d3.geoInterpolate(oHub(),[lon,lat])(reg==='jp'||reg==='cn'?.6:.5))},
+  get o(){return OG},
+  setOrigin(o){OG=o;hover=null;sel=null;showTip(null)},
+  // 도착지 선택: 그 노선만 강조하고, 출발지~도착지가 화면에 꽉 차게 자동 확대
+  pick(i){const r=routes[i];if(!r)return;if(sel===i){api.clear();return}sel=i;hover=null;showTip(null);info(i);auto=false;
+   const a=org(r).slice(1),b=[r[1],r[2]],d=d3.geoDistance(a,b);aim(d3.geoInterpolate(a,b)(.5));
+   zt=Math.max(1,Math.min(10,.72/Math.max(.02,Math.sin(Math.min(d,Math.PI*.9)/2))));markList()},
+  clear(){sel=null;zt=1;markList();showTip(null)}
+ };
+ const markList=()=>list.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel));
+ return api;
+}
+
+function render(){drawBoard();drawInfo();drawRates();drawList();const a=AIR.find(x=>x.id===cur);if(document.body.dataset.view==='detail'&&a)initGlobe(a);else if(G){G.stop();G=null}}
+function route(){const h=location.hash.slice(1),a=AIR.find(x=>x.id===h);
+ if(a){cur=h;if(ctry!=='all')ctry=a.k;draft={};document.body.dataset.view='detail';document.title=a.n+' · 에어랭크'}
+ else{ctry=CT[h]?h:'all';document.body.dataset.view='home';document.title='에어랭크 Air Rank'+(ctry!=='all'?' · '+CT[ctry]:'')}
+ document.querySelectorAll('.gone[data-k]').forEach(g=>g.hidden=!(ctry==='all'||g.dataset.k===ctry));document.getElementById('gone-sec').hidden=![...document.querySelectorAll('.gone[data-k]')].some(g=>!g.hidden);
+ document.body.dataset.k=ctry;document.querySelectorAll('nav[aria-label="국가"] a[data-k]').forEach(x=>x.classList.toggle('on',x.dataset.k===ctry));
+ document.querySelector('.back').setAttribute('href',ctry==='all'?'#':'#'+ctry);
+ document.getElementById('hero-h').textContent=ctry==='all'?'한국인 리뷰로 고르는 항공사':CT[ctry]+' 항공사, 한국인 리뷰로 고르기';
+ document.getElementById('hero-sub').textContent=ctry==='all'?`항공사 ${AIR.length}곳을 FSC · 하이브리드·중견 · LCC로 나눴어요. 위에서 나라·지역별로 골라 볼 수도 있어요.`:!['kr','jp'].includes(ctry)?`스카이트랙스 2026 세계 10위 안에 든 ${CT[ctry]} 항공사예요. 같은 등급 안에서는 순위 순서로 놓았어요.`:ctry==='jp'?'일본 항공사 10곳을 FSC · 중견 · LCC로 나눴어요. 항공사를 누르면 상세 정보와 리뷰를 볼 수 있어요.':`국적 항공사 ${AIR.filter(x=>x.k==='kr').length}곳을 FSC · 하이브리드 · LCC로 나눴어요. 항공사를 누르면 상세 정보와 리뷰를 볼 수 있어요.`;
+ render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+route();
+(async()=>{try{
+ if(!window.claude||typeof claude.use!=='function')return;
+ const db=await claude.use('db');if(!db)return;
+ const u=await claude.use('user');ME=u?await u.id():null;DB=db;
+ const tm=setTimeout(()=>{const m=document.getElementById('msg');if(m&&!shared)m.textContent='공유 리뷰를 아직 불러오지 못했어요.'},10000);
+ db.collection('reviews').onSnapshot(sn=>{clearTimeout(tm);shared=sn.docs.map(d=>({...d.data(),_id:d.id})).filter(x=>x&&typeof x.a==='string'&&typeof x.txt==='string'&&x.s&&CAT.every(c=>typeof x.s[c[0]]==='number'&&x.s[c[0]]>=1&&x.s[c[0]]<=5));drawBoard();drawList();if(document.body.dataset.view==='detail')updScores()},()=>{clearTimeout(tm)});
+}catch(_){}})();
+}
+</script>
+</body>
+</html>
