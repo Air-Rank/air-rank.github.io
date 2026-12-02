@@ -528,6 +528,55 @@ footer{background:light-dark(#fff,#15181d);border-top:1px solid var(--line)}
 .rv .edb+.del{margin-left:6px}
 .edtag{font-size:12px;color:var(--sub)}
 #r-trip:not(:has([aria-pressed=true])){outline:2px dashed light-dark(#f0b8a6,#8a4a35);outline-offset:3px;border-radius:999px}
+
+/* ===== 모바일 가독성 보강 ===== */
+.ac-rk.m{display:none}
+#go-rv{white-space:nowrap}
+body[data-view=detail] #go-rv{width:auto;height:48px;padding:0 18px;border-radius:999px;font:800 15px var(--ff);gap:4px;box-shadow:0 8px 22px rgba(255,90,54,.35)}
+@media(max-width:760px){
+ header{transition:transform .25s ease}
+ body.hdr-hide header{transform:translateY(-100%)}
+ .dnav{transition:top .25s ease}
+ body.hdr-hide .dnav{top:0}
+ body.hdr-hide #info .sub3,body.hdr-hide #info #rsec,body.hdr-hide #info #scores,body.hdr-hide #rv-panel{scroll-margin-top:64px}
+}
+@media(max-width:600px){
+ /* 필터: 한 줄 가로 스크롤 */
+ #fbar{flex-direction:column;align-items:stretch!important;gap:10px!important}
+ #fbar .fchips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:0 -16px;padding:2px 16px 4px;-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+ #fbar .fchips::-webkit-scrollbar{display:none}
+ #fbar .fchips{width:calc(100% + 32px);max-width:calc(100% + 32px);box-sizing:border-box;align-self:auto}
+ #fbar .fchips button{flex:none}
+ #fbar .fsep{flex:none;align-self:center}
+ #fbar .fsort{align-self:stretch;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0;min-width:0}
+ #fbar .fsort{max-width:100%;box-sizing:border-box}
+ #fbar .fsort select{flex:0 1 auto;min-width:0;max-width:calc(100% - 44px);width:auto}
+ /* 항공사 카드: 더 촘촘하게 */
+ .seats .seatw>.seat.ac{padding:14px 14px 14px!important;gap:8px}
+ .ac-top{padding-right:78px}
+ .ac .bdg{width:40px!important;height:40px!important}
+ .ac-nm b{font-size:16.5px}
+ .ac-top .ac-rk{display:none}
+ .ac-rk.m{display:inline-block}
+ .ac-mid{justify-content:flex-start;flex-wrap:wrap;gap:4px 10px;padding:0;background:none}
+ .ac-score b{font-size:17px}
+ .ac .cchips{gap:4px}
+ .ac .qk i{font-size:12px;padding:3px 8px}
+ .seatw .cmpb{top:14px;bottom:auto;right:14px;font-size:12px;padding:5px 10px;min-height:30px}
+ /* 상세: 한눈에 요약을 한 줄씩 */
+ .qkd{gap:6px}
+ .qkd>div{grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;padding:10px 12px}
+ .qkd strong{text-align:right;font-size:15.5px}
+ .qkd small{grid-column:1/-1}
+ /* 관련 항공사 칩: 줄마다 가로 스크롤 */
+ .chips2{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 6px}
+ .chips2::-webkit-scrollbar{display:none}
+ .chips2>*{flex:none}
+ /* 본문 여백·글자 */
+ #info .sub3{margin-top:24px;padding-top:18px}
+ .note{font-size:13.5px}
+ body[data-view=detail] #go-rv{right:14px;bottom:16px;height:46px;font-size:14.5px}
+}
 </style>
 <script>try{var t=localStorage.getItem('ar-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -596,7 +645,7 @@ footer{background:light-dark(#fff,#15181d);border-top:1px solid var(--line)}
 <div class="cmpbar" id="cmpbar" hidden role="region" aria-label="항공사 비교"><div class="cmpbar-in"><div class="cmpbar-l" id="cmpbar-l"></div><div class="cmpbar-r"><button type="button" id="cmp-clear" class="cmp-ghost">비우기</button><button type="button" id="cmp-open" class="cmp-go">비교 보기</button></div></div></div>
 <dialog id="cmp-dlg" aria-labelledby="cmp-h"><div class="cmp-hd"><h2 id="cmp-h">항공사 비교</h2><button type="button" id="cmp-x" aria-label="닫기">✕</button></div><div id="cmp-body"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
-<button type="button" id="go-rv" aria-label="리뷰 남기기로 이동">리뷰하러<br>가실래요?</button>
+<button type="button" id="go-rv" aria-label="리뷰 남기기로 이동">✏️ 리뷰 쓰기</button>
 <section class="band" id="detail-sec">
   <div class="wrap"><a class="back" href="#">← 전체 항공사 보기</a></div>
   <div class="wrap detail">
@@ -970,7 +1019,7 @@ function drawBoard(){
   <div class="stub"><span class="rank">${t.rank}</span><span class="nm">${L.nm}</span><small>${L.desc}</small></div>
   <div class="seats">${AIR.filter(a=>a.t===t.id&&IN(a)).map((a,i)=>[a,i]).sort(SORTF).map(x=>x[0]).map(a=>`<div class="seatw"><button class="seat ac" data-id="${a.id}" aria-pressed="${a.id===cur}">
    <span class="ac-top">${BADGE(a)}<span class="ac-nm"><b>${a.n}</b><small>${FLG(a)} ${a.c} · ${a.hub}</small></span>${a.wr?`<span class="ac-rk${a.wr<=3?' top':''}">세계 ${a.wr}위</span>`:''}</span>
-   <span class="ac-mid"><span class="ac-score"><span class="star">★</span><b>${fmt(avg(a.id))}</b><small>리뷰 ${list(a.id).length}개</small></span><span class="ac-st s${a.star||0}">${a.star?`${'★'.repeat(a.star)} ${a.star}성`:'등급 없음'}</span></span>
+   <span class="ac-mid"><span class="ac-score"><span class="star">★</span><b>${fmt(avg(a.id))}</b><small>리뷰 ${list(a.id).length}개</small></span>${a.wr?`<span class="ac-rk m${a.wr<=3?' top':''}">세계 ${a.wr}위</span>`:''}<span class="ac-st s${a.star||0}">${a.star?`${'★'.repeat(a.star)} ${a.star}성`:'등급 없음'}</span></span>
    ${(ALB(a)||FLB(a)||a.tag)?`<span class="cchips">${a.tag?`<span class="tag">${a.tag}</span>`:''}${ALB(a)}${FLB(a)}</span>`:''}${QKH(a)}${(()=>{const t=TOPT(a.id,2);return t.length?`<span class="tgs">${t.map(([k,n])=>TGCH(k,n)).join('')}</span>`:''})()}</button><button type="button" class="cmpb" data-cmp="${a.id}" aria-pressed="${CMP.includes(a.id)}" aria-label="${a.n} 비교 담기">${CMP.includes(a.id)?'✓ 비교 중':'+ 비교 담기'}</button></div>`).join('')}</div>
  </article>`}).join('');
  DRAWPOP();
@@ -1026,6 +1075,10 @@ const DISC='<p class="note disc">※ 참고용 정보예요. 실제와 다를 �
 
 {const H=()=>{const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hdr',h.offsetHeight+'px')};H();addEventListener('resize',H);addEventListener('load',H)}
 
+/* 모바일: 아래로 스크롤하면 상단 바 숨김 */
+{let ly=scrollY,tk=false;const mq=matchMedia('(max-width:760px)');addEventListener('scroll',()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{const y=scrollY,d=y-ly;
+ if(!mq.matches||y<120)document.body.classList.remove('hdr-hide');else if(d>8)document.body.classList.add('hdr-hide');else if(d<-8)document.body.classList.remove('hdr-hide');
+ if(Math.abs(d)>8||y<120)ly=y;tk=false})},{passive:true})}
 /* 허브 공항 사진 (위키미디어 공용, 라이선스 확인분만) */
 const HUBPIC={"ICN": ["Incheon-international-airport.jpg", "ckgodman (Pixabay)", "CC0", "인천국제공항"], "NRT": ["Narita_International_Airport,_Terminal_1.JPG", "Terence Ong", "CC BY 2.5", "나리타국제공항"], "HND": ["JA13XJ_Japan_Airlines_Airbus_A350-941_Haneda_Airport_-_Terminal_1.jpg", "takeshi98", "CC BY 2.0", "하네다공항"], "HKG": ["Hong_Kong_International_Airport,_Terminal_1,_Boarding_gate_521_and_522.jpg", "Malcolm Koo", "CC BY 4.0", "홍콩국제공항"], "SIN": ["Singapore_Airport,_Jewel_Changi,_20230722_(1)_(53337065497).jpg", "Takeshi Aida", "CC BY-SA 2.0", "싱가포르 창이공항"], "TPE": ["Taiwan_Taoyuan_International_Airport_-_Terminal_1.jpg", "毛貓大少爺", "CC BY-SA 2.0", "타이베이 타오위안국제공항"], "DOH": ["Hamad_International_Airport_Doha_Qatar_7.jpg", "Arne Müseler / arne-mueseler.com", "CC BY-SA 3.0", "도하 하마드국제공항"], "BKK": ["Suvarnabhumi_Airport,_Hall,_Bangkok,_Thailand.jpg", "Vyacheslav Argenberg", "CC BY 4.0", "방콕 수완나품공항"], "DXB": ["1_Dubai_International_Airport_Terminal_3.jpg", "EditQ", "CC0", "두바이국제공항"], "IST": ["IstanbulAirport_(1).jpg", "CeeGee", "CC BY-SA 4.0", "이스탄불공항"], "FRA": ["Flughafen_Frankfurt,_Terminal_1,_Abflug.jpg", "Wikisaar", "CC BY-SA 4.0", "프랑크푸르트공항"], "LHR": ["Terminal_5_at_London_Heathrow_Airport,_2008.jpg", "Warren Rohner", "CC BY-SA 2.0", "런던 히스로공항"], "CDG": ["Aéroport_Paris-Charles-de-Gaulle_terminal_2E_le_19_avril_2017_-_2.jpg", "Lionel Allorge", "CC BY-SA 3.0", "파리 샤를드골공항"], "KUL": ["Kuala_Lumpur_International_Airport_20240509.jpg", "Eugene Ormandy", "CC0", "쿠알라룸푸르국제공항"]};
 const HUBOF={"ke": "ICN", "yp": "ICN", "tw": "ICN", "pa": "ICN", "lj": "ICN", "7c": "ICN", "ze": "ICN", "jl": "NRT", "nh": "HND", "gk": "NRT", "ij": "NRT", "zg": "NRT", "sq": "SIN", "qr": "DOH", "cx": "HKG", "tk": "IST", "ek": "DXB", "af": "CDG", "br": "TPE", "jx": "TPE", "lh": "FRA", "vs": "LHR", "tg": "BKK", "mh": "KUL", "ba": "LHR", "ak": "KUL", "tr": "SIN", "pg": "BKK", "ci": "TPE", "hx": "HKG", "uo": "HKG", "fz": "DXB", "it": "TPE", "d7": "KUL", "hb": "HKG", "4y": "FRA"};
