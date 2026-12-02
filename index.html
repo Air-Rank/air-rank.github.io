@@ -1876,11 +1876,12 @@ if(SUPA.url&&SUPA.key&&!(window.claude&&typeof claude.use==='function')){
   const cnt=k=>POSTS.filter(x=>k==='all'||x.kind===k).length;
   const ps=POSTS.filter(x=>FK==='all'||x.kind===FK).sort((p,q)=>q.ts-p.ts);
   L.innerHTML='<h3 style="font-size:17px;margin:0 0 8px">올라온 건의 '+POSTS.length+'건</h3><div class="trip" id="sg-f" role="group" aria-label="건의 종류 거르기" style="margin-bottom:6px">'+[['all','전체']].concat(Object.entries(KN)).map(([k,n])=>'<button type="button" data-f="'+k+'" aria-pressed="'+(FK===k)+'">'+n+' '+cnt(k)+'</button>').join('')+'</div>'+
-   (ps.length?ps.map(x=>'<div class="sg-it"><b>'+esc(KN[x.kind])+'</b>'+(x.air?esc(String(x.air).slice(0,60))+' · ':'')+'<span class="note">'+esc(new Date(x.ts).toLocaleDateString('ko-KR'))+'</span>'+(SDB&&ME_OWN(x)?'<button type="button" data-del="'+esc(x._id)+'">삭제</button>':'')+'<div style="white-space:pre-wrap">'+esc(x.txt)+'</div>'+(typeof x.src==='string'&&/^https:\/\//.test(x.src)?'<a class="note" href="'+esc(x.src)+'" target="_blank" rel="noopener noreferrer">근거 링크</a>':'')+'</div>').join(''):'<p class="note">아직 올라온 건의가 없어요. 첫 건의를 남겨주세요.</p>')};
- const ME_OWN=x=>SME&&x.uid===SME;
+   (ps.length?ps.map(x=>'<div class="sg-it"><b>'+esc(KN[x.kind])+'</b>'+(x.air?esc(String(x.air).slice(0,60))+' · ':'')+'<span class="note">'+esc(new Date(x.ts).toLocaleDateString('ko-KR'))+'</span>'+(ME_OWN(x)?'<button type="button" data-del="'+esc(x._id)+'">삭제</button>':'')+'<div style="white-space:pre-wrap">'+esc(x.txt)+'</div>'+(typeof x.src==='string'&&/^https:\/\//.test(x.src)?'<a class="note" href="'+esc(x.src)+'" target="_blank" rel="noopener noreferrer">근거 링크</a>':'')+'</div>').join(''):'<p class="note">아직 올라온 건의가 없어요. 첫 건의를 남겨주세요.</p>')};
+ let SMINE={};try{SMINE=JSON.parse(localStorage.getItem('ar-sg-mine')||'{}')||{}}catch(_){SMINE={}}
+ const ME_OWN=x=>SDB?(SME&&x.uid===SME):SUPA_OK?!!SMINE[x._id]:false;
  $('sg-list').addEventListener('click',async e=>{const f=e.target.closest('button[data-f]');if(f){FK=f.dataset.f;draw();return}
-  const b=e.target.closest('button[data-del]');if(!b||!SDB)return;if(!confirm('이 건의를 지울까요?'))return;
-  try{await SDB.collection('suggestions').doc(b.dataset.del).delete()}catch(_){$('sg-msg').textContent='지우지 못했어요.'}});
+  const b=e.target.closest('button[data-del]');if(!b||!(SDB||SUPA_OK))return;if(!confirm('이 건의를 지울까요?'))return;
+  try{if(SDB)await SDB.collection('suggestions').doc(b.dataset.del).delete();else{const id=b.dataset.del;const r=await fetch(SUPA.url.replace(/\/$/,'')+'/rest/v1/rpc/delete_suggestion',{method:'POST',headers:SH,body:JSON.stringify({sid:+id,token:SMINE[id]||''})});if(!r.ok)throw 0;delete SMINE[id];try{localStorage.setItem('ar-sg-mine',JSON.stringify(SMINE))}catch(_){}await sload()}}catch(_){$('sg-msg').textContent='지우지 못했어요.'}});
  const SUPA_OK=typeof SUPA!=='undefined'&&SUPA.url&&SUPA.key&&!(window.claude&&typeof claude.use==='function');
  const SH=SUPA_OK?{apikey:SUPA.key,'Content-Type':'application/json',...(SUPA.key.startsWith('sb_')?{}:{Authorization:'Bearer '+SUPA.key})}:null,SU=SUPA_OK?SUPA.url.replace(/\/$/,'')+'/rest/v1/suggestions':'';
  const sload=async()=>{const r=await fetch(SU+'?select=id,kind,air,txt,src,ts&order=ts.desc&limit=2000',{headers:SH});if(!r.ok)throw 0;POSTS=(await r.json()).map(x=>({...x,_id:x.id})).filter(ok);draw()};
@@ -1891,7 +1892,7 @@ if(SUPA.url&&SUPA.key&&!(window.claude&&typeof claude.use==='function')){
   const rec={kind,air,txt:txt.slice(0,1000),src,ts:Date.now()};btn.disabled=true;msg.textContent='올리는 중이에요…';
   try{
    if(SDB)await SDB.collection('suggestions').add({...rec,uid:SME||''});
-   else if(SUPA_OK){const r=await fetch(SU,{method:'POST',headers:{...SH,Prefer:'return=minimal'},body:JSON.stringify(rec)});if(!r.ok)throw 0;await sload()}
+   else if(SUPA_OK){const tok=crypto.getRandomValues(new Uint32Array(4)).join('-');const r=await fetch(SU+'?select=id',{method:'POST',headers:{...SH,Prefer:'return=representation'},body:JSON.stringify({...rec,tok})});if(!r.ok)throw 0;const j=await r.json();if(j[0]&&j[0].id!=null){SMINE[j[0].id]=tok;try{localStorage.setItem('ar-sg-mine',JSON.stringify(SMINE))}catch(_){}}await sload()}
    else{msg.textContent=window.claude?'로그인해야 건의를 올릴 수 있어요.':'지금은 건의를 올릴 수 없어요.';return}
    $('sg-txt').value='';$('sg-src').value='';msg.textContent='건의를 올렸어요. 고마워요!'
   }catch(err){msg.textContent=err&&err.code==='invalid_argument'?'이 페이지에서는 건의를 올릴 권한이 없어요.':'건의를 올리지 못했어요. 잠시 뒤 다시 해 주세요.'}finally{btn.disabled=false}});
