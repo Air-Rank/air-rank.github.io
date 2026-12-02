@@ -515,6 +515,19 @@ footer{background:light-dark(#fff,#15181d);border-top:1px solid var(--line)}
 .hp-cr:hover{color:#fff;text-decoration:underline}
 @media(max-width:600px){.hp-cr{top:auto;bottom:8px;right:8px;max-width:calc(100% - 16px);font-size:10.5px}.dcover.has-ph{padding-bottom:40px}}
 .ph-cred{margin-top:14px;font-size:13px;color:var(--sub)}.ph-cred summary{cursor:pointer;font-weight:600}.ph-cred ul{margin:8px 0;padding-left:18px;columns:2 260px;line-height:1.7}.ph-cred a{color:var(--skyt)}
+
+.hp-img.dk,.hp-cr.dk{display:none}
+:root[data-theme=dark] .hp-img.lt,:root[data-theme=dark] .hp-cr.lt{display:none}
+:root[data-theme=dark] .hp-img.dk{display:block}:root[data-theme=dark] .hp-cr.dk{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hp-img.lt,:root:not([data-theme=light]) .hp-cr.lt{display:none}:root:not([data-theme=light]) .hp-img.dk{display:block}:root:not([data-theme=light]) .hp-cr.dk{display:block}}
+.edbn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--sky2);color:var(--skyt);font-weight:700;font-size:14px}
+.edbn[hidden]{display:none}
+.edbn button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 12px;font:600 13px var(--ff);cursor:pointer}
+.rv .edb{margin-left:auto}
+.rv .edb,.rv .del{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:8px;padding:3px 9px;font:600 12.5px var(--ff);cursor:pointer}
+.rv .edb+.del{margin-left:6px}
+.edtag{font-size:12px;color:var(--sub)}
+#r-trip:not(:has([aria-pressed=true])){outline:2px dashed light-dark(#f0b8a6,#8a4a35);outline-offset:3px;border-radius:999px}
 </style>
 <script>try{var t=localStorage.getItem('ar-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -593,7 +606,7 @@ footer{background:light-dark(#fff,#15181d);border-top:1px solid var(--line)}
       <form id="form" style="margin-top:14px">
         <div>
           <label for="r-0">탑승 노선 <span class="note" style="font-weight:400">(선택)</span></label>
-          <div class="trip" id="r-trip" role="group" aria-label="편도 왕복"><button type="button" data-trip="ow" aria-pressed="true">편도</button><button type="button" data-trip="rt" aria-pressed="false">왕복</button></div>
+          <div class="trip" id="r-trip" role="group" aria-label="편도 왕복"><button type="button" data-trip="ow" aria-pressed="false">편도</button><button type="button" data-trip="rt" aria-pressed="false">왕복</button></div>
           <div id="rtpick" class="rtpick"></div>
           <button type="button" id="r-add" class="r-add">+ 경유지 추가</button>
           <details class="hintd" id="r-hint"><summary>노선은 이렇게 골라요</summary><p class="note" style="margin:6px 0 0;font-size:13px">칸을 누르면 이 항공사 취항지가 모두 나와요(인천이 맨 위). 도시 이름(오사카)이나 공항 코드(KIX)로 좁혀서 고르세요. 갈아탔다면 경유지를 추가하세요.<br><b>편도</b>는 이 항공사 취항지 목록에 있는 공항이면 출발·도착을 자유롭게 고를 수 있어요(예: 나트랑 → 인천). <b>왕복</b>은 이 항공사가 직접 다니는 구간만 고를 수 있어요. 다른 항공사 편으로 갈아탄 구간이 있다면 그 구간은 빼고, 후기에 적어 주세요.</p></details>
@@ -625,6 +638,7 @@ footer{background:light-dark(#fff,#15181d);border-top:1px solid var(--line)}
           <textarea id="txt" maxlength="600" placeholder="기내식, 수하물, 지연 대응 등 다른 분께 도움이 될 이야기를 남겨주세요"></textarea>
         </div>
         <p id="msg" class="note" role="status" style="margin:0"></p>
+        <div class="edbn" id="ed-bn" hidden><span>✏️ 내가 쓴 리뷰를 수정하고 있어요</span><button type="button" id="ed-cancel">수정 취소</button></div>
         <button class="go" type="submit">리뷰 등록</button>
       </form>
       <div id="list" style="margin-top:20px"></div>
@@ -1016,13 +1030,21 @@ const DISC='<p class="note disc">※ 참고용 정보예요. 실제와 다를 �
 const HUBPIC={"ICN": ["Incheon-international-airport.jpg", "ckgodman (Pixabay)", "CC0", "인천국제공항"], "NRT": ["Narita_International_Airport,_Terminal_1.JPG", "Terence Ong", "CC BY 2.5", "나리타국제공항"], "HND": ["JA13XJ_Japan_Airlines_Airbus_A350-941_Haneda_Airport_-_Terminal_1.jpg", "takeshi98", "CC BY 2.0", "하네다공항"], "HKG": ["Hong_Kong_International_Airport,_Terminal_1,_Boarding_gate_521_and_522.jpg", "Malcolm Koo", "CC BY 4.0", "홍콩국제공항"], "SIN": ["Singapore_Airport,_Jewel_Changi,_20230722_(1)_(53337065497).jpg", "Takeshi Aida", "CC BY-SA 2.0", "싱가포르 창이공항"], "TPE": ["Taiwan_Taoyuan_International_Airport_-_Terminal_1.jpg", "毛貓大少爺", "CC BY-SA 2.0", "타이베이 타오위안국제공항"], "DOH": ["Hamad_International_Airport_Doha_Qatar_7.jpg", "Arne Müseler / arne-mueseler.com", "CC BY-SA 3.0", "도하 하마드국제공항"], "BKK": ["Suvarnabhumi_Airport,_Hall,_Bangkok,_Thailand.jpg", "Vyacheslav Argenberg", "CC BY 4.0", "방콕 수완나품공항"], "DXB": ["1_Dubai_International_Airport_Terminal_3.jpg", "EditQ", "CC0", "두바이국제공항"], "IST": ["IstanbulAirport_(1).jpg", "CeeGee", "CC BY-SA 4.0", "이스탄불공항"], "FRA": ["Flughafen_Frankfurt,_Terminal_1,_Abflug.jpg", "Wikisaar", "CC BY-SA 4.0", "프랑크푸르트공항"], "LHR": ["Terminal_5_at_London_Heathrow_Airport,_2008.jpg", "Warren Rohner", "CC BY-SA 2.0", "런던 히스로공항"], "CDG": ["Aéroport_Paris-Charles-de-Gaulle_terminal_2E_le_19_avril_2017_-_2.jpg", "Lionel Allorge", "CC BY-SA 3.0", "파리 샤를드골공항"], "KUL": ["Kuala_Lumpur_International_Airport_20240509.jpg", "Eugene Ormandy", "CC0", "쿠알라룸푸르국제공항"]};
 const HUBOF={"ke": "ICN", "yp": "ICN", "tw": "ICN", "pa": "ICN", "lj": "ICN", "7c": "ICN", "ze": "ICN", "jl": "NRT", "nh": "HND", "gk": "NRT", "ij": "NRT", "zg": "NRT", "sq": "SIN", "qr": "DOH", "cx": "HKG", "tk": "IST", "ek": "DXB", "af": "CDG", "br": "TPE", "jx": "TPE", "lh": "FRA", "vs": "LHR", "tg": "BKK", "mh": "KUL", "ba": "LHR", "ak": "KUL", "tr": "SIN", "pg": "BKK", "ci": "TPE", "hx": "HKG", "uo": "HKG", "fz": "DXB", "it": "TPE", "d7": "KUL", "hb": "HKG", "4y": "FRA"};
 const AIRPIC={nh:['nh.jpg','mackwo7','Pixabay','https://pixabay.com/','ANA 여객기 이륙'],jl:['jl.jpg','cegoh','Pixabay','https://pixabay.com/','나리타공항의 일본항공 여객기'],af:['af.jpg','Sam','Unsplash','https://unsplash.com/','에어프랑스 여객기 착륙'],ke:['ke.jpg','David Syphers','Unsplash','https://unsplash.com/','대한항공 여객기 이륙']};
-const HPIC=a=>{const q=AIRPIC[a.id];if(q)return{src:q[0],small:q[0],page:q[3],by:q[1],lic:q[2]+' 라이선스',ap:q[4],own:1};const c=HUBOF[a.id],p=c&&HUBPIC[c];if(!p)return null;const f=encodeURIComponent(p[0]);return{src:`https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=1280`,small:`https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=480`,page:`https://commons.wikimedia.org/wiki/File:${f}`,by:p[1],lic:p[2],ap:p[3]}};
-const HPIMG=(a,sm)=>{const p=HPIC(a);return p?`<img class="hp-img" src="${sm?p.small:p.src}" alt="${p.ap} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="const c=this.parentNode;c.classList.remove('has-ph');c.querySelectorAll('.hp-cr').forEach(e=>e.remove());this.remove()">`:''};
-const HPCR=a=>{const p=HPIC(a);return p?`<a class="hp-cr" href="${p.page}" target="_blank" rel="noopener">📷 ${p.own?`${esc(p.by)} · ${p.lic}`:`${p.ap} · ${esc(p.by)} · ${p.lic} · 위키미디어 공용`}</a>`:''};
+const HPIC=a=>{if(!(a.wr&&a.wr<=10))return null;const q=AIRPIC[a.id];if(q)return{src:q[0],small:q[0],page:q[3],by:q[1],lic:q[2]+' 라이선스',ap:q[4],own:1};const c=HUBOF[a.id],p=c&&HUBPIC[c];if(!p)return null;const f=encodeURIComponent(p[0]);return{src:`https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=1280`,small:`https://commons.wikimedia.org/wiki/Special:FilePath/${f}?width=480`,page:`https://commons.wikimedia.org/wiki/File:${f}`,by:p[1],lic:p[2],ap:p[3]}};
+const PGIMG=()=>`<img class="hp-img pg lt" src="hero.jpg" alt="" loading="lazy" decoding="async"><img class="hp-img pg dk" src="hero-night.jpg" alt="" loading="lazy" decoding="async">`;
+const HPIMG=(a,sm)=>{const p=HPIC(a);if(!p)return PGIMG();return p?`<img class="hp-img" src="${sm?p.small:p.src}" alt="${p.ap} 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="const c=this.parentNode;c.classList.remove('has-ph');c.querySelectorAll('.hp-cr').forEach(e=>e.remove());this.remove()">`:''};
+const HPCR=a=>{const p=HPIC(a);if(!p)return `<a class="hp-cr lt" href="https://unsplash.com/photos/Dxci7b5i11s" target="_blank" rel="noopener">📷 Michael Pointner · Unsplash</a><a class="hp-cr dk" href="https://unsplash.com/photos/R-4BizknlZ0" target="_blank" rel="noopener">📷 Justin Lim · Unsplash</a>`;return p?`<a class="hp-cr" href="${p.page}" target="_blank" rel="noopener">📷 ${p.own?`${esc(p.by)} · ${p.lic}`:`${p.ap} · ${esc(p.by)} · ${p.lic} · 위키미디어 공용`}</a>`:''};
+
+document.querySelector('a.logo').addEventListener('click',e=>{e.preventDefault();
+ const q=document.getElementById('q');if(q&&q.value){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}))}
+ const fb=document.querySelector('#fbar button[data-s=""]');if(fb&&fb.getAttribute('aria-pressed')!=='true')fb.click();
+ const g=document.getElementById('guide-acc');if(g&&g.classList.contains('open'))document.getElementById('gacc-btn').click();
+ if(location.hash&&location.hash!=='#'){history.pushState(null,'',location.pathname+location.search);dispatchEvent(new HashChangeEvent('hashchange'))}
+ scrollTo({top:0,behavior:'auto'})});
 function DRAWPOP(){const pr=document.getElementById('pop-row'),sec=document.getElementById('pop');if(!pr||!sec)return;
  const L=AIR.filter(a=>IN(a)&&a.wr).sort((p,q)=>p.wr-q.wr).slice(0,10);sec.hidden=!!QS||L.length<3;
  document.getElementById('pop-h').textContent=ctry==='all'&&SF===''?'스카이트랙스 2026 세계 TOP 10':`이 조건의 스카이트랙스 상위 ${L.length}곳`;
- pr.innerHTML=L.map(a=>`<button type="button" class="popc" data-id="${a.id}"><span class="popc-cv cv-${a.k||'kr'}${HPIC(a)?' has-ph':''}">${HPIMG(a,1)}<span class="popc-rk">세계 ${a.wr}위</span>${BADGE(a,1)}<span class="popc-fl">${FLG(a)}</span></span><span class="popc-bd"><b>${a.n}</b><span class="popc-st s${a.star||0}">${a.star?`${'★'.repeat(a.star)} ${a.star}성`:'등급 없음'}</span><span class="popc-sc"><span class="star">★</span> ${fmt(avg(a.id))} <small>리뷰 ${list(a.id).length}개</small></span><span class="popc-meta">${a.ally&&a.ally!=='없음'?a.ally+' · ':''}${a.c}</span></span></button>`).join('')}
+ pr.innerHTML=L.map(a=>`<button type="button" class="popc" data-id="${a.id}"><span class="popc-cv cv-${a.k||'kr'} has-ph">${HPIMG(a,1)}<span class="popc-rk">세계 ${a.wr}위</span>${BADGE(a,1)}<span class="popc-fl">${FLG(a)}</span></span><span class="popc-bd"><b>${a.n}</b><span class="popc-st s${a.star||0}">${a.star?`${'★'.repeat(a.star)} ${a.star}성`:'등급 없음'}</span><span class="popc-sc"><span class="star">★</span> ${fmt(avg(a.id))} <small>리뷰 ${list(a.id).length}개</small></span><span class="popc-meta">${a.ally&&a.ally!=='없음'?a.ally+' · ':''}${a.c}</span></span></button>`).join('')}
 document.getElementById('pop-row').addEventListener('click',e=>{const b=e.target.closest('.popc');if(b)location.hash=b.dataset.id});
 const DCS=a=>{const o=avg(a.id);return `<span class="star">★</span><b>${fmt(o)}</b><small>이용자 별점 · 리뷰 ${list(a.id).length}개</small>${a.wr?`<span class="dc-wr">🏆 스카이트랙스 세계 ${a.wr}위</span>`:''}<button type="button" class="dc-rv" data-to="#rv-panel">✏️ 리뷰 쓰기</button>`};
 function DNAV(){const n=document.getElementById('dnav');if(!n)return;const out=[],seen=new Set();
@@ -1033,7 +1055,7 @@ function DNAV(){const n=document.getElementById('dnav');if(!n)return;const out=[
 document.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(!b)return;const t=document.querySelector(b.dataset.to);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(b.dataset.to==='#rv-panel'){const f=t.querySelector('input,select,textarea,button');if(f)setTimeout(()=>f.focus({preventScroll:true}),450)}}});
 function drawInfo(){
  const a=AIR.find(x=>x.id===cur),t0=TIERS.find(x=>x.id===a.t),t={...t0,...(t0[a.k]||{})},o=avg(a.id);
- document.getElementById('info').innerHTML=`<div class="dcover cv-${a.k||'kr'}${HPIC(a)?' has-ph':''}">${HPIMG(a)}${HPCR(a)}<span class="tag dc-tag">${TL[a.t]}${a.t==='hsc'&&a.k==='jp'?' · 중견 항공사':''}</span>
+ document.getElementById('info').innerHTML=`<div class="dcover cv-${a.k||'kr'} has-ph">${HPIMG(a)}${HPCR(a)}<span class="tag dc-tag">${TL[a.t]}${a.t==='hsc'&&a.k==='jp'?' · 중견 항공사':''}</span>
   <div class="nm-row">${BADGE(a,1)}<h2>${a.n}</h2>${FLG(a)}${FLB(a)}${ALB(a)}${a.star?`<span class="strt-chip s${a.star}">${'★'.repeat(a.star)} 스카이트랙스 ${a.star}성급</span>`:`<span class="strt-chip s0" title="신생 항공사이거나 평가를 받지 않아 스카이트랙스 등급이 없어요">스카이트랙스 등급 없음 · 신생이거나 평가를 받지 않은 항공사예요</span>`}${a.site?`<a class="site" href="${a.site}" target="_blank" rel="noopener">공식 홈페이지 ↗</a>`:''}<button type="button" class="cmpb inl" data-cmp="${a.id}" aria-pressed="${CMP.includes(a.id)}">${CMP.includes(a.id)?'✓ 비교 중':'+ 비교 담기'}</button></div>${FLAG.has(a.id)?`<p class="flg-note">⚑ <b>플래그십</b>은 그 나라를 대표해 국제선을 띄우는 국적 항공사(flag carrier)라는 뜻이에요. 이 항공사는 위키백과 플래그 캐리어 목록에 올라 있어요.</p>`:''}
   <div class="dc-score" id="dc-score">${DCS(a)}</div></div><nav class="dnav" id="dnav" aria-label="이 항공사 정보 바로가기"></nav>
   <div class="facts"><div><span>항공사 코드</span><strong>${a.c}</strong></div><div><span>주요 거점</span><strong>${a.hub}</strong></div><div><span>항공 동맹</span><strong>${a.ally}</strong></div><div><span>주력 노선</span><strong>${a.type}</strong></div></div>
@@ -1141,12 +1163,23 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#cmp-x')){document.getElementById('cmp-dlg').close();return}
  const dl=document.getElementById('cmp-dlg');if(e.target===dl)dl.close()});
 {const g=document.getElementById('gacc-btn');if(g)g.addEventListener('click',()=>{const w=document.getElementById('guide-acc'),on=!w.classList.contains('open');w.classList.toggle('open',on);g.setAttribute('aria-expanded',on);const b=document.getElementById('gacc-body');if(on)b.removeAttribute('inert');else b.setAttribute('inert','')})}
+
+let EDIT=null;
+function EDUI(){const bn=document.getElementById('ed-bn'),sb=document.querySelector('#form button.go');if(bn)bn.hidden=!EDIT;if(sb)sb.textContent=EDIT?'수정 완료':(sb.dataset.lb||sb.textContent);}
+function EDSTART(k,t){const x=list(cur).find(r=>(k&&r._id===k)||String(r.ts)===t);if(!x)return;const sb=document.querySelector('#form button.go');if(sb&&!sb.dataset.lb)sb.dataset.lb=sb.textContent;
+ EDIT={k:x._id||'',t:String(x.ts),ts:x.ts,d:x.d,a:cur};const s=x.s||{};draft={};CAT.forEach(c=>{if(s[c[0]])draft[c[0]]=s[c[0]]});if(s.nf)draft.nf=true;
+ TGSEL=Array.isArray(s.tg)?s.tg.filter(k=>TGN[k]).slice(0,3):[];drawTG();drawRates();
+ document.querySelectorAll('#r-bt [data-bt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.bt===(s.bt||'')));
+ const cl=document.getElementById('cls');if(cl&&x.cls)cl.value=x.cls;document.getElementById('txt').value=x.txt||'';RT.load(x.route||'',s.tr);
+ document.getElementById('msg').textContent='';EDUI();const p=document.getElementById('rv-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}
+function EDEND(){EDIT=null;EDUI()}
+document.addEventListener('click',e=>{if(e.target.closest('#ed-cancel')){EDEND();document.getElementById('form').reset();draft={};TGSEL=[];drawTG();drawRates();document.getElementById('msg').textContent='수정을 취소했어요.'}});
 function drawList(){
  const r=list(cur),el=document.getElementById('list');
- el.innerHTML=r.length?r.slice().reverse().map(x=>`<div class="rv"><div class="meta"><span class="star">★ ${fmt(RS(x))}</span><span>${esc(x.route||'노선 미입력')}</span>${NOF(x.s)?'<span>기내식 없음</span>':''}<span>${esc(x.cls)}</span>${x.s&&x.s.bt==='n'?'<span>협동체</span>':x.s&&x.s.bt==='w'?'<span>광동체</span>':''}<span>${esc(x.d)}</span>${(!shared||(DB&&x.uid===ME)||(SB&&MINE[x._id]))?`<button class="del" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">삭제</button>`:''}</div>${TGOF(x).length?`<div class="tgs">${TGOF(x).map(k=>TGCH(k)).join('')}</div>`:''}<p>${esc(x.txt)}</p></div>`).join('')
+ el.innerHTML=r.length?r.slice().reverse().map(x=>`<div class="rv"><div class="meta"><span class="star">★ ${fmt(RS(x))}</span><span>${esc(x.route||'노선 미입력')}</span>${NOF(x.s)?'<span>기내식 없음</span>':''}<span>${esc(x.cls)}</span>${x.s&&x.s.bt==='n'?'<span>협동체</span>':x.s&&x.s.bt==='w'?'<span>광동체</span>':''}<span>${esc(x.d)}</span>${x.s&&typeof x.s.ed==='string'?`<span class="edtag">${esc(x.s.ed)} 수정됨</span>`:''}${(!shared||(DB&&x.uid===ME)||(SB&&MINE[x._id]))?`<button class="edb" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">수정</button><button class="del" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">삭제</button>`:''}</div>${TGOF(x).length?`<div class="tgs">${TGOF(x).map(k=>TGCH(k)).join('')}</div>`:''}<p>${esc(x.txt)}</p></div>`).join('')
  :`<div class="empty">아직 ${esc(AIR.find(a=>a.id===cur).n)} 리뷰가 없어요.<br>첫 번째 리뷰를 남겨주세요.</div>`;
 }
-document.getElementById('list').addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b)return;
+document.getElementById('list').addEventListener('click',async e=>{const eb=e.target.closest('.edb');if(eb){EDSTART(eb.dataset.k,eb.dataset.t);return}const b=e.target.closest('.del');if(!b)return;
  if(shared&&DB){try{await DB.collection('reviews').doc(b.dataset.k).delete()}catch(_){document.getElementById('msg').textContent='삭제하지 못했어요.'}return}
  if(shared&&SB){try{await SB.del(b.dataset.k)}catch(_){document.getElementById('msg').textContent='삭제하지 못했어요.'}return}
  reviews[cur]=list(cur).filter(x=>String(x.ts)!==b.dataset.t);save();render()});
@@ -1157,8 +1190,13 @@ document.getElementById('form').addEventListener('submit',async e=>{
  if(txt.length<5){msg.textContent='후기를 5자 이상 적어주세요.';return}
  {const rb=RT.bad();if(rb){msg.textContent=rb;return}}
  const now=new Date();
- const sc={...draft};delete sc.tg;if(TGSEL.length)sc.tg=TGSEL.slice(0,3);if(sc.nf){sc.nf=true;delete sc.food}else delete sc.nf;{const bt=(document.querySelector('#r-bt [aria-pressed=true]')||{}).dataset;if(bt&&bt.bt)sc.bt=bt.bt;else delete sc.bt}
+ const sc={...draft};delete sc.tg;if(TGSEL.length)sc.tg=TGSEL.slice(0,3);delete sc.tr;{const tv=RT.tripv();if(tv)sc.tr=tv}if(sc.nf){sc.nf=true;delete sc.food}else delete sc.nf;{const bt=(document.querySelector('#r-bt [aria-pressed=true]')||{}).dataset;if(bt&&bt.bt)sc.bt=bt.bt;else delete sc.bt}
  const rec={s:sc,txt,route:RT.val(),cls:document.getElementById('cls').value,d:now.toLocaleDateString('ko-KR'),ts:now.getTime()};
+ if(EDIT){const ed=EDIT;rec.ts=ed.ts;rec.d=ed.d;sc.ed=now.toLocaleDateString('ko-KR');
+  const done=()=>{EDEND();draft={};TGSEL=[];{const m=document.getElementById('tg-msg');delete m.dataset.keep;m.textContent=''}drawTG();e.target.reset();msg.textContent='리뷰를 수정했어요.';drawRates()};
+  if(DB&&shared){try{await DB.collection('reviews').doc(ed.k).set({...rec,a:cur,uid:ME||''})}catch(err){msg.textContent='리뷰를 수정하지 못했어요. 잠시 후 다시 시도해 주세요.';return}done();return}
+  if(SB&&shared){try{await SB.upd(ed.k,rec)}catch(err){msg.textContent='리뷰를 수정하지 못했어요. 잠시 후 다시 시도해 주세요.';return}done();return}
+  reviews[cur]=list(cur).map(r=>String(r.ts)===ed.t?rec:r);save();done();render();return}
  if(DB&&shared){try{await DB.collection('reviews').add({...rec,a:cur,uid:ME||''})}catch(err){msg.textContent=err&&err.code==='invalid_argument'?'이 페이지에서는 리뷰를 쓸 권한이 없어요.':'리뷰를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.';return}
   draft={};TGSEL=[];{const m=document.getElementById('tg-msg');delete m.dataset.keep;m.textContent=''}drawTG();e.target.reset();msg.textContent='리뷰가 등록됐어요. 모두에게 보여요!';drawRates();return}
  if(SB&&shared){try{await SB.add({...rec,a:cur})}catch(err){msg.textContent='리뷰를 저장하지 못했어요. 잠시 후 다시 시도해 주세요.';return}
@@ -1752,7 +1790,7 @@ const RT=(()=>{let vals=[],nodes={},adj={},bases=[],trip='ow';const $=i=>documen
   return ''};
  return{setup(){const a=air();if(!a||!$('rtpick'))return;const on=has();
    ['rtpick','r-add','r-hint','r-trip'].forEach(k=>$(k).hidden=!on);$('route').hidden=on;if(!on)return;
-   build(a);trip='ow';const first=nodes.ICN?'ICN':bases.find(b=>nodes[b]);vals=[first?lab(first):'',''];draw()},
+   build(a);trip=null;const first=nodes.ICN?'ICN':bases.find(b=>nodes[b]);vals=[first?lab(first):'',''];draw()},
   init(){const P=$('rtpick');
    P.addEventListener('input',e=>{const t=e.target.closest('input');if(!t)return;const i=+t.dataset.i;vals[i]=t.value;open(i,t.value)});
    P.addEventListener('focusin',e=>{const t=e.target.closest('[role=combobox]');if(!t)return;close();open(+t.dataset.i,'');t.select()});
@@ -1766,7 +1804,11 @@ const RT=(()=>{let vals=[],nodes={},adj={},bases=[],trip='ow';const $=i=>documen
    $('r-trip').addEventListener('click',e=>{const b=e.target.closest('[data-trip]');if(!b)return;trip=b.dataset.trip;draw()});
    $('r-add').addEventListener('click',()=>{if(vals.length>=MAXV+2)return;vals.splice(vals.length-1,0,'');draw();$('r-'+(vals.length-2)).focus()});
    $('form').addEventListener('reset',()=>setTimeout(()=>RT.setup()))},
-  bad(){return has()?check():''},
+  bad(){if(!has())return '';if(!trip)return '편도인지 왕복인지 먼저 골라주세요.';return check()},
+  tripv(){return has()?trip:null},
+  load(str,tr){const a=air();if(!a)return;if(!has()){$('route').value=str||'';return}build(a);trip=tr==='ow'||tr==='rt'?tr:/⇄|\(왕복\)/.test(str||'')?'rt':(str?'ow':null);
+   const parts=String(str||'').replace(/\s*\(왕복\)\s*$/,'').split(/\s*(?:→|⇄)\s*/).filter(Boolean);const find=n=>Object.keys(nodes).find(c=>c===n||nodes[c]===n);const cs=parts.map(find);
+   if(cs.length>=2&&cs.every(Boolean))vals=cs.map(lab);else{const first=nodes.ICN?'ICN':bases.find(b=>nodes[b]);vals=[first?lab(first):'','']}draw()},
   val(){if(!has())return $('route').value.trim();if(check()||vals.slice(1).every(v=>!v.trim()))return '';
    const cs=vals.map(v=>code(v.trim())),ns=cs.map(c=>nodes[c]);
    let t=trip==='rt'?(ns.length===2?`${ns[0]} ⇄ ${ns[1]}`:ns.join(' → ')+' (왕복)'):ns.join(' → ');
@@ -1784,7 +1826,7 @@ const JMP=(()=>{const $=i=>document.getElementById(i),lab=a=>`${a.n} (${a.c})`;
  return{fill,init(){$('r-jump-go').addEventListener('click',go);$('r-jump').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
   $('r-jump').addEventListener('change',()=>{if(AIR.some(x=>lab(x)===$('r-jump').value))go()})}}})();
 JMP.init();
-function render(){drawBoard();drawInfo();DNAV();drawRates();drawList();CMPUI();{const h=document.getElementById('rv-h'),a=AIR.find(x=>x.id===cur);if(h&&a)h.textContent=a.n+' 리뷰 남기기'}RT.setup();JMP.fill();const a=AIR.find(x=>x.id===cur);if(document.body.dataset.view==='detail'&&a)initGlobe(a);else if(G){G.stop();G=null}}
+function render(){if(EDIT&&EDIT.a!==cur)EDEND();drawBoard();drawInfo();DNAV();drawRates();drawList();CMPUI();{const h=document.getElementById('rv-h'),a=AIR.find(x=>x.id===cur);if(h&&a)h.textContent=a.n+' 리뷰 남기기'}RT.setup();JMP.fill();const a=AIR.find(x=>x.id===cur);if(document.body.dataset.view==='detail'&&a)initGlobe(a);else if(G){G.stop();G=null}}
 function route(){const h=location.hash.slice(1),a=AIR.find(x=>x.id===h);
  if(a){cur=h;if(ctry!=='all'&&!(ALF[ctry]&&a.ally===ALF[ctry]))ctry=a.k;draft={};document.body.dataset.view='detail';document.title=a.n+' · 에어랭크'}
  else{ctry=CT[h]?h:'all';document.body.dataset.view='home';document.title='에어랭크 Air Rank'+(ctry!=='all'?' · '+CT[ctry]:'')}
@@ -1807,6 +1849,7 @@ if(SUPA.url&&SUPA.key&&!(window.claude&&typeof claude.use==='function')){
  const H={apikey:SUPA.key,'Content-Type':'application/json',...(SUPA.key.startsWith('sb_')?{}:{Authorization:'Bearer '+SUPA.key})},U=SUPA.url.replace(/\/$/,'')+'/rest/v1/';
  const load=async()=>{const r=await fetch(U+'reviews?select=id,a,s,txt,route,cls,d,ts&order=ts.asc&limit=10000',{headers:H});if(!r.ok)throw 0;shared=(await r.json()).map(x=>({...x,_id:x.id})).filter(VALID);onShared()};
  SB={add:async rec=>{const tok=crypto.getRandomValues(new Uint32Array(4)).join('-');const r=await fetch(U+'reviews?select=id',{method:'POST',headers:{...H,Prefer:'return=representation'},body:JSON.stringify({...rec,tok})});if(!r.ok)throw 0;const j=await r.json();if(j[0]&&j[0].id){MINE[j[0].id]=tok;try{localStorage.setItem(MINEK,JSON.stringify(MINE))}catch(e){}}await load()},
+  upd:async(id,rec)=>{const r=await fetch(U+'rpc/update_review',{method:'POST',headers:H,body:JSON.stringify({rid:id,token:MINE[id]||'',p_s:rec.s,p_txt:rec.txt,p_route:rec.route,p_cls:rec.cls})});if(!r.ok)throw 0;await load()},
   del:async id=>{const r=await fetch(U+'rpc/delete_review',{method:'POST',headers:H,body:JSON.stringify({rid:id,token:MINE[id]||''})});if(!r.ok)throw 0;delete MINE[id];try{localStorage.setItem(MINEK,JSON.stringify(MINE))}catch(e){}await load()}};
  load().catch(()=>{const m=document.getElementById('msg');if(m)m.textContent='공유 리뷰를 불러오지 못했어요.'});setInterval(()=>{if(!document.hidden)load().catch(()=>{})},30000);
 }
