@@ -601,7 +601,7 @@ body.adm-on{padding-top:38px}
 body.adm-on header{top:38px}
 
 /* ===== 2026-12 모바일 앱형 구조 (760px 이하만) ===== */
-.mfb,.fs-hd,.fs-l,.fs-rgc,.mtab,.dact,.dtabs,.msheet,.sheet-bd{display:none}
+.mfb,.mty,.fs-hd,.fs-l,.fs-rgc,.mtab,.dact,.dtabs,.msheet,.sheet-bd{display:none}
 @media(max-width:760px){
  /* 상단: 로고·테마만 남기고 지역 메뉴는 필터 시트로 */
  header .nav nav[aria-label="국가"]{display:none}
@@ -646,6 +646,10 @@ body.adm-on header{top:38px}
  #fs-open .fs-n[hidden]{display:none}
  .mfb-sum{flex:1;min-width:0;font-size:13.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+ .mty{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;margin:0 0 16px;border-radius:14px;background:light-dark(#eef1f5,#1f232a)}
+ .mty button{min-height:42px;border:0;border-radius:10px;background:none;color:var(--sub);font:700 14.5px var(--ff);cursor:pointer;-webkit-tap-highlight-color:transparent}
+ .mty button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+ .mfb{margin-bottom:10px!important}
  /* 필터 시트 (기존 #fbar를 아래에서 올라오는 판으로) */
  body #fbar{display:block!important;position:fixed;left:0;right:0;bottom:0;z-index:95;margin:0;max-height:82vh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:22px 22px 0 0;padding:0 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.25);transform:translateY(105%);visibility:hidden;transition:transform .26s ease,visibility 0s .26s}
  body.fs-open #fbar{transform:none;visibility:visible;transition:transform .26s ease}
@@ -797,7 +801,7 @@ body.adm-on header{top:38px}
       <p class="sb-n">에어랭크는 위키백과 「플래그 캐리어 목록」에 오른 항공사에만 <span class="flg" style="cursor:default">플래그십</span> 표시를 붙였어요. 아랍에미리트(에미레이트·에티하드), 일본(JAL·ANA)처럼 한 나라에 둘인 경우도 있어요. 미국처럼 공식 국적 항공사가 없는 나라도 있어요.</p>
     </aside></div></div></div>
     <aside class="skybox allybox fold" id="allybox" aria-label="항공 동맹이란" hidden></aside>
-    <div class="mfb" id="mfb"><button type="button" id="fs-open" aria-haspopup="dialog" aria-controls="fbar"><span aria-hidden="true">⚙️</span> 필터·정렬<span class="fs-n" id="fs-n" hidden></span></button><span class="mfb-sum" id="mfb-sum"></span></div><div class="fbar" id="fbar"><div class="fs-hd"><b>필터·정렬</b><button type="button" id="fs-x">완료</button></div><p class="fs-l">지역·항공 동맹</p><nav class="fs-rgc" id="fs-rg" aria-label="국가"></nav><p class="fs-l">등급·분류</p><div class="fchips" role="group" aria-label="스카이트랙스 등급"><button type="button" data-s="" aria-pressed="true">전체 등급</button><button type="button" data-s="5" aria-pressed="false">★5성</button><button type="button" data-s="4" aria-pressed="false">★4성</button><button type="button" data-s="3" aria-pressed="false">★3성</button><button type="button" data-s="0" aria-pressed="false">등급 없음</button><span class="fsep" aria-hidden="true"></span><button type="button" data-s="fsc" aria-pressed="false">FSC(풀서비스)</button><button type="button" data-s="hsc" aria-pressed="false">하이브리드</button><button type="button" data-s="lcc" aria-pressed="false">LCC(저비용)</button></div><p class="fs-l fs-l2">정렬</p><label class="fsort">정렬 <select id="sort"><option value="rank">스카이트랙스 순위순</option><option value="name">이름순 (가나다)</option><option value="rv">리뷰 많은 순</option><option value="score">별점 높은 순</option></select></label></div>
+    <div class="mfb" id="mfb"><button type="button" id="fs-open" aria-haspopup="dialog" aria-controls="fbar"><span aria-hidden="true">⚙️</span> 필터·정렬<span class="fs-n" id="fs-n" hidden></span></button><span class="mfb-sum" id="mfb-sum"></span></div><div class="mty" id="mty" role="group" aria-label="항공사 분류"><button type="button" data-ty="" aria-pressed="true">전체</button><button type="button" data-ty="fsc" aria-pressed="false">FSC</button><button type="button" data-ty="hsc" aria-pressed="false">하이브리드</button><button type="button" data-ty="lcc" aria-pressed="false">LCC</button></div><div class="fbar" id="fbar"><div class="fs-hd"><b>필터·정렬</b><button type="button" id="fs-x">완료</button></div><p class="fs-l">지역·항공 동맹</p><nav class="fs-rgc" id="fs-rg" aria-label="국가"></nav><p class="fs-l">등급·분류</p><div class="fchips" role="group" aria-label="스카이트랙스 등급"><button type="button" data-s="" aria-pressed="true">전체 등급</button><button type="button" data-s="5" aria-pressed="false">★5성</button><button type="button" data-s="4" aria-pressed="false">★4성</button><button type="button" data-s="3" aria-pressed="false">★3성</button><button type="button" data-s="0" aria-pressed="false">등급 없음</button><span class="fsep" aria-hidden="true"></span><button type="button" data-s="fsc" aria-pressed="false">FSC(풀서비스)</button><button type="button" data-s="hsc" aria-pressed="false">하이브리드</button><button type="button" data-s="lcc" aria-pressed="false">LCC(저비용)</button></div><p class="fs-l fs-l2">정렬</p><label class="fsort">정렬 <select id="sort"><option value="rank">스카이트랙스 순위순</option><option value="name">이름순 (가나다)</option><option value="rv">리뷰 많은 순</option><option value="score">별점 높은 순</option></select></label></div>
     <div class="board" id="board"></div>
     <p class="note" id="hero-note">운항 상태와 통합 일정은 2026년 11월 기준 보도를 바탕으로 정리했어요. 별점은 이용자 리뷰로 계산돼요.</p>
   </div>
@@ -2145,7 +2149,8 @@ document.body.dataset.dt='sum';
  $('da-cmp').addEventListener('click',()=>{if(cur)CMPT(cur)});
  $('da-rv').addEventListener('click',()=>{DTSET('rv');const f=$('rv-panel');if(f){f.scrollIntoView({behavior:'auto',block:'start'});setTimeout(()=>{const r=document.querySelector('#r-trip button');r&&r.focus({preventScroll:true})},80)}});
  window.__mtb=()=>{const n=CMP.length,c=$('mt-cn');c.hidden=!n;c.textContent=n;const d=$('da-cmp'),on=!!cur&&CMP.includes(cur);d.setAttribute('aria-pressed',on);d.textContent=on?'✓ 비교 중':'⚖️ 비교 담기'};
- window.__mfs=()=>{const sb=fb.querySelector('button[data-s][aria-pressed=true]'),rg=ctry!=='all',fl=SF!=='';const n=(rg?1:0)+(fl?1:0);
+ $('mty').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(!b)return;const t=fb.querySelector(`button[data-s="${b.dataset.ty}"]`);t&&t.click()});
+ window.__mfs=()=>{{const ty=['fsc','hsc','lcc'].includes(SF)?SF:'';document.querySelectorAll('#mty [data-ty]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ty===ty))}const sb=fb.querySelector('button[data-s][aria-pressed=true]'),rg=ctry!=='all',fl=SF!=='';const n=(rg?1:0)+(fl?1:0);
   $('fs-n').hidden=!n;$('fs-n').textContent=n;$('mt-fn').hidden=!n;$('mt-fn').textContent=n;
   const parts=[rg?(CT[ctry]||ctry):'전체 지역',fl&&sb?sb.textContent:null,SO!=='rank'?$('sort').selectedOptions[0].textContent.replace(/ \(.*\)/,''):null].filter(Boolean);
   const hit=AIR.filter(IN).length;$('mfb-sum').textContent=parts.join(' · ')+` · ${hit}곳`;
