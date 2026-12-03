@@ -2078,45 +2078,66 @@ document.body.dataset.dt='sum';
 
 {const $=id=>document.getElementById(id),bd=$('sheet-bd'),fb=$('fbar'),more=$('more-sh');let lastF=null;
  const anyOpen=()=>document.body.classList.contains('fs-open')||!more.hidden;
- function closeAll(){const was=anyOpen();document.body.classList.remove('fs-open');more.hidden=true;bd.hidden=true;fb.removeAttribute('role');fb.removeAttribute('aria-modal');if(was&&lastF&&document.contains(lastF))lastF.focus({preventScroll:true});MTCUR()}
- function openF(){closeAll();lastF=document.activeElement;if(document.body.dataset.view!=='home'){location.hash='';}
-  document.body.classList.add('fs-open');bd.hidden=false;fb.setAttribute('role','dialog');fb.setAttribute('aria-modal','true');fb.setAttribute('aria-label','필터·정렬');setTimeout(()=>$('fs-x').focus({preventScroll:true}),60);MTCUR('filter')}
- function openM(){closeAll();lastF=document.activeElement;MORETH();more.hidden=false;bd.hidden=false;setTimeout(()=>more.querySelector('[data-shx]').focus({preventScroll:true}),30);MTCUR('more')}
- /* 지역 칩: 상단 메뉴를 그대로 옮겨옴 */
+ /* 뒤로가기: 시트·창을 열 때 기록을 하나 쌓고, 폰 뒤로가기를 누르면 그 창만 닫는다 */
+ const OVS=()=>!!(history.state&&history.state.ov);let ovHash=location.hash,after=null,skipBack=false,popNav=0;
+ const OVPUSH=k=>{ovHash=location.hash;if(!OVS())history.pushState({ov:k},'',location.href)};
+ function shut(){const was=anyOpen();document.body.classList.remove('fs-open');more.hidden=true;bd.hidden=true;fb.removeAttribute('role');fb.removeAttribute('aria-modal');if(was&&lastF&&document.contains(lastF))lastF.focus({preventScroll:true});MTCUR()}
+ function closeThen(cb){if(anyOpen()&&OVS()){after=cb||null;history.back()}else{shut();cb&&cb()}}
+ const closeAll=()=>closeThen();
+ addEventListener('popstate',()=>{popNav=Date.now();const dl=[...document.querySelectorAll('dialog[open]')];
+  if(OVS())return;
+  if(dl.length){skipBack=true;dl.forEach(d=>d.close());skipBack=false}
+  if(anyOpen()){shut();if(ovHash!==location.hash){history.replaceState(null,'',ovHash||location.pathname+location.search);dispatchEvent(new HashChangeEvent('hashchange'))}}
+  if(after){const f=after;after=null;setTimeout(f,0)}});
+ /* 비교·운영자 창도 뒤로가기로 닫히게 */
+ ['cmp-dlg','adm-dlg'].forEach(id=>{const d=$(id);if(!d)return;new MutationObserver(()=>{if(d.open){OVPUSH('dlg')}else if(!skipBack&&OVS()&&history.state.ov==='dlg'){history.back()}}).observe(d,{attributes:true,attributeFilter:['open']})});
+ document.addEventListener('click',e=>{const g=e.target.closest('#cmp-dlg [data-go]');if(!g)return;e.preventDefault();skipBack=true;$('cmp-dlg').close();skipBack=false;
+  history.replaceState(null,'','#'+g.dataset.go);dispatchEvent(new HashChangeEvent('hashchange'))},true);
+ function openF(){if(document.body.classList.contains('fs-open'))return;shut();lastF=document.activeElement;if(document.body.dataset.view!=='home'){location.hash='';}
+  document.body.classList.add('fs-open');bd.hidden=false;fb.setAttribute('role','dialog');fb.setAttribute('aria-modal','true');fb.setAttribute('aria-label','필터·정렬');OVPUSH('filter');setTimeout(()=>$('fs-x').focus({preventScroll:true}),60);MTCUR('filter')}
+ function openM(){if(!more.hidden)return;shut();lastF=document.activeElement;MORETH();more.hidden=false;bd.hidden=false;OVPUSH('more');setTimeout(()=>more.querySelector('[data-shx]').focus({preventScroll:true}),30);MTCUR('more')}
+ /* 지역 칩: 상단 메뉴를 그대로 옮겨옴. 시트 안에서 고를 때는 기록을 쌓지 않음 */
  $('fs-rg').innerHTML=[...document.querySelectorAll('header nav[aria-label="국가"] a[data-k]')].map(a=>a.outerHTML).join('');
+ $('fs-rg').addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;e.preventDefault();const h=a.getAttribute('href');const url=h==='#'?location.pathname+location.search:h;
+  history.replaceState(history.state,'',url);ovHash=location.hash;dispatchEvent(new HashChangeEvent('hashchange'))});
  $('fs-open').addEventListener('click',openF);$('fs-x').addEventListener('click',closeAll);bd.addEventListener('click',closeAll);
  more.addEventListener('click',e=>{if(e.target.closest('[data-shx]'))closeAll()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&anyOpen()){e.preventDefault();closeAll()}});
- MOB.addEventListener('change',()=>{if(!MOB.matches)closeAll()});
+ MOB.addEventListener('change',()=>{if(!MOB.matches&&anyOpen())closeAll()});
  const toHome=cb=>{if(document.body.dataset.view!=='home'){location.hash='';setTimeout(cb,60)}else cb()};
  function MORETH(){const dk=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);$('more-thi').textContent=dk?'☀️':'🌙';$('more-tht').textContent=dk?'라이트 모드로 보기':'다크 모드로 보기';$('more-adm').hidden=$('adm-open').hidden;$('more-adm').querySelector('b').textContent=$('adm-open').textContent}
  more.addEventListener('click',e=>{const b=e.target.closest('[data-more]');if(!b)return;const k=b.dataset.more;
   if(k==='theme'){$('thm').click();MORETH();return}
-  closeAll();
+  closeThen(()=>{
   if(k==='guide')toHome(()=>{const g=$('guide-acc');if(g&&!g.classList.contains('open'))$('gacc-btn').click();g&&g.scrollIntoView({block:'start'});$('gacc-btn').focus({preventScroll:true})});
   else if(k==='gone')toHome(()=>{const g=$('gone-sec');if(g&&!g.hidden)g.scrollIntoView({block:'start'});else TOAST('이 지역에는 통합·운항 종료된 항공사가 없어요.')});
   else if(k==='sg'){$('sg-sec').scrollIntoView({block:'start'});setTimeout(()=>$('sg-txt').focus({preventScroll:true}),300)}
-  else if(k==='adm')$('adm-open').click()});
+  else if(k==='adm')$('adm-open').click()})});
  /* 하단 탭 바 */
  function MTCUR(k){if(!k){k=document.body.dataset.view==='home'?'home':''}document.querySelectorAll('#mtab [data-mt]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.mt===k));document.querySelectorAll('#mtab [aria-current]').forEach(b=>b.setAttribute('aria-current','page'))}
  $('mtab').addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;const k=b.dataset.mt;
-  if(k==='home'){closeAll();document.querySelector('a.logo').click()}
-  else if(k==='find'){closeAll();toHome(()=>{const q=$('q');scrollTo({top:0,behavior:'auto'});q.focus();q.select&&q.select()})}
-  else if(k==='filter'){document.body.classList.contains('fs-open')?closeAll():openF()}
-  else if(k==='cmp'){closeAll();if(CMP.length>=2)$('cmp-open').click();else TOAST(CMP.length?'1곳 더 담으면 비교할 수 있어요. 목록에서 「+ 비교 담기」를 눌러 주세요.':'목록에서 「+ 비교 담기」로 2~3곳을 담으면 나란히 비교해 볼 수 있어요.')}
-  else if(k==='more'){more.hidden?openM():closeAll()}});
- /* 상세 하단 버튼 바 */
- $('da-back').addEventListener('click',()=>{location.hash=ctry==='all'?'':ctry});
+  if(k==='home')closeThen(()=>document.querySelector('a.logo').click());
+  else if(k==='find')closeThen(()=>toHome(()=>{const q=$('q');scrollTo({top:0,behavior:'auto'});q.focus();q.select&&q.select()}));
+  else if(k==='filter'){document.body.classList.contains('fs-open')?closeAll():anyOpen()?closeThen(openF):openF()}
+  else if(k==='cmp')closeThen(()=>{if(CMP.length>=2)$('cmp-open').click();else TOAST(CMP.length?'1곳 더 담으면 비교할 수 있어요. 목록에서 「+ 비교 담기」를 눌러 주세요.':'목록에서 「+ 비교 담기」로 2~3곳을 담으면 나란히 비교해 볼 수 있어요.')});
+  else if(k==='more'){!more.hidden?closeAll():anyOpen()?closeThen(openM):openM()}});
+ /* 목록 ↔ 상세: 목록에서 들어왔으면 「목록」 버튼과 폰 뒤로가기가 같은 일을 하고, 보던 위치로 돌아감 */
+ let fromList=false,prevView=document.body.dataset.view;const homeY={};
+ addEventListener('scroll',()=>{if(document.body.dataset.view==='home')homeY[location.hash||'#']=scrollY},{passive:true});
+ $('da-back').addEventListener('click',()=>{if(fromList)history.back();else location.hash=ctry==='all'?'':ctry});
  $('da-cmp').addEventListener('click',()=>{if(cur)CMPT(cur)});
  $('da-rv').addEventListener('click',()=>{DTSET('rv');const f=$('rv-panel');if(f){f.scrollIntoView({behavior:'auto',block:'start'});setTimeout(()=>{const r=document.querySelector('#r-trip button');r&&r.focus({preventScroll:true})},80)}});
  window.__mtb=()=>{const n=CMP.length,c=$('mt-cn');c.hidden=!n;c.textContent=n;const d=$('da-cmp'),on=!!cur&&CMP.includes(cur);d.setAttribute('aria-pressed',on);d.textContent=on?'✓ 비교 중':'⚖️ 비교 담기'};
- const RGN={all:'전체 지역'};
  window.__mfs=()=>{const sb=fb.querySelector('button[data-s][aria-pressed=true]'),rg=ctry!=='all',fl=SF!=='';const n=(rg?1:0)+(fl?1:0);
   $('fs-n').hidden=!n;$('fs-n').textContent=n;$('mt-fn').hidden=!n;$('mt-fn').textContent=n;
   const parts=[rg?(CT[ctry]||ctry):'전체 지역',fl&&sb?sb.textContent:null,SO!=='rank'?$('sort').selectedOptions[0].textContent.replace(/ \(.*\)/,''):null].filter(Boolean);
   const hit=AIR.filter(IN).length;$('mfb-sum').textContent=parts.join(' · ')+` · ${hit}곳`;
   MTCUR(document.body.classList.contains('fs-open')?'filter':!more.hidden?'more':null)};
- addEventListener('hashchange',()=>{if(document.body.classList.contains('fs-open')&&document.body.dataset.view==='home'){MTCUR('filter');return}closeAll()});
+ addEventListener('hashchange',()=>{const v=document.body.dataset.view,pn=Date.now()-popNav<400;popNav=0;
+  if(v==='detail')fromList=(prevView==='home'&&!pn)?true:(pn?fromList:false);
+  if(v==='home'&&pn&&prevView==='detail'){const y=homeY[location.hash||'#'];if(y)scrollTo({top:y,behavior:'auto'})}
+  prevView=v;
+  if(document.body.classList.contains('fs-open')&&v==='home'){MTCUR('filter');return}if(anyOpen())shut()});
 }
 
 route();
