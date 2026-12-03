@@ -16,7 +16,12 @@
 <meta property="og:site_name" content="에어랭크 Air Rank">
 <meta property="og:title" content="에어랭크 Air Rank · 한국인 리뷰로 고르는 항공사">
 <meta property="og:description" content="항공사별 취항지·수하물·기재·마일리지와 한국인 리뷰를 한눈에.">
-<meta property="og:image" content="hero.jpg">
+<meta property="og:image" content="https://air-rank.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="에어랭크 Air Rank · 한국인 리뷰로 고르는 항공사">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="copyright" content="© 2026 에어랭크 Air Rank. All rights reserved.">
 <meta name="theme-color" content="#ffffff">
 
@@ -755,6 +760,11 @@ body.adm-on header{top:38px}
 @keyframes needin{from{opacity:0;transform:translateY(-4px)}}
 @keyframes needp{0%,100%{box-shadow:0 0 0 0 rgba(255,90,50,0)}40%{box-shadow:0 0 0 6px rgba(255,90,50,.28)}}
 @media(prefers-reduced-motion:reduce){.need-tip,.need-on{animation:none}}
+
+.dcover .shr{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 13px;border-radius:999px;border:0;background:rgba(0,0,0,.35);color:#fff;font:700 13.5px var(--ff);cursor:pointer;backdrop-filter:blur(6px)}
+.dcover .shr:hover{background:rgba(0,0,0,.5)}
+.rv-more{display:block;width:100%;margin:10px 0 0;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 14.5px var(--ff);cursor:pointer}
+.rv-more:hover{border-color:var(--ink)}
 </style>
 <script>try{var t=localStorage.getItem('ar-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -1413,9 +1423,12 @@ function EDSTART(k,t){const x=list(cur).find(r=>(k&&r._id===k)||String(r.ts)===t
  document.getElementById('msg').textContent='';EDUI();const p=document.getElementById('rv-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}
 function EDEND(){EDIT=null;EDUI()}
 document.addEventListener('click',e=>{if(e.target.closest('#ed-cancel')){EDEND();document.getElementById('form').reset();draft={};TGSEL=[];drawTG();drawRates();document.getElementById('msg').textContent='수정을 취소했어요.'}});
+let RVALL=null;
+document.addEventListener('click',e=>{const b=e.target.closest('.rv-more');if(!b)return;const open=RVALL!==cur;RVALL=open?cur:null;drawList();if(!open){const l=document.getElementById('list');const t=l.getBoundingClientRect().top;if(t<0)l.scrollIntoView({block:'start'})}else{const n=document.querySelectorAll('#list .rv')[3];n&&n.setAttribute('tabindex','-1');n&&n.focus({preventScroll:true})}});
 function drawList(){{const t=document.querySelector('.dtabs [data-dt=rv] small');if(t&&cur)t.textContent=list(cur).length;const inf=document.getElementById('info');if(inf&&cur)inf.classList.toggle('rv0',!list(cur).length)}
  const r=list(cur),el=document.getElementById('list');
- el.innerHTML=r.length?r.slice().reverse().map(x=>`<div class="rv"><div class="meta"><span class="star">★ ${fmt(RS(x))}</span><span>${esc(x.route||'노선 미입력')}</span>${NOF(x.s)?'<span>기내식 없음</span>':''}<span>${esc(x.cls)}</span>${x.s&&x.s.bt==='n'?'<span>협동체</span>':x.s&&x.s.bt==='w'?'<span>광동체</span>':''}<span>${esc(x.d)}</span>${x.s&&typeof x.s.ed==='string'?`<span class="edtag">${esc(x.s.ed)} 수정됨</span>`:''}${(!shared||(DB&&x.uid===ME)||(SB&&(MINE[x._id]||ADMPW)))?`<button class="edb" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">수정</button><button class="del" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">삭제</button>`:''}</div>${TGOF(x).length?`<div class="tgs">${TGOF(x).map(k=>TGCH(k)).join('')}</div>`:''}<p>${esc(x.txt)}</p></div>`).join('')
+ const all=RVALL===cur,rr=r.slice().reverse(),vis=all?rr:rr.slice(0,3);
+ el.innerHTML=r.length?vis.map(x=>`<div class="rv"><div class="meta"><span class="star">★ ${fmt(RS(x))}</span><span>${esc(x.route||'노선 미입력')}</span>${NOF(x.s)?'<span>기내식 없음</span>':''}<span>${esc(x.cls)}</span>${x.s&&x.s.bt==='n'?'<span>협동체</span>':x.s&&x.s.bt==='w'?'<span>광동체</span>':''}<span>${esc(x.d)}</span>${x.s&&typeof x.s.ed==='string'?`<span class="edtag">${esc(x.s.ed)} 수정됨</span>`:''}${(!shared||(DB&&x.uid===ME)||(SB&&(MINE[x._id]||ADMPW)))?`<button class="edb" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">수정</button><button class="del" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">삭제</button>`:''}</div>${TGOF(x).length?`<div class="tgs">${TGOF(x).map(k=>TGCH(k)).join('')}</div>`:''}<p>${esc(x.txt)}</p></div>`).join('')+(r.length>3?`<button type="button" class="rv-more" aria-expanded="${all}">${all?'접기 ▲':`리뷰 ${r.length}개 모두 보기 ▼`}</button>`:'')
  :`<div class="empty">아직 ${esc(AIR.find(a=>a.id===cur).n)} 리뷰가 없어요.<br>첫 번째 리뷰를 남겨주세요.<button type="button" class="rv0-go">✏️ 첫 리뷰 쓰기</button></div>`;
 }
 document.getElementById('list').addEventListener('click',async e=>{const eb=e.target.closest('.edb');if(eb){EDSTART(eb.dataset.k,eb.dataset.t);return}const b=e.target.closest('.del');if(!b)return;
@@ -2093,7 +2106,7 @@ addEventListener('hashchange',route);
  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>g.classList.toggle('hide',e.isIntersecting)),{threshold:.15}).observe(pn);}
 /* ===== 모바일 앱형 구조: 하단 탭 바 · 필터/더보기 시트 · 상세 탭 · 하단 버튼 바 ===== */
 const MOB=matchMedia('(max-width:760px)');
-function DTABS(){const info=document.getElementById('info');if(!info)return;const rp=document.getElementById('rv-panel');
+function DTABS(){const info=document.getElementById('info');if(!info)return;{const cv=info.querySelector('.dcover');if(cv&&!cv.querySelector('.shr')){const b=document.createElement('button');b.type='button';b.className='shr';b.setAttribute('aria-label','이 항공사 공유하기');b.innerHTML='<span aria-hidden="true">🔗</span> 공유';cv.appendChild(b)}}const rp=document.getElementById('rv-panel');
  let g='sum';[...info.children].forEach(el=>{if(el===rp||el.classList.contains('dcover')||el.id==='dnav'||el.classList.contains('dtabs'))return;
   const h=el.matches('h3.sub3');if(h&&/관련 항공사/.test(el.textContent))g='rel';else if(el.id==='rsec')g='route';else if(el.id==='scores')g='rv';else if(h&&(g==='route'||g==='rv'))g='info';else if(el.classList.contains('disc-box'))g='info';
   el.dataset.g=g});
@@ -2192,6 +2205,12 @@ function DTSET(k,scroll){if(scroll)DTGO(k);else DTMARK(k)}
   prevView=v;
   if(document.body.classList.contains('fs-open')&&v==='home'){MTCUR('filter');return}if(anyOpen())shut()});
 }
+
+/* 공유: 폰은 공유 창, PC는 링크 복사. 메시지에 항공사 이름·평점을 넣음 */
+document.addEventListener('click',async e=>{if(!e.target.closest('.shr'))return;const a=AIR.find(x=>x.id===cur);if(!a)return;const n=list(a.id).length,o=avg(a.id);
+ const url=location.origin+location.pathname+'#'+a.id,text=`${a.n}${n?` ★${fmt(o)} · 리뷰 ${n}개`:''} — 에어랭크에서 취항지·수하물·리뷰 보기`;
+ if(navigator.share&&MOB.matches){try{await navigator.share({title:`${a.n} · 에어랭크`,text,url})}catch(_){}return}
+ try{await navigator.clipboard.writeText(text+'\n'+url);TOAST('링크를 복사했어요. 카카오톡에 붙여넣어 보내 보세요.')}catch(_){prompt('이 링크를 복사해 주세요',url)}});
 
 route();
 const VALID=x=>x&&typeof x.a==='string'&&typeof x.txt==='string'&&OKS(x.s);
