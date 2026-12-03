@@ -731,6 +731,13 @@ body.adm-on header{top:38px}
 }
 @media(max-width:760px) and (prefers-reduced-motion:reduce){body #fbar,.msheet,.sheet-bd{transition:none!important;animation:none!important}}
 
+
+.need-tip{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:light-dark(#fff1ec,#3a2219);color:light-dark(#b3361a,#ffb59e);font-size:14px;font-weight:700;width:fit-content;max-width:100%;animation:needin .25s ease}
+.need-on{animation:needp .9s ease 2;border-radius:14px}
+#r-trip.need-on{outline:2.5px solid var(--red)!important;outline-offset:3px}
+@keyframes needin{from{opacity:0;transform:translateY(-4px)}}
+@keyframes needp{0%,100%{box-shadow:0 0 0 0 rgba(255,90,50,0)}40%{box-shadow:0 0 0 6px rgba(255,90,50,.28)}}
+@media(prefers-reduced-motion:reduce){.need-tip,.need-on{animation:none}}
 </style>
 <script>try{var t=localStorage.getItem('ar-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -1398,12 +1405,22 @@ document.getElementById('list').addEventListener('click',async e=>{const eb=e.ta
  if(shared&&DB){try{await DB.collection('reviews').doc(b.dataset.k).delete()}catch(_){document.getElementById('msg').textContent='삭제하지 못했어요.'}return}
  if(shared&&SB){try{await SB.del(b.dataset.k)}catch(_){document.getElementById('msg').textContent='삭제하지 못했어요.'}return}
  reviews[cur]=list(cur).filter(x=>String(x.ts)!==b.dataset.t);save();render()});
+/* 리뷰 폼: 빠진 칸으로 올라가서 알려주기 */
+function NEEDX(){document.querySelectorAll('.need-tip').forEach(x=>x.remove());document.querySelectorAll('.need-on').forEach(x=>x.classList.remove('need-on'))}
+function NEED(el,text,focusEl){if(!el)return;NEEDX();const tip=document.createElement('p');tip.className='need-tip';tip.setAttribute('role','alert');tip.textContent=text;el.after(tip);
+ void el.offsetWidth;el.classList.add('need-on');
+ const r=el.getBoundingClientRect(),hh=document.body.classList.contains('hdr-hide')?0:(document.querySelector('header')||{offsetHeight:0}).offsetHeight;
+ if(r.top<hh+12||r.bottom>innerHeight-140)scrollTo({top:Math.max(0,r.top+scrollY-Math.max(hh+24,innerHeight*.3)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ if(focusEl)setTimeout(()=>focusEl.focus({preventScroll:true}),350);
+ const done=()=>{tip.remove();el.classList.remove('need-on');el.removeEventListener('click',done);el.removeEventListener('input',done)};el.addEventListener('click',done);el.addEventListener('input',done)}
 document.getElementById('form').addEventListener('submit',async e=>{
  e.preventDefault();const msg=document.getElementById('msg'),txt=document.getElementById('txt').value.trim();
  const miss=CAT.filter(c=>!draft[c[0]]&&!(c[0]==='food'&&draft.nf)).map(c=>c[1]);
- if(miss.length){msg.textContent=miss.join(', ')+' 별점을 골라주세요.';return}
- if(txt.length<5){msg.textContent='후기를 5자 이상 적어주세요.';return}
- {const rb=RT.bad();if(rb){msg.textContent=rb;return}}
+ NEEDX();
+ if(RT.tripv()===null&&RT.bad()){const t='편도인지 왕복인지 먼저 골라주세요.';msg.textContent=t;NEED(document.getElementById('r-trip'),'👆 '+t,document.querySelector('#r-trip button'));return}
+ if(miss.length){const t=miss.join(', ')+' 별점을 골라주세요.';msg.textContent=t;NEED(document.getElementById('rates'),'👆 '+t,document.querySelector('#rates button'));return}
+ if(txt.length<5){const t='후기를 5자 이상 적어주세요.';msg.textContent=t;NEED(document.getElementById('txt'),'👆 '+t,document.getElementById('txt'));return}
+ {const rb=RT.bad();if(rb){msg.textContent=rb;NEED(document.getElementById('rtpick'),'👆 '+rb,document.querySelector('#rtpick input'));return}}
  const now=new Date();
  const sc={...draft};delete sc.tg;if(TGSEL.length)sc.tg=TGSEL.slice(0,3);delete sc.tr;{const tv=RT.tripv();if(tv)sc.tr=tv}if(sc.nf){sc.nf=true;delete sc.food}else delete sc.nf;{const bt=(document.querySelector('#r-bt [aria-pressed=true]')||{}).dataset;if(bt&&bt.bt)sc.bt=bt.bt;else delete sc.bt}
  const rec={s:sc,txt,route:RT.val(),cls:document.getElementById('cls').value,d:now.toLocaleDateString('ko-KR'),ts:now.getTime()};
