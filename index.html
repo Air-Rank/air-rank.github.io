@@ -717,11 +717,17 @@ body.adm-on header{top:38px}
  #info>*,#rv-panel,#form{scroll-margin-top:calc(var(--hdr,62px) + 60px)}
  #rsec>.sub3:first-child,#scores>.sub3:first-child,#info>[data-g=info]:not([data-g=info]~[data-g=info]).sub3{border-top-width:0;margin-top:0;padding-top:0}
  #info>[data-g=info]:not([data-g=info]~[data-g=info]).sub3{border-top:8px solid light-dark(#f2f4f7,#14171c);padding-top:26px;margin-top:36px}
+ .rv0-go{display:none}
+ #info .rv0-go{display:flex;align-items:center;justify-content:center;margin:14px auto 0;min-height:46px;padding:0 22px;border-radius:999px;border:0;background:var(--red);color:#fff;font:800 15px var(--ff);cursor:pointer}
+ #info.rv0>#scores>*{display:none}
+ #info>#list{margin-top:14px!important}
+ #info>#rv-panel #rv-h{margin-top:0}
  #info>#scores::before{content:"이용자 리뷰";display:block;font-size:20px;font-weight:800;color:var(--ink);margin-bottom:6px}
  #info>#scores .big{margin-top:0}
- #info>#rv-panel{padding:0;margin:30px 0 0;border:0;border-radius:0;box-shadow:none;background:none}
+ #info>#rv-panel{margin:36px calc(-1*clamp(18px,3vw,28px)) 0;padding:26px clamp(18px,3vw,28px) 0;border:0;border-top:8px solid light-dark(#f2f4f7,#14171c);border-radius:0;box-shadow:none;background:none}
+ #info>[data-g=sum]:not([data-g=sum]~[data-g=sum]){margin-top:36px;padding-top:26px;border-top:8px solid light-dark(#f2f4f7,#14171c);margin-left:calc(-1*clamp(18px,3vw,28px));margin-right:calc(-1*clamp(18px,3vw,28px));padding-left:clamp(18px,3vw,28px);padding-right:clamp(18px,3vw,28px)}
  #info>[data-g=info]:not([data-g=info]~[data-g=info]){margin-top:36px;padding-top:26px;border-top:8px solid light-dark(#f2f4f7,#14171c);margin-left:calc(-1*clamp(18px,3vw,28px));margin-right:calc(-1*clamp(18px,3vw,28px));padding-left:clamp(18px,3vw,28px);padding-right:clamp(18px,3vw,28px)}
- #info>[data-g=route]:not([data-g=route]~[data-g=route]),#info>[data-g=rv]:not([data-g=rv]~[data-g=rv]){margin-top:36px;padding-top:26px;border-top:8px solid light-dark(#f2f4f7,#14171c);margin-left:calc(-1*clamp(18px,3vw,28px));margin-right:calc(-1*clamp(18px,3vw,28px));padding-left:clamp(18px,3vw,28px);padding-right:clamp(18px,3vw,28px)}
+ #info>[data-g=route]:not([data-g=route]~[data-g=route]){margin-top:36px;padding-top:26px;border-top:8px solid light-dark(#f2f4f7,#14171c);margin-left:calc(-1*clamp(18px,3vw,28px));margin-right:calc(-1*clamp(18px,3vw,28px));padding-left:clamp(18px,3vw,28px);padding-right:clamp(18px,3vw,28px)}
  .detail{gap:14px!important}
  #detail-sec>.wrap:first-child{display:none}
  .seat.ac .ac-st{display:none!important}
@@ -1286,7 +1292,7 @@ function DNAV(){const n=document.getElementById('dnav');if(!n)return;const out=[
   if(!lb||seen.has(lb))return;seen.add(lb);if(!el.id)el.id='ds-'+i;out.push(`<button type="button" data-to="#${el.id}">${lb}</button>`)});
  out.push('<button type="button" data-to="#rv-panel" class="w">리뷰 쓰기</button>');n.innerHTML=out.join('');DTABS()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(!b)return;const t=document.querySelector(b.dataset.to);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});if(b.dataset.to==='#rv-panel'){const f=t.querySelector('input,select,textarea,button');if(f)setTimeout(()=>f.focus({preventScroll:true}),450)}}});
-function drawInfo(){{const rp=document.getElementById('rv-panel'),inf=document.getElementById('info');if(rp&&inf&&inf.contains(rp))inf.after(rp)}
+function drawInfo(){{const rp=document.getElementById('rv-panel'),inf=document.getElementById('info'),ls=document.getElementById('list');if(rp&&inf&&inf.contains(rp))inf.after(rp);if(rp&&ls&&!rp.contains(ls))rp.appendChild(ls)}
  const a=AIR.find(x=>x.id===cur),t0=TIERS.find(x=>x.id===a.t),t={...t0,...(t0[a.k]||{})},o=avg(a.id);
  document.getElementById('info').innerHTML=`<div class="dcover cv-${a.k||'kr'} has-ph">${HPIMG(a)}${HPCR(a)}<span class="tag dc-tag">${TL[a.t]}${a.t==='hsc'&&a.k==='jp'?' · 중견 항공사':''}</span>
   <div class="nm-row">${BADGE(a,1)}<h2>${a.n}</h2>${FLG(a)}${FLB(a)}${ALB(a)}${a.star?`<span class="strt-chip s${a.star}">${'★'.repeat(a.star)} 스카이트랙스 ${a.star}성급</span>`:`<span class="strt-chip s0" title="신생 항공사이거나 평가를 받지 않아 스카이트랙스 등급이 없어요">스카이트랙스 등급 없음 · 신생이거나 평가를 받지 않은 항공사예요</span>`}${a.site?`<a class="site" href="${a.site}" target="_blank" rel="noopener">공식 홈페이지 ↗</a>`:''}<button type="button" class="cmpb inl" data-cmp="${a.id}" aria-pressed="${CMP.includes(a.id)}">${CMP.includes(a.id)?'✓ 비교 중':'+ 비교 담기'}</button></div>${FLAG.has(a.id)?`<p class="flg-note">⚑ <b>플래그십</b>은 그 나라를 대표해 국제선을 띄우는 국적 항공사(flag carrier)라는 뜻이에요. 이 항공사는 위키백과 플래그 캐리어 목록에 올라 있어요.</p>`:''}
@@ -1407,10 +1413,10 @@ function EDSTART(k,t){const x=list(cur).find(r=>(k&&r._id===k)||String(r.ts)===t
  document.getElementById('msg').textContent='';EDUI();const p=document.getElementById('rv-panel');if(p)p.scrollIntoView({behavior:'smooth',block:'start'})}
 function EDEND(){EDIT=null;EDUI()}
 document.addEventListener('click',e=>{if(e.target.closest('#ed-cancel')){EDEND();document.getElementById('form').reset();draft={};TGSEL=[];drawTG();drawRates();document.getElementById('msg').textContent='수정을 취소했어요.'}});
-function drawList(){{const t=document.querySelector('.dtabs [data-dt=rv] small');if(t&&cur)t.textContent=list(cur).length}
+function drawList(){{const t=document.querySelector('.dtabs [data-dt=rv] small');if(t&&cur)t.textContent=list(cur).length;const inf=document.getElementById('info');if(inf&&cur)inf.classList.toggle('rv0',!list(cur).length)}
  const r=list(cur),el=document.getElementById('list');
  el.innerHTML=r.length?r.slice().reverse().map(x=>`<div class="rv"><div class="meta"><span class="star">★ ${fmt(RS(x))}</span><span>${esc(x.route||'노선 미입력')}</span>${NOF(x.s)?'<span>기내식 없음</span>':''}<span>${esc(x.cls)}</span>${x.s&&x.s.bt==='n'?'<span>협동체</span>':x.s&&x.s.bt==='w'?'<span>광동체</span>':''}<span>${esc(x.d)}</span>${x.s&&typeof x.s.ed==='string'?`<span class="edtag">${esc(x.s.ed)} 수정됨</span>`:''}${(!shared||(DB&&x.uid===ME)||(SB&&(MINE[x._id]||ADMPW)))?`<button class="edb" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">수정</button><button class="del" data-t="${esc(x.ts)}" data-k="${esc(x._id||'')}">삭제</button>`:''}</div>${TGOF(x).length?`<div class="tgs">${TGOF(x).map(k=>TGCH(k)).join('')}</div>`:''}<p>${esc(x.txt)}</p></div>`).join('')
- :`<div class="empty">아직 ${esc(AIR.find(a=>a.id===cur).n)} 리뷰가 없어요.<br>첫 번째 리뷰를 남겨주세요.</div>`;
+ :`<div class="empty">아직 ${esc(AIR.find(a=>a.id===cur).n)} 리뷰가 없어요.<br>첫 번째 리뷰를 남겨주세요.<button type="button" class="rv0-go">✏️ 첫 리뷰 쓰기</button></div>`;
 }
 document.getElementById('list').addEventListener('click',async e=>{const eb=e.target.closest('.edb');if(eb){EDSTART(eb.dataset.k,eb.dataset.t);return}const b=e.target.closest('.del');if(!b)return;
  if(shared&&DB){try{await DB.collection('reviews').doc(b.dataset.k).delete()}catch(_){document.getElementById('msg').textContent='삭제하지 못했어요.'}return}
@@ -2093,13 +2099,16 @@ function DTABS(){const info=document.getElementById('info');if(!info)return;cons
   el.dataset.g=g});
  if(MOB.matches&&document.body.dataset.view==='detail'){
   /* 모바일: 요약 → 노선 → 리뷰(점수·리뷰 쓰기·목록) → 정보 순서로 한 줄로 이어 붙임 */
-  const rv=[...info.querySelectorAll(':scope>[data-g=rv]')].pop();if(rp&&rv){rv.after(rp);rp.dataset.g='rv'}
+  /* 모바일: 리뷰(평점·리뷰 목록) → 요약 → 노선 → 리뷰 쓰기 → 정보 */
+  const anchor=info.querySelector('.dtabs')||info.querySelector('#dnav')||info.querySelector('.dcover'),sc=document.getElementById('scores'),ls=document.getElementById('list');
+  if(sc){const ref=info.querySelector(':scope>[data-g=sum]');if(ref)ref.before(sc);if(ls){sc.after(ls);ls.dataset.g='rv'}}
+  const lastRoute=[...info.querySelectorAll(':scope>[data-g=route]')].pop();if(rp){if(lastRoute)lastRoute.after(rp);else info.appendChild(rp);rp.dataset.g='write'}
   info.querySelectorAll(':scope>[data-g=info]').forEach(el=>info.appendChild(el));
   info.querySelectorAll(':scope>[data-g=rel]').forEach(el=>{el.dataset.g='info';info.appendChild(el)});
- }else{if(rp&&info.contains(rp))info.after(rp);info.querySelectorAll(':scope>[data-g=rel]').forEach(el=>el.dataset.g='info')}
+ }else{if(rp&&info.contains(rp))info.after(rp);{const ls=document.getElementById('list');if(rp&&ls&&!rp.contains(ls))rp.appendChild(ls)}info.querySelectorAll(':scope>[data-g=rel]').forEach(el=>el.dataset.g='info')}
  const n=list(cur).length,old=info.querySelector('.dtabs');if(old)old.remove();
  const t=document.createElement('div');t.className='dtabs';t.setAttribute('role','tablist');t.setAttribute('aria-label','이 항공사 정보 바로 가기');
- t.innerHTML=[['sum','요약'],['route','노선'],['rv',`리뷰<small>${n}</small>`],['info','정보']].map(([k,l])=>`<button type="button" data-dt="${k}" aria-current="${k==='sum'}">${l}</button>`).join('');
+ const TABS=MOB.matches?[['rv',`리뷰<small>${n}</small>`],['sum','요약'],['route','노선'],['info','정보']]:[['sum','요약'],['route','노선'],['rv',`리뷰<small>${n}</small>`],['info','정보']];t.innerHTML=TABS.map(([k,l],i)=>`<button type="button" data-dt="${k}" aria-current="${i===0}">${l}</button>`).join('');info.classList.toggle('rv0',!n);
  const dn=document.getElementById('dnav');(dn||info.querySelector('.dcover')).after(t);requestAnimationFrame(DTSPY)}
 const DTOFF=down=>{const t=document.querySelector('.dtabs'),th=t?t.offsetHeight:50,hh=(document.querySelector('header')||{offsetHeight:0}).offsetHeight;return (down?0:hh)+th};
 function DTMARK(k){document.querySelectorAll('.dtabs [data-dt]').forEach(b=>b.setAttribute('aria-current',b.dataset.dt===k))}
@@ -2109,12 +2118,12 @@ function DTGO(k,el){const info=document.getElementById('info');el=el||(info&&inf
 let DTLOCK=0;
 function DTSPY(){if(!MOB.matches||document.body.dataset.view!=='detail')return;if(Date.now()-DTLOCK<700)return;const info=document.getElementById('info');if(!info)return;
  const off=DTOFF(document.body.classList.contains('hdr-hide'))+16;let k='sum';
- for(const g of ['route','rv','info']){const el=info.querySelector(`:scope>[data-g=${g}]`);if(el&&el.getBoundingClientRect().top<=off)k=g}
+ k=null;for(const el of info.querySelectorAll(':scope>[data-g]')){if(el.getBoundingClientRect().top<=off)k=el.dataset.g;else break}if(!k){const f=document.querySelector('.dtabs [data-dt]');k=f?f.dataset.dt:'sum'}if(k==='write')k='';
  DTMARK(k)}
 addEventListener('scroll',()=>{if(DTSPY.r)return;DTSPY.r=requestAnimationFrame(()=>{DTSPY.r=0;DTSPY()})},{passive:true});
 addEventListener('scrollend',()=>{DTLOCK=0;DTSPY()});
 document.addEventListener('click',e=>{const b=e.target.closest('.dtabs [data-dt]');if(b)DTGO(b.dataset.dt)});
-MOB.addEventListener('change',()=>{if(document.body.dataset.view==='detail')DTABS()});
+MOB.addEventListener('change',()=>{if(document.body.dataset.view==='detail')render()});
 /* 예전 이름 호환 */
 function DTSET(k,scroll){if(scroll)DTGO(k);else DTMARK(k)}
 
@@ -2168,6 +2177,7 @@ function DTSET(k,scroll){if(scroll)DTGO(k);else DTMARK(k)}
  addEventListener('scroll',()=>{if(document.body.dataset.view==='home')homeY[location.hash||'#']=scrollY},{passive:true});
  $('da-back').addEventListener('click',()=>{if(fromList)history.back();else location.hash=ctry==='all'?'':ctry});
  $('da-cmp').addEventListener('click',()=>{if(cur)CMPT(cur)});
+ document.addEventListener('click',e=>{if(e.target.closest('.rv0-go'))$('da-rv').click()});
  $('da-rv').addEventListener('click',()=>{const f=$('rv-panel');if(f){DTGO('rv',f);setTimeout(()=>{const r=document.querySelector('#r-trip button');r&&r.focus({preventScroll:true})},500)}});
  window.__mtb=()=>{const n=CMP.length,c=$('mt-cn');c.hidden=!n;c.textContent=n;const d=$('da-cmp'),on=!!cur&&CMP.includes(cur);d.setAttribute('aria-pressed',on);d.textContent=on?'✓ 비교 중':'⚖️ 비교 담기'};
  $('mty').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(!b)return;const t=fb.querySelector(`button[data-s="${b.dataset.ty}"]`);t&&t.click()});
