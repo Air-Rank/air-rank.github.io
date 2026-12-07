@@ -606,7 +606,7 @@ body[data-view=detail] #go-rv{width:auto;height:48px;padding:0 18px;border-radiu
 }
 .cpr{margin-top:14px;padding:12px 14px;border-radius:12px;background:light-dark(#e9e3d9,#1d2128);font-size:13px;line-height:1.65;color:var(--sub)}.cpr b{color:var(--ink)}
 
-.admlnk{margin:10px 0 0}.admlnk button{background:none;border:0;padding:0;color:var(--sub);font:500 12.5px var(--ff);text-decoration:underline;cursor:pointer}
+.admlnk{margin:10px 0 0}.admlnk:has(>button[hidden]){display:none}.admlnk button{background:none;border:0;padding:0;color:var(--sub);font:500 12.5px var(--ff);text-decoration:underline;cursor:pointer}
 #adm-dlg{border:0;border-radius:18px;padding:0;width:min(400px,calc(100vw - 24px));background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(20,10,40,.35)}
 #adm-dlg::backdrop{background:rgba(20,14,30,.5)}
 #adm-form{display:grid;gap:8px;padding:20px}
@@ -861,6 +861,15 @@ body[data-mem='1'] #rv-panel,body[data-mem='1'] #da-rv{display:none!important}bo
 :root:not([data-theme=dark]) .has-ph::before{background:linear-gradient(180deg,rgba(8,14,28,.42) 0%,rgba(8,14,28,.22) 40%,rgba(8,14,28,.58) 100%)}
 :root:not([data-theme=dark]) .popc-cv.has-ph::before{background:linear-gradient(180deg,rgba(8,14,28,.12),rgba(8,14,28,.32))}
 }
+
+/* 검색 추천 목록 */
+form.srch{display:block;position:relative}
+.q-sg{position:fixed;z-index:60;box-sizing:border-box;margin:0;padding:6px;list-style:none;background:light-dark(#fff,#1f232b);border:1px solid light-dark(rgba(60,40,90,.14),rgba(255,255,255,.12));border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);overflow:auto;overscroll-behavior:contain}
+.q-sg[hidden]{display:none}
+.q-sg li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.q-sg li b{font-weight:700;font-size:15.5px}
+.q-sg li small{color:var(--sub);font-size:12.5px;margin-left:auto;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.q-sg li[aria-selected="true"],.q-sg li:hover{background:light-dark(#f1ecf6,#2b303a)}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem('ar-theme')}catch(e){}var th=(t==='light'||t==='dark')?t:'dark';document.documentElement.dataset.theme=th;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=th==='light'?'#efebe5':'#111317'})();</script>
 </head>
@@ -902,7 +911,7 @@ body[data-mem='1'] #rv-panel,body[data-mem='1'] #da-rv{display:none!important}bo
 </header>
 
 <main>
-  <div class="sunset home"><img class="lt" src="hero.jpg" alt="노을 진 하늘을 나는 여객기" width="1800" height="1200"><img class="dk" src="hero-night.jpg" alt="밤의 공항과 관제탑, 탑승을 기다리는 여객기" width="1800" height="1350" loading="lazy"><small class="credit lt">Photo by <a href="https://unsplash.com/photos/Dxci7b5i11s" target="_blank" rel="noopener">Michael Pointner</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small><small class="credit dk">Photo by <a href="https://unsplash.com/photos/R-4BizknlZ0" target="_blank" rel="noopener">Justin Lim</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small><div class="hero-ov"><div class="hero-in"><p class="hero-kick">✈ 한국인 리뷰로 고르는 항공사</p><h1 id="hero-h">한국인 리뷰로 고르는 항공사</h1><p id="hero-sub">국적 항공사 8곳을 FSC(풀서비스) · 하이브리드 · LCC(저비용)로 나눴어요. 항공사를 누르면 상세 정보와 리뷰를 볼 수 있어요.</p><div class="srch"><input type="search" id="q" placeholder="항공사 이름·코드·거점으로 찾기 (예: 루프트한자, KE, 도쿄)" aria-label="항공사 검색" autocomplete="off"><span class="srch-n" id="q-n" hidden></span></div></div></div></div>
+  <div class="sunset home"><img class="lt" src="hero.jpg" alt="노을 진 하늘을 나는 여객기" width="1800" height="1200"><img class="dk" src="hero-night.jpg" alt="밤의 공항과 관제탑, 탑승을 기다리는 여객기" width="1800" height="1350" loading="lazy"><small class="credit lt">Photo by <a href="https://unsplash.com/photos/Dxci7b5i11s" target="_blank" rel="noopener">Michael Pointner</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small><small class="credit dk">Photo by <a href="https://unsplash.com/photos/R-4BizknlZ0" target="_blank" rel="noopener">Justin Lim</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small><div class="hero-ov"><div class="hero-in"><p class="hero-kick">✈ 한국인 리뷰로 고르는 항공사</p><h1 id="hero-h">한국인 리뷰로 고르는 항공사</h1><p id="hero-sub">국적 항공사 8곳을 FSC(풀서비스) · 하이브리드 · LCC(저비용)로 나눴어요. 항공사를 누르면 상세 정보와 리뷰를 볼 수 있어요.</p><form class="srch" id="q-form" role="search" novalidate><input type="search" id="q" placeholder="항공사 이름·코드·거점으로 찾기 (예: 루프트한자, KE, 도쿄)" aria-label="항공사 검색" autocomplete="off" enterkeyhint="search" aria-controls="q-sg" aria-autocomplete="list"><ul class="q-sg" id="q-sg" role="listbox" aria-label="검색 추천" hidden></ul><span class="srch-n" id="q-n" hidden></span></form></div></div></div>
 
 <section class="pop home" id="pop" aria-labelledby="pop-h"><div class="wrap"><div class="pop-hd"><h2 id="pop-h">스카이트랙스 2026 세계 TOP 10</h2><p>옆으로 넘겨 보고, 누르면 자세히 볼 수 있어요</p></div><div class="pop-row" id="pop-row"></div></div></section>
 <section class="pop home" id="aoy" aria-labelledby="aoy-h"><div class="wrap"><div class="pop-hd"><h2 id="aoy-h">스카이트랙스 역대 올해의 항공사</h2><p>2001~2026년 · 2020년은 시상 없음 · 누르면 자세히 볼 수 있어요</p></div><div class="aoy-row" id="aoy-row"></div><a class="oz-band" href="#oz"><b>1988 – 2026 아시아나항공</b><span>38년 동안 고마웠어요 · 한줄평 남기러 가기 ›</span></a></div></section>
@@ -1336,7 +1345,7 @@ const CT={kr:'한국',jp:'일본',cn:'중국',as:'아시아',eu:'유럽',me:'중
 const ALF={star:'스타얼라이언스',sky:'스카이팀',one:'원월드'};let QS='';
 const IN=a=>IN0(a)&&INS(a);
 const NORM=x=>(x||'').toLowerCase().replace(/[\s·()\-]/g,'');
-const INQ=a=>!QS||[a.n,a.c,a.hub,a.ally,a.type,a.id].some(v=>NORM(v).includes(QS));
+const BNM=a=>(a.bases||[]).map(k=>(typeof ORIG!=='undefined'&&ORIG[k]||[])[0]||'').join(' ');const INQ=a=>!QS||[a.n,a.c,a.hub,BNM(a),a.ally,a.type,a.id].some(v=>NORM(v).includes(QS));
 let SF='',SO='rank';
 const SORTF=(x,y)=>SO==='name'?x[0].n.localeCompare(y[0].n,'ko'):SO==='rv'?(list(y[0].id).length-list(x[0].id).length)||((x[0].wr??999)-(y[0].wr??999)):SO==='score'?((+avg(y[0].id)||0)-(+avg(x[0].id)||0))||((x[0].wr??999)-(y[0].wr??999)):((x[0].wr??999)-(y[0].wr??999)||x[1]-y[1]);
 const INS=a=>SF===''||(SF==='lcc'||SF==='hsc'||SF==='fsc'?a.t===SF:String(a.star)===SF);
@@ -2284,7 +2293,27 @@ function route(){const h=location.hash.slice(1),a=AIR.find(x=>x.id===h);
  render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 {const fb=document.getElementById('fbar');if(fb){fb.addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;SF=b.dataset.s;fb.querySelectorAll('button[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));drawBoard()});document.getElementById('sort').addEventListener('change',e=>{SO=e.target.value;drawBoard()})}}
-{const q=document.getElementById('q');if(q)q.addEventListener('input',()=>{QS=NORM(q.value.trim());drawBoard()});}
+{const q=document.getElementById('q'),sg=document.getElementById('q-sg');if(q){let HI=[],AI=-1;document.body.appendChild(sg);
+ const rank=a=>{const n=NORM(a.n),c=NORM(a.c),id=NORM(a.id);return n===QS||c===QS||id===QS?0:n.startsWith(QS)?1:n.includes(QS)?2:c.includes(QS)?3:(NORM(a.hub).includes(QS)||NORM(BNM(a)).includes(QS))?4:5};
+ const hits=()=>QS?AIR.filter(a=>INQ(a)&&INS(a)).map((a,i)=>[a,i]).sort((x,y)=>rank(x[0])-rank(y[0])||((x[0].wr??999)-(y[0].wr??999))||x[1]-y[1]).map(x=>x[0]):[];
+ const paint=()=>{sg.querySelectorAll('li').forEach((li,i)=>li.setAttribute('aria-selected',i===AI))};
+ const show=()=>{HI=hits().slice(0,8);AI=-1;if(!HI.length||document.activeElement!==q){sg.hidden=true;return}
+  sg.innerHTML=HI.map((a,i)=>`<li role="option" id="q-sg-${i}" data-id="${a.id}" aria-selected="false"><b>${esc(a.n)}</b><small>${esc(a.c)}${a.hub?' · '+esc(a.hub):''}</small></li>`).join('');sg.hidden=false;place()};
+ const place=()=>{if(sg.hidden)return;const r=q.getBoundingClientRect(),vh=(window.visualViewport?visualViewport.height:innerHeight);sg.style.left=r.left+'px';sg.style.width=r.width+'px';sg.style.top=(r.bottom+6)+'px';sg.style.maxHeight=Math.max(120,Math.min(380,vh-r.bottom-16))+'px'};
+ addEventListener('scroll',place,{passive:true});addEventListener('resize',place);window.visualViewport&&visualViewport.addEventListener('resize',place);
+ const go=a=>{if(!a)return;sg.hidden=true;q.blur();location.hash=a.id};
+ q.addEventListener('input',()=>{QS=NORM(q.value.trim());drawBoard();show()});
+ q.addEventListener('focus',()=>{if(QS)show()});
+ q.addEventListener('blur',()=>setTimeout(()=>{sg.hidden=true},150));
+ q.addEventListener('keydown',e=>{if(e.isComposing||e.keyCode===229)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(sg.hidden||!HI.length)return;e.preventDefault();AI=(AI+(e.key==='ArrowDown'?1:-1)+HI.length+1)%(HI.length+1);if(AI===HI.length)AI=-1;paint();return}
+  if(e.key==='Escape'){sg.hidden=true;return}
+  if(e.key==='Enter'){e.preventDefault();submit()}});
+ const submit=()=>{QS=NORM(q.value.trim());drawBoard();const h=AI>=0?[HI[AI]]:hits();if(h.length)go(h[0]);else{q.blur();document.getElementById('q-n')?.scrollIntoView({block:'center'})}};
+ document.getElementById('q-form').addEventListener('submit',e=>{e.preventDefault();submit()});
+ sg.addEventListener('pointerdown',e=>e.preventDefault());
+ sg.addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(li)go(AIR.find(a=>a.id===li.dataset.id))});
+}}
 {const g=document.getElementById('go-rv'),pn=document.getElementById('rv-panel');g.addEventListener('click',()=>{pn.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>(document.getElementById('rtpick').hidden?document.getElementById('route'):(document.getElementById('r-1')||document.getElementById('route'))).focus({preventScroll:true}),600)});
  if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>g.classList.toggle('hide',e.isIntersecting)),{threshold:.15}).observe(pn);}
 /* ===== 모바일 앱형 구조: 하단 탭 바 · 필터/더보기 시트 · 상세 탭 · 하단 버튼 바 ===== */
@@ -2513,7 +2542,7 @@ document.getElementById('one-list').addEventListener('click',async e=>{const b=e
 /* 운영자 모드 */
 {const $=i=>document.getElementById(i),dlg=$('adm-dlg');
  const ui=()=>{const on=!!ADMPW;$('admbar').hidden=!on;document.body.classList.toggle('adm-on',on);$('adm-open').textContent=on?'운영자 모드 사용 중':'운영자 로그인';drawList();if(window.__sgDraw)window.__sgDraw()};
- $('adm-open').hidden=!SB&&!(SUPA.url&&SUPA.key&&!(window.claude&&typeof claude.use==='function'));
+ /* 운영자 로그인 버튼은 숨김. 주소 끝에 ?admin 을 붙여 들어오면 로그인 창이 열려요 */ $('adm-open').hidden=true;if((SB||(SUPA.url&&SUPA.key&&!(window.claude&&typeof claude.use==='function')))&&/[?&]admin(=|&|$)/.test(location.search)){try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(_){}setTimeout(()=>$('adm-open').click(),700)}
  $('adm-open').addEventListener('click',()=>{if(ADMPW){$('admbar').scrollIntoView({block:'nearest'});return}$('adm-msg').textContent='';$('adm-pw').value='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>$('adm-pw').focus(),50)});
  $('adm-x').addEventListener('click',()=>dlg.close());
  $('adm-form').addEventListener('submit',async e=>{e.preventDefault();const pw=$('adm-pw').value,m=$('adm-msg');if(!pw){m.textContent='비밀번호를 입력해 주세요.';return}
