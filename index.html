@@ -900,6 +900,23 @@ body[data-mem='1'] #rv-panel,body[data-mem='1'] #da-rv{display:none!important}bo
  .rf-note{font-size:11.5px}
 }
 @media(min-width:601px){.rf-tg{display:none}}
+
+.rf-vias{flex:1 1 100%;display:grid;gap:6px;order:3}.rf-vias:empty{display:none}
+.rf-v{display:flex;align-items:center;gap:6px}
+.rf-v-i{color:var(--sub);font-weight:700;width:18px;text-align:center}
+.rf-v input{flex:1;min-width:0;box-sizing:border-box;padding:10px 12px;border:1.5px dashed var(--line);border-radius:10px;font:600 16px var(--ff);background:var(--bg);color:var(--ink)}
+.rf-v input:focus{outline:none;border-color:var(--skyt,#2f6fe4);border-style:solid}
+.rf-v-x{flex:0 0 auto;width:36px;height:40px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--sub);cursor:pointer}
+.rf-addv{order:4;flex:1 1 auto;align-self:center;background:none;border:0;padding:6px 4px;color:var(--skyt,#2f6fe4);font:700 13.5px var(--ff);cursor:pointer;text-align:left}
+.rf-addv[hidden]{display:none}
+.rf-f .rf-go{order:1}
+.rf-leg{margin-top:10px}.rf-leg h3{font-size:15px;margin:6px 2px 8px}.rf-leg h3 small{color:var(--sub);font-weight:600;font-size:12.5px;margin-left:4px}
+.rf-res-in{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.rf-res:has(.rf-leg){display:block}
+.rf-none{margin:0 2px;color:var(--sub);font-size:13.5px}
+.rf-one{padding:10px 12px;border-radius:12px;background:light-dark(#eaf7ee,#16301f);color:var(--ink);font-weight:700;font-size:14px;margin-bottom:4px}
+.rf-lk{background:none;border:0;padding:0;color:var(--skyt,#2f6fe4);font:inherit;text-decoration:underline;cursor:pointer}
+@media(max-width:600px){.rf .rf-vias,.rf .rf-addv{grid-column:1/-1}.rf .rf-f .rf-go{order:5}.rf-res-in{grid-template-columns:1fr;gap:6px}}
 /* 최근 본 항공사 */
 .rec-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .rec-c{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;text-align:left;max-width:260px}
@@ -982,8 +999,8 @@ form.srch{display:block;position:relative}
 <main>
   <div class="sunset home"><img class="lt" src="hero.jpg" alt="노을 진 하늘을 나는 여객기" width="1800" height="1200"><img class="dk" src="hero-night.jpg" alt="밤의 공항과 관제탑, 탑승을 기다리는 여객기" width="1800" height="1350" loading="lazy"><small class="credit lt">Photo by <a href="https://unsplash.com/photos/Dxci7b5i11s" target="_blank" rel="noopener">Michael Pointner</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small><small class="credit dk">Photo by <a href="https://unsplash.com/photos/R-4BizknlZ0" target="_blank" rel="noopener">Justin Lim</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small><div class="hero-ov"><div class="hero-in"><p class="hero-kick">✈ 한국인 리뷰로 고르는 항공사</p><h1 id="hero-h">한국인 리뷰로 고르는 항공사</h1><p id="hero-sub">국적 항공사 8곳을 FSC(풀서비스) · 하이브리드 · LCC(저비용)로 나눴어요. 항공사를 누르면 상세 정보와 리뷰를 볼 수 있어요.</p><form class="srch" id="q-form" role="search" novalidate><input type="search" id="q" placeholder="항공사 이름·코드·거점으로 찾기 (예: 루프트한자, KE, 도쿄)" aria-label="항공사 검색" autocomplete="off" enterkeyhint="search" aria-controls="q-sg" aria-autocomplete="list"><ul class="q-sg" id="q-sg" role="listbox" aria-label="검색 추천" hidden></ul><span class="srch-n" id="q-n" hidden></span></form></div></div></div>
 
-<section class="pop home rf" id="rf" aria-labelledby="rf-h"><div class="wrap"><button type="button" class="rf-tg" id="rf-tg" aria-expanded="false" aria-controls="rf-f"><span class="rf-tg-i" aria-hidden="true">✈️</span><b>노선으로 항공사 찾기</b><small>출발·도착으로 직항 찾기</small><span class="rf-tg-c" aria-hidden="true">▾</span></button><div class="pop-hd"><h2 id="rf-h">노선으로 항공사 찾기</h2><p>출발지와 도착지를 넣으면 그 구간을 바로 가는(직항) 항공사를 리뷰 점수 순으로 보여 줘요</p></div>
-<form class="rf-f" id="rf-f" autocomplete="off" novalidate><div class="rf-in"><label for="rf-a">출발</label><input id="rf-a" type="text" placeholder="출발 (예: 서울)" enterkeyhint="next" autocomplete="off" aria-controls="rf-sg"></div><button type="button" class="rf-sw" id="rf-sw" aria-label="출발지와 도착지 바꾸기">⇄</button><div class="rf-in"><label for="rf-b">도착</label><input id="rf-b" type="text" placeholder="도착 (예: 도쿄)" enterkeyhint="search" autocomplete="off" aria-controls="rf-sg"></div><button type="submit" class="rf-go">찾기</button></form>
+<section class="pop home rf" id="rf" aria-labelledby="rf-h"><div class="wrap"><button type="button" class="rf-tg" id="rf-tg" aria-expanded="false" aria-controls="rf-f"><span class="rf-tg-i" aria-hidden="true">✈️</span><b>노선으로 항공사 찾기</b><small>출발·도착으로 직항 찾기</small><span class="rf-tg-c" aria-hidden="true">▾</span></button><div class="pop-hd"><h2 id="rf-h">노선으로 항공사 찾기</h2><p>출발지와 도착지를 넣으면 그 구간을 바로 가는(직항) 항공사를 리뷰 점수 순으로 보여 줘요. 갈아탈 도시(경유지)도 3곳까지 넣을 수 있어요</p></div>
+<form class="rf-f" id="rf-f" autocomplete="off" novalidate><div class="rf-in"><label for="rf-a">출발</label><input id="rf-a" type="text" placeholder="출발 (예: 서울)" enterkeyhint="next" autocomplete="off" aria-controls="rf-sg"></div><button type="button" class="rf-sw" id="rf-sw" aria-label="출발지와 도착지 바꾸기">⇄</button><div class="rf-in"><label for="rf-b">도착</label><input id="rf-b" type="text" placeholder="도착 (예: 도쿄)" enterkeyhint="search" autocomplete="off" aria-controls="rf-sg"></div><div class="rf-vias" id="rf-vias"></div><button type="button" class="rf-addv" id="rf-addv">+ 경유지 넣기 (최대 3곳)</button><button type="submit" class="rf-go">찾기</button></form>
 <ul class="q-sg" id="rf-sg" role="listbox" aria-label="공항 추천" hidden></ul><p class="rf-n" id="rf-n" role="status"></p><div class="rf-res" id="rf-res"></div><p class="rf-note">각 항공사 화면의 노선 자료로 찾아요. 계절편·운항 변경이 있을 수 있으니 예약 전에 항공사에서 확인하세요.</p></div></section>
 <section class="pop home" id="rcv" aria-labelledby="rcv-h" hidden><div class="wrap"><div class="pop-hd"><h2 id="rcv-h">최근 본 항공사</h2><p><button type="button" class="rec-clr" id="rcv-clr">기록 지우기</button></p></div><div class="rec-row" id="rcv-row"></div></div></section>
   <section class="pop home" id="pop" aria-labelledby="pop-h"><div class="wrap"><div class="pop-hd"><h2 id="pop-h">스카이트랙스 2026 세계 TOP 10</h2><p>옆으로 넘겨 보고, 누르면 자세히 볼 수 있어요</p></div><div class="pop-row" id="pop-row"></div></div></section>
@@ -2421,13 +2438,16 @@ addEventListener('hashchange',route);
   for(const [ct,cs] of CITY)if(cs.length>1&&NORM(ct).includes(n))out.push({t:ct,s:'공항 전체 · '+cs.join('·'),codes:cs,r:NORM(ct).startsWith(n)?0:2});
   for(const c of Object.keys(AP)){const al=ALS[c];if(c===u||al.some(x=>x.includes(n)))out.push({t:AP[c],s:c,codes:[c],r:c===u?-1:al.some(x=>x.startsWith(n))?1:3})}
   return out.sort((x,y)=>x.r-y.r||x.t.localeCompare(y.t,'ko')).slice(0,10)};
- let CUR=null,OP=[],AI=-1;
- const place=()=>{if(SG.hidden||!CUR)return;const r=CUR.getBoundingClientRect(),vh=(window.visualViewport?visualViewport.height:innerHeight);SG.style.left=r.left+'px';SG.style.width=Math.max(r.width,260)+'px';SG.style.top=(r.bottom+6)+'px';SG.style.maxHeight=Math.max(120,Math.min(360,vh-r.bottom-16))+'px'};
+ let CUR=null,OP=[],AI=-1;const VW=document.getElementById('rf-vias'),VADD=document.getElementById('rf-addv'),MAXV=3;
+ const vias=()=>[...VW.querySelectorAll('input')];
+ const seq=()=>[A,...vias(),B];
+ const next=inp=>{const L=seq(),k=L.indexOf(inp);return L[k+1]||null};
+ const place=()=>{if(SG.hidden||!CUR)return;const r=CUR.getBoundingClientRect(),vh=(window.visualViewport?visualViewport.height:innerHeight);SG.style.left=Math.min(r.left,innerWidth-Math.max(r.width,260)-8)+'px';SG.style.width=Math.max(r.width,260)+'px';SG.style.top=(r.bottom+6)+'px';SG.style.maxHeight=Math.max(120,Math.min(360,vh-r.bottom-16))+'px'};
  const show=inp=>{CUR=inp;OP=opts(inp.value);AI=-1;if(!OP.length||document.activeElement!==inp){SG.hidden=true;return}
   SG.innerHTML=OP.map((o,i)=>`<li role="option" data-i="${i}" aria-selected="false"><b>${esc(o.t)}</b><small>${esc(o.s)}</small></li>`).join('');SG.hidden=false;place()};
- const pick=i=>{const o=OP[i];if(!o||!CUR)return;CUR.value=o.t;CUR.dataset.codes=o.codes.join(',');SG.hidden=true;if(CUR===A){B.focus()}else{CUR.blur();find()}};
+ const pick=i=>{const o=OP[i];if(!o||!CUR)return;CUR.value=o.t;CUR.dataset.codes=o.codes.join(',');SG.hidden=true;const nx=next(CUR);if(nx&&!nx.value.trim())nx.focus();else{CUR.blur();find()}};
  addEventListener('scroll',place,{passive:true});addEventListener('resize',place);window.visualViewport&&visualViewport.addEventListener('resize',place);
- for(const inp of [A,B]){
+ const wire=inp=>{
   inp.addEventListener('input',()=>{delete inp.dataset.codes;show(inp)});
   inp.addEventListener('focus',()=>{if(inp.value&&!inp.dataset.codes)show(inp)});
   inp.addEventListener('blur',()=>setTimeout(()=>{if(CUR===inp)SG.hidden=true},150));
@@ -2435,26 +2455,40 @@ addEventListener('hashchange',route);
    if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!SG.hidden&&OP.length){e.preventDefault();AI=(AI+(e.key==='ArrowDown'?1:-1)+OP.length)%OP.length;SG.querySelectorAll('li').forEach((l,i)=>l.setAttribute('aria-selected',i===AI));return}
    if(e.key==='Escape'){SG.hidden=true;return}
    if(e.key==='Enter'&&!SG.hidden&&AI>=0){e.preventDefault();pick(AI);return}
-   if(e.key==='Enter'&&inp===A){e.preventDefault();if(!SG.hidden&&OP.length)pick(0);else B.focus()}});
- }
+   if(e.key==='Enter'&&inp!==B){e.preventDefault();if(!SG.hidden&&OP.length)pick(0);else{const nx=next(inp);nx&&nx.focus()}}});
+ };
+ wire(A);wire(B);
+ const vsync=()=>{vias().forEach((inp,k)=>{inp.placeholder=`경유 ${k+1} (예: 우루무치)`;inp.setAttribute('aria-label',`경유지 ${k+1}`)});VADD.hidden=vias().length>=MAXV;VADD.textContent=vias().length?'+ 경유지 더 넣기':'+ 경유지 넣기 (최대 3곳)'};
+ VADD.addEventListener('click',()=>{if(vias().length>=MAXV)return;const row=document.createElement('div');row.className='rf-v';
+  row.innerHTML='<span class="rf-v-i" aria-hidden="true">↳</span><input type="text" autocomplete="off" enterkeyhint="next"><button type="button" class="rf-v-x" aria-label="이 경유지 빼기">✕</button>';
+  VW.appendChild(row);const inp=row.querySelector('input');wire(inp);vsync();inp.focus()});
+ VW.addEventListener('click',e=>{const x=e.target.closest('.rf-v-x');if(!x)return;x.closest('.rf-v').remove();vsync();if(RES.innerHTML)find()});
+ vsync();
  SG.addEventListener('pointerdown',e=>e.preventDefault());
  SG.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)pick(+li.dataset.i)});
- document.getElementById('rf-sw').addEventListener('click',()=>{const v=A.value,c=A.dataset.codes;A.value=B.value;B.value=v;
-  if(B.dataset.codes)A.dataset.codes=B.dataset.codes;else delete A.dataset.codes;if(c)B.dataset.codes=c;else delete B.dataset.codes;if(RES.innerHTML)find()});
- const nmOf=cs=>{const ct=new Set(cs.map(c=>String(AP[c]).split('/')[0].trim()));return ct.size===1?[...ct][0]:cs.map(c=>AP[c]).join('·')};
- const find=()=>{SG.hidden=true;build();const fa=resolve(A),fb=resolve(B);
+ document.getElementById('rf-sw').addEventListener('click',()=>{const L=seq(),vals=L.map(x=>[x.value,x.dataset.codes]).reverse();L.forEach((x,k)=>{x.value=vals[k][0]||'';if(vals[k][1])x.dataset.codes=vals[k][1];else delete x.dataset.codes});if(RES.innerHTML)find()});
+ const nmOf=cs=>{if(cs.length===1)return AP[cs[0]];const ct=new Set(cs.map(c=>String(AP[c]).split('/')[0].trim()));return ct.size===1?[...ct][0]:cs.map(c=>AP[c]).join('·')};
+ const ORD=(p,q)=>((avg(q[0].id)??-1)-(avg(p[0].id)??-1))||(list(q[0].id).length-list(p[0].id).length)||((p[0].wr??999)-(q[0].wr??999));
+ const leg=(fa,fb)=>{const hit=new Map();for(const x of fa)for(const y of fb){if(x===y)continue;const m=PAIR.get(x+'>'+y);if(!m)continue;for(const [id,inf] of m){if(!hit.has(id))hit.set(id,[]);hit.get(id).push([x,y,inf])}}
+  return [...hit.entries()].map(([id,ps])=>[AIR.find(a=>a.id===id),ps]).sort(ORD)};
+ const card=([a,ps])=>{const seg=[...new Set(ps.map(([x,y])=>`${AP[x]} → ${AP[y]}`))];const sea=ps.every(p=>p[2].sea),st=ps.every(p=>p[2].st)?ps.map(p=>p[2].st).sort()[0]:null;
+   return`<button type="button" class="rf-c" data-id="${a.id}">${BADGE(a)}<span class="rf-t"><b>${esc(a.n)}</b><small>${esc(seg.slice(0,3).join(' · '))}${seg.length>3?` 외 ${seg.length-3}개`:''}</small>${sea||st?`<span class="rf-tag">${st?esc(st.replace(/-/g,'.'))+' 운항 예정':'계절편'}</span>`:''}</span><span class="rf-s"><span><span class="star">★</span> <b>${fmt(avg(a.id))}</b></span><small>리뷰 ${list(a.id).length}개</small></span></button>`};
+ const find=()=>{SG.hidden=true;build();const L=seq().filter(x=>x===A||x===B||x.value.trim());
   if(!A.value.trim()||!B.value.trim()){N.textContent='출발지와 도착지를 모두 넣어 주세요.';RES.innerHTML='';(A.value.trim()?B:A).focus();return}
-  if(!fa.length||!fb.length){N.textContent=`「${(!fa.length?A:B).value.trim()}」 공항을 찾지 못했어요. 도시 이름이나 공항 코드(예: ICN)로 넣어 보세요.`;RES.innerHTML='';return}
-  const hit=new Map();
-  for(const x of fa)for(const y of fb){if(x===y)continue;const m=PAIR.get(x+'>'+y);if(!m)continue;
-   for(const [id,inf] of m){if(!hit.has(id))hit.set(id,[]);hit.get(id).push([x,y,inf])}}
-  const L=[...hit.entries()].map(([id,ps])=>[AIR.find(a=>a.id===id),ps]).sort((p,q)=>((avg(q[0].id)??-1)-(avg(p[0].id)??-1))||(list(q[0].id).length-list(p[0].id).length)||((p[0].wr??999)-(q[0].wr??999)));
-  const tA=nmOf(fa),tB=nmOf(fb);
-  N.textContent=L.length?`${tA} → ${tB} 직항 항공사 ${L.length}곳 · 리뷰 점수 높은 순`:`${tA} → ${tB} 직항 노선을 찾지 못했어요. 경유 노선은 아직 찾을 수 없어요.`;
-  RES.innerHTML=L.map(([a,ps])=>{const seg=[...new Set(ps.map(([x,y])=>`${AP[x]} → ${AP[y]}`))];const sea=ps.every(p=>p[2].sea),st=ps.every(p=>p[2].st)?ps.map(p=>p[2].st).sort()[0]:null;
-   return`<button type="button" class="rf-c" data-id="${a.id}">${BADGE(a)}<span class="rf-t"><b>${esc(a.n)}</b><small>${esc(seg.slice(0,3).join(' · '))}${seg.length>3?` 외 ${seg.length-3}개`:''}</small>${sea||st?`<span class="rf-tag">${st?esc(st.replace(/-/g,'.'))+' 운항 예정':'계절편'}</span>`:''}</span><span class="rf-s"><span><span class="star">★</span> <b>${fmt(avg(a.id))}</b></span><small>리뷰 ${list(a.id).length}개</small></span></button>`}).join('')};
+  const P=L.map(x=>[x,resolve(x)]);const bad=P.find(p=>!p[1].length);
+  if(bad){N.textContent=`「${bad[0].value.trim()}」 공항을 찾지 못했어요. 도시 이름이나 공항 코드(예: ICN)로 넣어 보세요.`;RES.innerHTML='';return}
+  const names=P.map(p=>nmOf(p[1]));
+  if(P.length===2){const R=leg(P[0][1],P[1][1]);
+   N.textContent=R.length?`${names[0]} → ${names[1]} 직항 항공사 ${R.length}곳 · 리뷰 점수 높은 순`:`${names[0]} → ${names[1]} 직항 노선을 찾지 못했어요. 「+ 경유지 넣기」로 갈아탈 도시를 넣어 보세요.`;
+   RES.innerHTML=R.map(card).join('');return}
+  const LG=[];for(let k=0;k<P.length-1;k++)LG.push({from:names[k],to:names[k+1],R:leg(P[k][1],P[k+1][1])});
+  const ok=LG.filter(l=>l.R.length).length,all=LG.every(l=>l.R.length);
+  const one=all?LG.map(l=>new Set(l.R.map(r=>r[0].id))).reduce((a,b)=>new Set([...a].filter(x=>b.has(x)))):new Set();
+  N.textContent=`${names.join(' → ')} · ${LG.length}구간 중 ${ok}구간 직항 있음`;
+  RES.innerHTML=(one.size?`<div class="rf-one">✅ 한 항공사로 전 구간 가능: ${[...one].map(id=>{const a=AIR.find(x=>x.id===id);return`<button type="button" class="rf-lk" data-id="${a.id}">${esc(a.n)}</button>`}).join(', ')}</div>`:'')
+   +LG.map((l,k)=>`<div class="rf-leg"><h3>${k+1}구간 · ${esc(l.from)} → ${esc(l.to)} <small>${l.R.length?l.R.length+'곳':'직항 없음'}</small></h3>${l.R.length?`<div class="rf-res-in">${l.R.map(card).join('')}</div>`:'<p class="rf-none">이 구간은 직항 노선을 찾지 못했어요. 경유지를 바꿔 보세요.</p>'}</div>`).join('')};
  F.addEventListener('submit',e=>{e.preventDefault();find()});
- RES.addEventListener('click',e=>{const b=e.target.closest('.rf-c');if(b)location.hash=b.dataset.id});
+ RES.addEventListener('click',e=>{const b=e.target.closest('.rf-c,.rf-lk');if(b)location.hash=b.dataset.id});
  document.getElementById('rf-tg').addEventListener('click',e=>{const sec=document.getElementById('rf'),on=!sec.classList.contains('open');sec.classList.toggle('open',on);e.currentTarget.setAttribute('aria-expanded',on);if(on)setTimeout(()=>A.focus(),50)});
  window.RFHIDE=()=>{const s=document.getElementById('rf');if(s)s.hidden=!!QS};
 }
