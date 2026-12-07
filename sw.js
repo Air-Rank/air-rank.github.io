@@ -1,5 +1,5 @@
 /* 에어랭크 서비스 워커: 한 번 연 화면·사진을 저장해 두고, 인터넷이 끊겨도 마지막으로 본 화면을 보여줘요. */
-const CACHE = 'airrank-v2';
+const CACHE = 'airrank-v3';
 const CORE = ['./', './index.html', './privacy.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
