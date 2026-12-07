@@ -880,6 +880,26 @@ body[data-mem='1'] #rv-panel,body[data-mem='1'] #da-rv{display:none!important}bo
 .rf-s{flex:0 0 auto;display:grid;justify-items:end;gap:1px}.rf-s b{font-size:16px}.rf-s small{color:var(--sub);font-size:11.5px}
 .rf-note{margin:10px 2px 0;font-size:12px;color:var(--sub)}
 @media(max-width:600px){.rf-in{flex-basis:calc(100% - 60px)}.rf-sw{order:0}.rf-go{flex:1 1 100%}}
+
+@media(max-width:600px){
+ .rf{padding-top:16px}
+ .rf .pop-hd{display:none}
+ .rf-tg{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+ .rf-tg b{font-size:15px;white-space:nowrap}.rf-tg small{color:var(--sub);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+ .rf-tg-c{color:var(--sub);transition:transform .2s}.rf.open .rf-tg-c{transform:rotate(180deg)}
+ .rf:not(.open) .rf-f,.rf:not(.open) .rf-n,.rf:not(.open) .rf-res,.rf:not(.open) .rf-note{display:none}
+ .rf.open .rf-tg{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-color:transparent}
+ .rf .rf-f{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;padding:8px;border-top-left-radius:0;border-top-right-radius:0;border-top:0}
+ .rf-in label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .rf-in input{padding:10px 10px;font-size:16px;border-radius:10px}
+ .rf-sw{width:36px;height:42px;font-size:15px;border-radius:10px}
+ .rf-go{grid-column:1/-1;height:40px;font-size:14px;border-radius:10px}
+ .rf-n{font-size:13px;margin:10px 2px 6px}
+ .rf-res{grid-template-columns:1fr;gap:6px}
+ .rf-c{padding:10px 12px;gap:10px}.rf-t b{font-size:14px}
+ .rf-note{font-size:11.5px}
+}
+@media(min-width:601px){.rf-tg{display:none}}
 /* 최근 본 항공사 */
 .rec-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .rec-c{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font:inherit;text-align:left;max-width:260px}
@@ -962,8 +982,8 @@ form.srch{display:block;position:relative}
 <main>
   <div class="sunset home"><img class="lt" src="hero.jpg" alt="노을 진 하늘을 나는 여객기" width="1800" height="1200"><img class="dk" src="hero-night.jpg" alt="밤의 공항과 관제탑, 탑승을 기다리는 여객기" width="1800" height="1350" loading="lazy"><small class="credit lt">Photo by <a href="https://unsplash.com/photos/Dxci7b5i11s" target="_blank" rel="noopener">Michael Pointner</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small><small class="credit dk">Photo by <a href="https://unsplash.com/photos/R-4BizknlZ0" target="_blank" rel="noopener">Justin Lim</a> on <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a></small><div class="hero-ov"><div class="hero-in"><p class="hero-kick">✈ 한국인 리뷰로 고르는 항공사</p><h1 id="hero-h">한국인 리뷰로 고르는 항공사</h1><p id="hero-sub">국적 항공사 8곳을 FSC(풀서비스) · 하이브리드 · LCC(저비용)로 나눴어요. 항공사를 누르면 상세 정보와 리뷰를 볼 수 있어요.</p><form class="srch" id="q-form" role="search" novalidate><input type="search" id="q" placeholder="항공사 이름·코드·거점으로 찾기 (예: 루프트한자, KE, 도쿄)" aria-label="항공사 검색" autocomplete="off" enterkeyhint="search" aria-controls="q-sg" aria-autocomplete="list"><ul class="q-sg" id="q-sg" role="listbox" aria-label="검색 추천" hidden></ul><span class="srch-n" id="q-n" hidden></span></form></div></div></div>
 
-<section class="pop home rf" id="rf" aria-labelledby="rf-h"><div class="wrap"><div class="pop-hd"><h2 id="rf-h">노선으로 항공사 찾기</h2><p>출발지와 도착지를 넣으면 그 구간을 바로 가는(직항) 항공사를 리뷰 점수 순으로 보여 줘요</p></div>
-<form class="rf-f" id="rf-f" autocomplete="off" novalidate><div class="rf-in"><label for="rf-a">출발</label><input id="rf-a" type="text" placeholder="예: 서울, 부산, ICN" enterkeyhint="next" autocomplete="off" aria-controls="rf-sg"></div><button type="button" class="rf-sw" id="rf-sw" aria-label="출발지와 도착지 바꾸기">⇄</button><div class="rf-in"><label for="rf-b">도착</label><input id="rf-b" type="text" placeholder="예: 도쿄, 방콕, HND" enterkeyhint="search" autocomplete="off" aria-controls="rf-sg"></div><button type="submit" class="rf-go">찾기</button></form>
+<section class="pop home rf" id="rf" aria-labelledby="rf-h"><div class="wrap"><button type="button" class="rf-tg" id="rf-tg" aria-expanded="false" aria-controls="rf-f"><span class="rf-tg-i" aria-hidden="true">✈️</span><b>노선으로 항공사 찾기</b><small>출발·도착으로 직항 찾기</small><span class="rf-tg-c" aria-hidden="true">▾</span></button><div class="pop-hd"><h2 id="rf-h">노선으로 항공사 찾기</h2><p>출발지와 도착지를 넣으면 그 구간을 바로 가는(직항) 항공사를 리뷰 점수 순으로 보여 줘요</p></div>
+<form class="rf-f" id="rf-f" autocomplete="off" novalidate><div class="rf-in"><label for="rf-a">출발</label><input id="rf-a" type="text" placeholder="출발 (예: 서울)" enterkeyhint="next" autocomplete="off" aria-controls="rf-sg"></div><button type="button" class="rf-sw" id="rf-sw" aria-label="출발지와 도착지 바꾸기">⇄</button><div class="rf-in"><label for="rf-b">도착</label><input id="rf-b" type="text" placeholder="도착 (예: 도쿄)" enterkeyhint="search" autocomplete="off" aria-controls="rf-sg"></div><button type="submit" class="rf-go">찾기</button></form>
 <ul class="q-sg" id="rf-sg" role="listbox" aria-label="공항 추천" hidden></ul><p class="rf-n" id="rf-n" role="status"></p><div class="rf-res" id="rf-res"></div><p class="rf-note">각 항공사 화면의 노선 자료로 찾아요. 계절편·운항 변경이 있을 수 있으니 예약 전에 항공사에서 확인하세요.</p></div></section>
 <section class="pop home" id="rcv" aria-labelledby="rcv-h" hidden><div class="wrap"><div class="pop-hd"><h2 id="rcv-h">최근 본 항공사</h2><p><button type="button" class="rec-clr" id="rcv-clr">기록 지우기</button></p></div><div class="rec-row" id="rcv-row"></div></div></section>
   <section class="pop home" id="pop" aria-labelledby="pop-h"><div class="wrap"><div class="pop-hd"><h2 id="pop-h">스카이트랙스 2026 세계 TOP 10</h2><p>옆으로 넘겨 보고, 누르면 자세히 볼 수 있어요</p></div><div class="pop-row" id="pop-row"></div></div></section>
@@ -2435,6 +2455,7 @@ addEventListener('hashchange',route);
    return`<button type="button" class="rf-c" data-id="${a.id}">${BADGE(a)}<span class="rf-t"><b>${esc(a.n)}</b><small>${esc(seg.slice(0,3).join(' · '))}${seg.length>3?` 외 ${seg.length-3}개`:''}</small>${sea||st?`<span class="rf-tag">${st?esc(st.replace(/-/g,'.'))+' 운항 예정':'계절편'}</span>`:''}</span><span class="rf-s"><span><span class="star">★</span> <b>${fmt(avg(a.id))}</b></span><small>리뷰 ${list(a.id).length}개</small></span></button>`}).join('')};
  F.addEventListener('submit',e=>{e.preventDefault();find()});
  RES.addEventListener('click',e=>{const b=e.target.closest('.rf-c');if(b)location.hash=b.dataset.id});
+ document.getElementById('rf-tg').addEventListener('click',e=>{const sec=document.getElementById('rf'),on=!sec.classList.contains('open');sec.classList.toggle('open',on);e.currentTarget.setAttribute('aria-expanded',on);if(on)setTimeout(()=>A.focus(),50)});
  window.RFHIDE=()=>{const s=document.getElementById('rf');if(s)s.hidden=!!QS};
 }
 
