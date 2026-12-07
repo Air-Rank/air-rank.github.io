@@ -2542,7 +2542,7 @@ document.getElementById('one-list').addEventListener('click',async e=>{const b=e
 /* 운영자 모드 */
 {const $=i=>document.getElementById(i),dlg=$('adm-dlg');
  const ui=()=>{const on=!!ADMPW;$('admbar').hidden=!on;document.body.classList.toggle('adm-on',on);$('adm-open').textContent=on?'운영자 모드 사용 중':'운영자 로그인';drawList();if(window.__sgDraw)window.__sgDraw()};
- /* 운영자 로그인 버튼은 숨김. 주소 끝에 ?admin 을 붙여 들어오면 로그인 창이 열려요 */ $('adm-open').hidden=true;if((SB||(SUPA.url&&SUPA.key&&!(window.claude&&typeof claude.use==='function')))&&/[?&]admin(=|&|$)/.test(location.search)){try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(_){}setTimeout(()=>$('adm-open').click(),700)}
+ /* 운영자 로그인 버튼은 숨김. 대한항공 → 델타항공 → 대한항공 → 진에어 순서로 열면(1분 안) 로그인 창이 열려요 */ $('adm-open').hidden=true;if(SB||(SUPA.url&&SUPA.key&&!(window.claude&&typeof claude.use==='function'))){const SQ='ke,dl,ke,lj';let hs=[],ht=0;addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(!AIR.some(a=>a.id===id))return;const now=Date.now();if(now-ht>60000)hs=[];ht=now;if(hs[hs.length-1]===id)return;hs.push(id);hs=hs.slice(-4);if(hs.join()===SQ){hs=[];if(!ADMPW)setTimeout(()=>$('adm-open').click(),400)}})}
  $('adm-open').addEventListener('click',()=>{if(ADMPW){$('admbar').scrollIntoView({block:'nearest'});return}$('adm-msg').textContent='';$('adm-pw').value='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');setTimeout(()=>$('adm-pw').focus(),50)});
  $('adm-x').addEventListener('click',()=>dlg.close());
  $('adm-form').addEventListener('submit',async e=>{e.preventDefault();const pw=$('adm-pw').value,m=$('adm-msg');if(!pw){m.textContent='비밀번호를 입력해 주세요.';return}
