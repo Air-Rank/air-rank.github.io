@@ -2742,8 +2742,8 @@ function DTSET(k,scroll){if(scroll)DTGO(k);else DTMARK(k)}
  $('mty').addEventListener('click',e=>{const b=e.target.closest('[data-ty]');if(!b)return;const t=fb.querySelector(`button[data-s="${b.dataset.ty}"]`);t&&t.click()});
  window.__mfs=()=>{{const ty=['fsc','hsc','lcc'].includes(SF)?SF:'';document.querySelectorAll('#mty [data-ty]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ty===ty))}const sb=fb.querySelector('button[data-s][aria-pressed=true]'),rg=ctry!=='all',fl=SF!=='';const n=(rg?1:0)+(fl?1:0);
   $('fs-n').hidden=!n;$('fs-n').textContent=n;$('mt-fn').hidden=!n;$('mt-fn').textContent=n;
-  const parts=[rg?(CT[ctry]||ctry):'전체 지역',fl&&sb?sb.textContent:null,SO!=='rank'?$('sort').selectedOptions[0].textContent.replace(/ \(.*\)/,''):null].filter(Boolean);
-  const hit=AIR.filter(IN).length;$('mfb-sum').textContent=parts.join(' · ')+` · ${hit}곳`;
+  const parts=[rg?(CT[ctry]||ctry):'전체 지역',TV?TL[TV]:null,fl&&sb?sb.textContent:null,SO!=='rank'?$('sort').selectedOptions[0].textContent.replace(/ \(.*\)/,''):null].filter(Boolean);
+  const hit=AIR.filter(x=>IN(x)&&(!TV||x.t===TV)).length;$('mfb-sum').textContent=parts.join(' · ')+` · ${hit}곳`;
   MTCUR(document.body.classList.contains('fs-open')?'filter':!more.hidden?'more':null)};
  addEventListener('hashchange',()=>{const v=document.body.dataset.view,pn=Date.now()-popNav<400;popNav=0;
   if(v==='detail')fromList=(prevView==='home'&&!pn)?true:(pn?fromList:false);
